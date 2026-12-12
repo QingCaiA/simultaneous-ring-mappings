@@ -1,0 +1,293 @@
+Source scan passed for 12 modules and 34 public theorems.
+$ git -C .lake/packages/mathlib rev-parse HEAD
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+exit 0
+
+$ git -C .lake/packages/mathlib status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/plausible rev-parse HEAD
+77e08eddc486491d7b9e470926b3dbe50319451a
+exit 0
+
+$ git -C .lake/packages/plausible status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/LeanSearchClient rev-parse HEAD
+25078369972d295301f5a1e53c3e5850cf6d9d4c
+exit 0
+
+$ git -C .lake/packages/LeanSearchClient status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/importGraph rev-parse HEAD
+e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+exit 0
+
+$ git -C .lake/packages/importGraph status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/proofwidgets rev-parse HEAD
+c4919189477c3221e6a204008998b0d724f49904
+exit 0
+
+$ git -C .lake/packages/proofwidgets status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/aesop rev-parse HEAD
+5d50b08dedd7d69b3d9b3176e0d58a23af228884
+exit 0
+
+$ git -C .lake/packages/aesop status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/Qq rev-parse HEAD
+fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+exit 0
+
+$ git -C .lake/packages/Qq status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/batteries rev-parse HEAD
+f5d04a9c4973d401c8c92500711518f7c656f034
+exit 0
+
+$ git -C .lake/packages/batteries status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/Cli rev-parse HEAD
+02dbd02bc00ec4916e99b04b2245b30200e200d0
+exit 0
+
+$ git -C .lake/packages/Cli status --porcelain --untracked-files=no
+
+exit 0
+
+$ lake env lean --version
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+exit 0
+
+$ lake build
+✔ [853/878] Built Simultaneous.Basic
+✔ [987/1006] Built Simultaneous.Support
+✔ [998/1014] Built Simultaneous.Regular
+✔ [1079/1105] Built Simultaneous.Split
+✔ [1093/1118] Built Simultaneous.Count
+✔ [1689/1696] Built Simultaneous.Ideals
+✔ [1690/1696] Built Simultaneous.Matrix
+✔ [1691/1696] Built Simultaneous.Fields
+✔ [1692/1696] Built Simultaneous.Weighted
+✔ [1693/1696] Built Simultaneous.Classification
+✔ [1694/1696] Built Simultaneous.Applications
+✔ [1695/1696] Built Simultaneous
+Build completed successfully.
+exit 0
+
+$ lake env lean -DwarningAsError=true Audit.lean
+def Simultaneous.HasBoth.{u_1} : (R : Type u_1) → [inst : Add R] → [inst : Mul R] → Prop :=
+fun (R : Type u_1) [Add R] [Mul R] =>
+  ∃ (f : R → R),
+    Function.Bijective f ∧ (Function.Bijective fun (x : R) => x + f x) ∧ Function.Bijective fun (x : R) => x * f x
+def Simultaneous.Works.{u_1} : {R : Type u_1} → [inst : CommRing R] → Set (R × R) → (R → R) → Prop :=
+fun {R : Type u_1} [CommRing R] (S : Set (R × R)) (f : R → R) =>
+  Function.Bijective f ∧
+    (Function.Bijective fun (x : R) => x * f x) ∧ ∀ p ∈ S, Function.Bijective fun (x : R) => p.1 * x + p.2 * f x
+def Simultaneous.Allowed.{u_1} : {R : Type u_1} → [inst : CommRing R] → Set (R × R) → R → Prop :=
+fun {R : Type u_1} [CommRing R] (S : Set (R × R)) (a : R) => IsUnit a ∧ ∀ p ∈ S, IsUnit (p.1 + p.2 * a)
+def Simultaneous.FieldProduct.{u} : (R : Type u) → [inst : Add R] → [inst : Mul R] → Prop :=
+fun (R : Type u) [Add R] [Mul R] =>
+  ∃ (I : Type u) (_ : Finite I) (K : I → Type u) (_ : ∀ (i : I), Finite (K i)) (x : (i : I) → Field (K i)),
+    (∀ (i : I), 1 + 1 = 0 ∧ 2 < Nat.card (K i)) ∧ Nonempty (R ≃+* ((i : I) → K i))
+def Simultaneous.TwoSided.{u_1} : {R : Type u_1} → [inst : NonUnitalRing R] → NonUnitalSubring R → Prop :=
+fun {R : Type u_1} [NonUnitalRing R] (I : NonUnitalSubring R) =>
+  (∀ (a x : R), x ∈ I → a * x ∈ I) ∧ ∀ (x a : R), x ∈ I → x * a ∈ I
+def Simultaneous.NonzeroIdeal.{u_1} : {R : Type u_1} → [inst : NonUnitalRing R] → NonUnitalSubring R → Prop :=
+fun {R : Type u_1} [NonUnitalRing R] (I : NonUnitalSubring R) => Simultaneous.TwoSided I ∧ ∃ x ∈ I, x ≠ 0
+def Simultaneous.MinimalIdeal.{u_1} : {R : Type u_1} → [inst : NonUnitalRing R] → NonUnitalSubring R → Prop :=
+fun {R : Type u_1} [NonUnitalRing R] (I : NonUnitalSubring R) =>
+  Simultaneous.NonzeroIdeal I ∧ ∀ (J : NonUnitalSubring R), Simultaneous.NonzeroIdeal J → J ≤ I → I = J
+def Simultaneous.remainder.{u_1} : {R : Type u_1} →
+  [inst : NonUnitalRing R] → NonUnitalSubring R → R → NonUnitalSubring R :=
+fun {R : Type u_1} [NonUnitalRing R] (I : NonUnitalSubring R) (e : R) =>
+  { carrier := {x : R | x ∈ I ∧ e * x = 0}, add_mem' := ⋯, zero_mem' := ⋯, mul_mem' := ⋯, neg_mem' := ⋯ }
+def Simultaneous.signedCount.{u_1} : (R : Type u_1) → [inst : Fintype R] → [inst : Add R] → [inst : Mul R] → ℤ :=
+fun (R : Type u_1) [Fintype R] [Add R] [Mul R] =>
+  ∑ A : Finset R,
+    ∑ B : Finset R,
+      ∑ C : Finset R, (-1) ^ (A.card + B.card + C.card) * ∏ x : R, ↑{y : R | y ∉ A ∧ x + y ∉ B ∧ x * y ∉ C}.card
+def Simultaneous.NoMultiplier.{u_1} : (R : Type u_1) → [inst : Mul R] → Prop :=
+fun (R : Type u_1) [Mul R] =>
+  ∀ (a : R),
+    ¬((Function.Bijective fun (x : R) => a * x) ∧ Function.Bijective fun (x : R) => x * (a * x)) ∧
+      ¬((Function.Bijective fun (x : R) => x * a) ∧ Function.Bijective fun (x : R) => x * (x * a))
+def Simultaneous.K4 : Type :=
+Fin 4
+@[reducible] def Simultaneous.Mat4 : Type :=
+Matrix (Fin 2) (Fin 2) Simultaneous.K4
+def Simultaneous.matrixPermutation : Simultaneous.Mat4 → Simultaneous.Mat4 :=
+fun (x : Simultaneous.Mat4) => Simultaneous.coord✝.symm (Simultaneous.permTable✝ (Simultaneous.coord✝ x))
+Simultaneous.scalar_search.{u_1} (R : Type u_1) [NonUnitalCommRing R] [Finite R] :
+  Simultaneous.HasBoth R ↔
+    ∃ (a : R),
+      (Function.Bijective fun (x : R) => a * x) ∧
+        (Function.Bijective fun (x : R) => x + a * x) ∧ Function.Bijective fun (x : R) => x * (a * x)
+'Simultaneous.scalar_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.minimal_count_iff.{u_1} (R : Type u_1) [NonUnitalRing R] [Finite R] :
+  Simultaneous.HasBoth R ↔ ∀ (I : NonUnitalSubring R), Simultaneous.MinimalIdeal I → Simultaneous.signedCount ↥I ≠ 0
+'Simultaneous.minimal_count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.no_multiplier.{u_1} {R : Type u_1} [NonUnitalRing R] (hz : ∃ (z : R), z ≠ 0 ∧ z * z = 0) :
+  Simultaneous.NoMultiplier R
+'Simultaneous.no_multiplier' does not depend on any axioms
+Simultaneous.matrix_powers.{u_1} (I : Type u_1) [Nonempty I] :
+  Simultaneous.HasBoth (I → Simultaneous.Mat4) ∧
+    (∃ (x : I → Simultaneous.Mat4) (y : I → Simultaneous.Mat4), x * y ≠ y * x) ∧
+      (∃ (x : I → Simultaneous.Mat4), x ≠ 0 ∧ x * x = 0) ∧ Simultaneous.NoMultiplier (I → Simultaneous.Mat4)
+'Simultaneous.matrix_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.mat4_no_multiplier : Simultaneous.NoMultiplier Simultaneous.Mat4
+'Simultaneous.mat4_no_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.nonunital_iff.{u} (R : Type u) [NonUnitalCommRing R] [Finite R] :
+  Simultaneous.HasBoth R ↔ Simultaneous.FieldProduct R
+'Simultaneous.nonunital_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.count_formula.{u_2} (R : Type u_2) [Fintype R] [Add R] [Mul R] :
+  ↑(Fintype.card
+        { f : R → R //
+          Function.Bijective f ∧
+            (Function.Bijective fun (x : R) => x + f x) ∧ Function.Bijective fun (x : R) => x * f x }) =
+    Simultaneous.signedCount R
+'Simultaneous.count_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.hasBoth_iff_signedCount_ne_zero.{u_2} (R : Type u_2) [Fintype R] [Add R] [Mul R] :
+  Simultaneous.HasBoth R ↔ Simultaneous.signedCount R ≠ 0
+'Simultaneous.hasBoth_iff_signedCount_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.field_obstruction.{u_1} {K : Type u_1} [Field K] [Finite K] {f : K → K} (hf : Function.Bijective f)
+  (hm : Function.Bijective fun (x : K) => x * f x) : 1 + 1 = 0
+'Simultaneous.field_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.axis.{u_1, u_2} {I : Type u_1} [Finite I] {K : I → Type u_2} [(i : I) → Field (K i)]
+  [∀ (i : I), Finite (K i)] {f : ((i : I) → K i) → (i : I) → K i} (hf : Function.Bijective f)
+  (hm : Function.Bijective fun (x : (i : I) → K i) => x * f x) (i : I) :
+  ∃ (g : K i → K i), Function.Bijective g ∧ Function.Bijective fun (x : K i) => x * g x
+'Simultaneous.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.transfer_mul.{u_1, u_2} {R : Type u_1} {S : Type u_2} [Mul R] [Add R] [Mul S] [Add S] (e : R ≃+* S)
+  {f : R → R} (hf : Function.Bijective f) (hm : Function.Bijective fun (x : R) => x * f x) :
+  ∃ (g : S → S), Function.Bijective g ∧ Function.Bijective fun (x : S) => x * g x
+'Simultaneous.transfer_mul' depends on axioms: [Quot.sound]
+Simultaneous.change_ring.{u_1, u_2} {R : Type u_1} {T : Type u_2} [Add R] [Mul R] [Add T] [Mul T] (e : R ≃+* T)
+  (h : Simultaneous.HasBoth R) : Simultaneous.HasBoth T
+'Simultaneous.change_ring' depends on axioms: [Quot.sound]
+Simultaneous.product.{u_1, u_2} {R : Type u_1} {T : Type u_2} [Add R] [Mul R] [Add T] [Mul T]
+  (h : Simultaneous.HasBoth R) (k : Simultaneous.HasBoth T) : Simultaneous.HasBoth (R × T)
+'Simultaneous.product' does not depend on any axioms
+Simultaneous.restrict_ideal.{u_1} {R : Type u_1} [NonUnitalRing R] [Finite R] (h : Simultaneous.HasBoth R)
+  {I : NonUnitalSubring R} (hI : Simultaneous.TwoSided I) : Simultaneous.HasBoth ↥I
+'Simultaneous.restrict_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.split_ideal.{u_1} {R : Type u_1} [NonUnitalRing R] {I J : NonUnitalSubring R}
+  (hI : Simultaneous.TwoSided I) (hJ : Simultaneous.NonzeroIdeal J) (hJI : J ≤ I) {e : R} (he : e ∈ J)
+  (hu : ∀ x ∈ J, e * x = x ∧ x * e = x) :
+  Simultaneous.TwoSided (Simultaneous.remainder I e) ∧
+    Simultaneous.remainder I e < I ∧ Nonempty (↥J × ↥(Simultaneous.remainder I e) ≃+* ↥I)
+'Simultaneous.split_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.minimal_iff.{u_2} (R : Type u_2) [NonUnitalRing R] [Finite R] :
+  Simultaneous.HasBoth R ↔ ∀ (I : NonUnitalSubring R), Simultaneous.MinimalIdeal I → Simultaneous.HasBoth ↥I
+'Simultaneous.minimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.k4_card : Fintype.card Simultaneous.K4 = 4
+'Simultaneous.k4_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.mat4_noncommutative : ∃ (x : Simultaneous.Mat4) (y : Simultaneous.Mat4), x * y ≠ y * x
+'Simultaneous.mat4_noncommutative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.mat4_card : Fintype.card Simultaneous.Mat4 = 256
+'Simultaneous.mat4_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.mat4_square_zero : ∃ (x : Simultaneous.Mat4), x ≠ 0 ∧ x * x = 0
+'Simultaneous.mat4_square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.matrixPermutation_spec :
+  Function.Bijective Simultaneous.matrixPermutation ∧
+    (Function.Bijective fun (x : Simultaneous.Mat4) => x + Simultaneous.matrixPermutation x) ∧
+      Function.Bijective fun (x : Simultaneous.Mat4) => x * Simultaneous.matrixPermutation x
+'Simultaneous.matrixPermutation_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.mat4_hasBoth : Simultaneous.HasBoth (Matrix (Fin 2) (Fin 2) Simultaneous.K4)
+'Simultaneous.mat4_hasBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.regularity.{u_1} {R : Type u_1} [NonUnitalCommRing R] [Finite R] {f : R → R} (hf : Function.Bijective f)
+  (hm : Function.Bijective fun (x : R) => x * f x) :
+  (∀ (x : R), ∃ (y : R), x * y * x = x) ∧ (∃ (e : R), ∀ (x : R), e * x = x) ∧ ∀ (x : R), x * x = 0 → x = 0
+'Simultaneous.regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.ideal_identity_central.{u_1} {R : Type u_1} [NonUnitalRing R] (P : R → Prop)
+  (left : ∀ (a x : R), P x → P (a * x)) (right : ∀ (x a : R), P x → P (x * a)) {e : R} (he : P e)
+  (unit : ∀ (x : R), P x → e * x = x ∧ x * e = x) (a : R) : e * a = a * e
+'Simultaneous.ideal_identity_central' does not depend on any axioms
+Simultaneous.regularity_noncomm.{u_1} {R : Type u_1} [NonUnitalRing R] [Finite R] (h : Simultaneous.HasBoth R) :
+  (∀ (x : R), ∃ (y : R), x * y * x = x) ∧ ∃ (e : R), ∀ (x : R), e * x = x ∧ x * e = x
+'Simultaneous.regularity_noncomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.invariant.{u_1} {X : Type u_1} [Finite X] {g : X → X} (hg : Function.Injective g) (P : X → Prop)
+  (step : ∀ (x : X), P x → P (g x)) (x : X) : P (g x) ↔ P x
+'Simultaneous.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.ideal_invariance.{u_1} {R : Type u_1} [Finite R] [Mul R] {f : R → R} (hf : Function.Bijective f)
+  (hm : Function.Bijective fun (x : R) => x * f x) (P : R → Prop) (left : ∀ (x y : R), P y → P (x * y))
+  (right : ∀ (x y : R), P x → P (x * y)) (x : R) : (P (f x) ↔ P x) ∧ (P (x * f x) ↔ P x)
+'Simultaneous.ideal_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.form_divisibility.{u_1} {R : Type u_1} [CommRing R] [Finite R] {f : R → R} (hf : Function.Bijective f)
+  (hm : Function.Bijective fun (x : R) => x * f x) (u v : R) (hl : Function.Bijective fun (x : R) => u * x + v * f x)
+  (d x : R) : d ∣ u * x + v * f x ↔ d ∣ x
+'Simultaneous.form_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.obstruction.{u_1} {R : Type u_1} [CommRing R] [Finite R] {f : R → R} (hf : Function.Bijective f)
+  (hm : Function.Bijective fun (x : R) => x * f x) : IsReduced R ∧ 1 + 1 = 0
+'Simultaneous.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.allowed_at_one.{u_1} {R : Type u_1} [CommRing R] [Finite R] {S : Set (R × R)} {f : R → R}
+  (h : Simultaneous.Works S f) : Simultaneous.Allowed S (f 1)
+'Simultaneous.allowed_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.scalar_works.{u_1} {R : Type u_1} [CommRing R] [Finite R] {S : Set (R × R)} (hr : IsReduced R)
+  (ht : 1 + 1 = 0) {a : R} (ha : Simultaneous.Allowed S a) : Simultaneous.Works S fun (x : R) => a * x
+'Simultaneous.scalar_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.scalar_replacement.{u_1} {R : Type u_1} [CommRing R] [Finite R] {S : Set (R × R)} {f : R → R}
+  (h : Simultaneous.Works S f) : Simultaneous.Works S fun (x : R) => f 1 * x
+'Simultaneous.scalar_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.forms_iff.{u_1} {R : Type u_1} [CommRing R] [Finite R] (S : Set (R × R)) :
+  (∃ (f : R → R), Simultaneous.Works S f) ↔ IsReduced R ∧ 1 + 1 = 0 ∧ ∃ (a : R), Simultaneous.Allowed S a
+'Simultaneous.forms_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Simultaneous.both_iff.{u_2} (R : Type u_2) [CommRing R] [Finite R] :
+  Simultaneous.HasBoth R ↔ IsReduced R ∧ 1 + 1 = 0 ∧ ∃ (a : R), IsUnit a ∧ IsUnit (1 + a)
+'Simultaneous.both_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS transitive axiom audit for 178 declarations, union [propext, Quot.sound, Classical.choice]
+exit 0
+
+$ lake env lean -DwarningAsError=true --run Replay.lean
+Simultaneous.Basic  1 declarations
+Simultaneous.Support  3 declarations
+Simultaneous.Split  4 declarations
+Simultaneous.Ideals  13 declarations
+Simultaneous.Count  17 declarations
+Simultaneous.Matrix  88 declarations
+Simultaneous.Regular  22 declarations
+Simultaneous.Fields  3 declarations
+Simultaneous.Weighted  15 declarations
+Simultaneous.Classification  4 declarations
+Simultaneous.Applications  8 declarations
+Simultaneous  0 declarations
+178 entries, 0 identical repeats
+PASS kernel replay, 12 modules, 178 declarations, 135 theorem declarations
+exit 0
+
+SHA-256 of verification inputs
+24c0d760138a4c1037f6982e32e79fb72cdced1a09bcd59c91e651e38937216f  Simultaneous.lean
+e1afc4a68a5cfba3880e87ba5f78c3228537b9bf24b42d8622301020aa2b1260  Simultaneous/Applications.lean
+e4804256349a72cc74cc1ffc2d46954d2dfd79e55588a2a4ddfaf2b1f7b72a96  Simultaneous/Basic.lean
+01a8d2b0f19520cf70b4e72e2c25cf57a09aafa0d99dd8f15d81f62a8962fad1  Simultaneous/Classification.lean
+7adfe046c35837db20dfea77ceb3d9534f3d527cc7deb7bda72e90743ec8a7b9  Simultaneous/Count.lean
+e1fa853cd44487e0bab39c699efde9f15cc826f9e7a29ccb1fa7a80aa409c798  Simultaneous/Fields.lean
+8e023f939693ffdb92f7c1f1de99c4229e915ec117bd696f583ecd1ec1ad8241  Simultaneous/Ideals.lean
+e11f62347a92ab7f43d9afde96907d101444890690844ef8c4f4117996c4b06a  Simultaneous/Matrix.lean
+79269945e4d27c620893067515b8efe9b2dbe8df846ea6b15e2f462f5d585697  Simultaneous/Regular.lean
+8746b72d8adab223616d5c45d391ed7221766572cd0e21870e07cebb4c904c95  Simultaneous/Split.lean
+4cbf0235d29ba22fb5de5e6419af69184faa13abaee2ef7766d1d51f0fb504a5  Simultaneous/Support.lean
+18027341e08c642218aa43c3ca0f6900b539399f8fe6d8d66b7132d46d07eb13  Simultaneous/Weighted.lean
+6565185937b1cdac9b01bf86089bc670db3c670e57863a76a80c1dce9266e347  Audit.lean
+ee13c5a2031cf6b955a2cf9104fa7410786b98a92ad3ae90ce128002c2fa6568  Replay.lean
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  lean-toolchain
+a1dca25f8b6dd5ae275c74adf7156536cabdc4ad1eac0ce28cb6f40936135ecc  lakefile.toml
+ffb36178c906afeb7e590412a93f3e9954eb7f9130661adc732cdbde48858bf9  lake-manifest.json
+8abba1425e011e0966d90faacbfea7ff60009442e482a2585c0c462fdbf40dab  verify.py
+PASS all checks
