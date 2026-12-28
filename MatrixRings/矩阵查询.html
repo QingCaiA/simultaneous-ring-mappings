@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>矩阵环三列见证 · 逐行核对</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5ef;color:#182f31;font:16px/1.7 "Microsoft YaHei",system-ui,sans-serif;margin:0}
+main{max-width:960px;margin:auto;padding:clamp(16px,4vw,44px)}nav,.form,.row,header,.matrix{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #bdc8be;padding-bottom:20px}header span{color:#33685a;letter-spacing:.14em;font-weight:600;font-size:.84em}
+h1{font-size:clamp(24px,4vw,34px);margin:22px 0 8px}p{margin:8px 0 14px}button,select,input{font:inherit;border:1px solid #aec1b7;background:white;color:inherit;padding:6px 12px;border-radius:7px}
+button{cursor:pointer}button:hover,button:focus-visible{background:#dcf0e8}button[aria-pressed=true]{background:#164f49;color:white;border-color:#164f49}
+input{width:94px;font-variant-numeric:tabular-nums}label{display:flex;align-items:center;gap:8px}
+#summary{padding:8px 15px;background:#dceddf;border-left:4px solid #287765;margin:18px 0}#summary.bad{background:#f6d6bd;border-color:#aa4f20}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.card{border:1px solid #d3dcd5;background:#fff;padding:17px;border-radius:9px;display:grid;justify-items:center;gap:14px}
+.card:first-child{border-top:4px solid #225a56}.card strong{font:bold 23px/1.3 Georgia,serif}.matrix{position:relative;display:inline-grid;gap:4px 16px;padding:4px 15px;font:23px/1.28 Consolas,monospace}
+.matrix:before,.matrix:after{position:absolute;content:"";top:0;bottom:0;width:6px;border:2px solid #263d41}
+.matrix:before{border-right:0;left:0}.matrix:after{border-left:0;right:0}
+.card b{font:600 16px Consolas,monospace;color:#28655c}#orbit{background:#fff;border:1px solid #d3dcd5;border-radius:9px;padding:15px 19px}#orbit button{min-width:43px;padding:3px 9px;margin:5px 2px}
+#orbit strong{font-weight:650;color:#954209}#orbit .on{background:#f7e6c7;border-color:#aa6c29}
+small{display:block;color:#435c60;margin-top:16px;font-size:14px}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.card{padding:12px 4px}.matrix{gap:4px 10px}header{gap:8px}nav{gap:8px}button{padding:6px 9px}}
+</style>
+<main>
+<header><span>R10　/　矩阵环三列见证</span><nav><button id="tern">二阶 · 三元域</button><button id="bin">三阶 · 二元域</button></nav></header>
+<h1>逐行核对同一个排列</h1>
+<p id="code"></p>
+<div class="form"><label>查询列<select id="column"><option value="0">输入 X</option><option value="1">函数 F(X)</option><option value="2">和 X + F(X)</option><option value="3">积 XF(X)</option></select></label><label>编号<input id="num" type="number" step="1" min="0" value="12"></label><div class="row"><button id="prev">上一个</button><button id="next">下一个</button></div></div>
+<div id="summary" role="status"></div>
+<div class="cards" id="cards"></div>
+<section id="orbit"></section>
+<small>本页从两张函数值表出发，按域运算逐项计算和与积，并独立检查每一列的覆盖。切换查询列会保留当前行。表中编号从 0 开始。三元域最小性的证明见《研究结论》和 Lean 源码。</small>
+</main>
+<script>
+"use strict";
+const tables=[[0, 50, 19, 68, 3, 2, 33, 8, 40, 52, 44, 80, 21, 49, 78, 28, 48, 39, 4, 30, 7, 58, 59, 73, 41, 75, 14, 11, 55, 24, 63, 31, 47, 9, 34, 15, 54, 64, 69, 77, 18, 62, 13, 51, 70, 36, 53, 46, 35, 29, 76, 22, 57, 56, 60, 43, 67, 10, 16, 79, 20, 23, 42, 5, 61, 71, 65, 37, 72, 32, 27, 25, 1, 17, 26, 38, 45, 74, 66, 12, 6],[0,65,32,40,216,432,18,448,511,4,59,507,82,290,243,391,365,30,146,497,278,191,328,376,3,446,10,504,453,68,263,452,64,67,399,368,195,437,280,422,288,434,118,168,139,72,297,291,54,268,329,21,502,129,384,258,128,450,20,222,240,75,44,5,27,6,462,55,283,90,387,46,7,1,245,284,252,353,12,49,381,490,223,178,309,185,473,142,35,483,42,495,270,179,115,372,221,196,395,273,362,147,275,163,457,510,266,92,385,201,465,143,69,26,318,305,443,431,127,326,338,14,98,213,116,330,31,429,73,15,9,414,109,472,352,466,220,287,435,231,230,331,498,94,219,175,144,53,203,436,447,218,333,43,170,238,311,236,206,382,371,165,80,467,316,122,137,401,145,409,416,212,370,228,461,77,113,247,308,302,119,426,408,299,164,86,319,233,501,33,394,34,390,509,154,24,341,83,51,251,315,81,217,74,342,477,474,99,105,89,506,439,499,351,492,470,8,295,166,48,79,322,469,487,440,107,181,449,503,239,491,259,327,313,500,344,87,418,332,486,29,421,254,200,234,388,104,314,398,481,187,367,505,174,271,433,130,454,378,150,292,508,97,349,289,293,279,444,413,209,103,286,404,172,392,345,479,298,112,190,488,169,380,386,336,423,277,406,260,347,476,324,455,91,138,451,210,237,317,204,199,71,428,482,402,458,484,494,357,111,312,334,366,396,114,463,148,85,397,131,360,66,304,480,321,2,135,255,350,269,460,157,493,364,106,425,60,214,152,405,177,374,354,155,193,171,244,11,161,133,400,407,202,393,468,337,323,475,359,125,45,126,149,58,363,256,208,37,41,158,445,427,141,23,424,159,272,250,173,417,335,246,340,464,36,300,343,232,441,101,63,162,383,186,415,242,205,489,100,373,227,229,265,339,96,419,153,249,22,267,226,306,167,47,257,412,264,253,310,303,108,369,356,110,136,379,117,189,358,262,25,140,16,198,180,496,88,456,325,430,471,28,282,123,307,478,420,197,56,274,52,78,132,17,211,320,38,182,156,348,215,95,411,70,19,188,39,225,442,361,403,294,389,93,124,120,151,485,207,76,224,281,285,134,194,84,102,121,57,410,248,346,377,296,459,50,62,13,375,355,183,241,61,235,438,261,301,160,184,176,276,192]];
+const $=id=>document.getElementById(id);
+let mode,n,q,count,r,columns,inv,sigma,cycleRows,rot,reverse;
+const decode=x=>Array.from({length:n*n},(_,i)=>Math.floor(x/q**(mode?i:n*n-1-i))%q);
+const encode=A=>A.reduce((v,a,i)=>v+((a%q+q)%q)*q**(mode?i:n*n-1-i),0);
+function sum(x,y){let a=decode(x),b=decode(y);return encode(a.map((v,i)=>v+b[i]));}
+function mul(x,y){
+ const a=decode(x),b=decode(y),c=[];
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+  let v=0;for(let k=0;k<n;k++)v+=a[i*n+k]*b[n*k+j];c.push(v);
+ }return encode(c);
+}
+function cycle(p,i){let l=[];while(!l.includes(i)){l.push(i);i=p[i]}return l}
+function init(m){
+ mode=m;n=m?3:2;q=m?2:3;count=q**(n*n);
+ let f=tables[mode],X=Array.from({length:count},(_,i)=>i);
+ columns=[X,f,X.map(x=>sum(x,f[x])),X.map(x=>mul(x,f[x]))];
+ inv=columns.map(c=>X.map(x=>c.indexOf(x)));
+ if(!inv.every(row=>row.every(x=>x>=0))||f.length!==count)throw Error('见证不完整');
+ reverse=new Set(X.map(x=>mul(f[x],x))).size;
+ if(!mode){
+  sigma=f.map(x=>{let [a,b,c,d]=decode(x);return encode([d,-b,-c,a])});
+  if(X.filter(x=>sigma[sigma[x]]!==x).length!==8)throw Error('例外计数不符');
+  cycleRows=[cycle(sigma,7),cycle(sigma,12)];
+ }else{
+  rot=X.map(x=>mul(mul(172,x),99));
+  if(!X.every(x=>f[rot[x]]===rot[f[x]]))throw Error('轨道不符');
+ }
+ $('tern').setAttribute('aria-pressed',String(!m));$('bin').setAttribute('aria-pressed',String(!!m));
+ $('code').textContent=m?'编号 0–511。按行读九个二进制位，左上角是最低位。':'编号 0–80。矩阵按行写成 a、b、c、d，编号为 27a + 9b + 3c + d。';
+ $('num').max=count-1;$('column').value='0';gotoRow(m?1:12)
+}
+function gotoRow(i){$('num').value=columns[+$('column').value][i];render()}
+function chips(xs){return xs.map(i=>'<button data-i="'+i+'" class="'+(r===i?'on':'')+'">'+i+'</button>').join(' → ')}
+function render(){
+ const t=$('num'),v=t.valueAsNumber;
+ if(!Number.isInteger(v)||v<0||v>=count){$('summary').className='bad';$('summary').textContent='请填入 0 到 '+(count-1)+' 之间的整数。';$('cards').innerHTML='';$('orbit').innerHTML='';return}
+ r=inv[+$('column').value][v];$('summary').className='';
+ $('summary').textContent='全表检查通过。函数、和、积各有 '+count+' 个不同输出。当前输入编号为 '+r+'。';
+ $('cards').innerHTML=columns.map((c,i)=>'<div class="card"><strong>'+['X','F(X)','X + F(X)','XF(X)'][i]+'</strong><span class="matrix" style="grid-template-columns:repeat('+n+',1fr)">'+decode(c[r]).map(y=>'<span>'+y+'</span>').join('')+'</span><b># '+c[r]+'</b></div>').join('');
+ if(!mode){
+  let u=sigma[r],v=sigma[u];$('orbit').innerHTML='<strong>'+(r===v?'本行不计入例外':'本行计入例外')+'</strong>　s(X) = '+u+'，s²(X) = '+v+'。其中 s 是先取函数值再取经典伴随。<br>全环有 8 个例外。点下方编号查看相应的输入。<br>秩一圈　'+chips(cycleRows[0])+' ↺<br>可逆圈　'+chips(cycleRows[1])+' ↺';
+ }else{
+  let xs=cycle(rot,r);
+  $('orbit').innerHTML='<strong>'+(xs.length===1?'共轭固定点':'七元共轭轨道')+'</strong>　用编号 172 的矩阵 g 作 X ↦ gXg⁻¹。<br>'+chips(xs)+' ↺<br>全环分成 8 个固定点和 72 个七元轨道。把乘法次序反过来时，F(X)X 只有 '+reverse+' 个不同输出。';
+ }
+}
+$('tern').onclick=()=>init(0);$('bin').onclick=()=>init(1);
+$('column').onchange=()=>gotoRow(r);$('num').oninput=render;
+$('prev').onclick=()=>{$('num').value=(columns[+$('column').value][r]+count-1)%count;render()};
+$('next').onclick=()=>{$('num').value=(columns[+$('column').value][r]+1)%count;render()};
+$('orbit').onclick=e=>{if(e.target.dataset.i!==undefined)gotoRow(+e.target.dataset.i)};
+init(0);
+</script></html>

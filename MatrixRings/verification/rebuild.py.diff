@@ -1,0 +1,42 @@
+--- old/rebuild.py
++++ new/rebuild.py
+@@ -22,9 +22,10 @@
+ def run(args,cwd,env):
+     p=subprocess.run(args,cwd=cwd,env=env,capture_output=True)
+     txt=(p.stdout+p.stderr).decode('utf8',errors='replace').replace('\r\n','\n').strip()
+-    if p.returncode:
++    diagnostic=re.search(r'(?i)\bpanic\b|duplicate normalized declaration|uncaught exception|internal error|\berror:|\bwarning:',txt)
++    if p.returncode or p.stderr.strip() or diagnostic:
+         print(txt[-10000:])
+-        raise SystemExit('exit '+str(p.returncode)+' '+str(args))
++        raise SystemExit('exit '+str(p.returncode)+' or diagnostic/stderr '+str(args))
+     return txt
+ def main():
+     a=argparse.ArgumentParser()
+@@ -103,7 +104,7 @@
+             note('RUN lean '+' '.join(flags+list(args)))
+             t=time.monotonic()
+             out=run([exe,*flags,*args],tmp,env)
+-            note('EXIT 0 elapsed %.2fs' % (time.monotonic()-t))
++            note('EXIT 0 elapsed %.2fs stderr empty diagnostics none' % (time.monotonic()-t))
+             return out
+         for f in proofs:
+             target=f[:-5]+'.olean'
+@@ -138,11 +139,16 @@
+         require(len(re.findall(r'^AXIOMS '+str(nd)+r' declarations,',runout,re.M))==2,'axiom audit')
+         parts={s.split()[1]:int(s.split()[2]) for s in inventory if s.startswith('MODULE ')}
+         require(set(parts)==set(modules) and len(parts)==18,'physical modules')
++        batches=[s for s in inventory if s.startswith('BATCH ')]
++        require(batches==['BATCH '+m+' '+str(parts[m]) for m in modules],'batch coverage')
++        require((nd,nt)==(1172,1031) and sum(parts.values())==nd,'expected complete immutable mathematical content')
++        require(inventory[-1]==match.group(0),'output after replay verdict')
++        require(all(s.startswith(('THEOREM ','DECL ','PHYSICAL ','MODULE ','BATCH ','AXIOMS ','PASS ')) for s in inventory),'unrecognized replay diagnostics')
+         duplicates=sum(i.startswith('DUPLICATE ') for i in inventory)
+         require(sum(parts.values())==nd+duplicates,'physical declarations')
+         require(f'PHYSICAL {nd+duplicates} unique {nd} duplicates {duplicates}' in inventory,'summary')
+         for line in inventory:
+-            if line.startswith(('MODULE ','AXIOMS ','PASS ','PHYSICAL ')):
++            if line.startswith(('MODULE ','BATCH ','AXIOMS ','PASS ','PHYSICAL ')):
+                 note(line)
+         note('IMPORTED '+str(len(imports))+' '+str(sorted(Counter(r[1] for r in imports).items())))
+         rows=['module\towner\tpath\tbytes\tsha256']

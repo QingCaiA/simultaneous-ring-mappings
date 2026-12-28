@@ -1,0 +1,137 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+PIN mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b tracked-clean
+PIN plausible 77e08eddc486491d7b9e470926b3dbe50319451a tracked-clean
+PIN LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c tracked-clean
+PIN importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b tracked-clean
+PIN proofwidgets c4919189477c3221e6a204008998b0d724f49904 tracked-clean
+PIN aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884 tracked-clean
+PIN Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02 tracked-clean
+PIN batteries f5d04a9c4973d401c8c92500711518f7c656f034 tracked-clean
+UNBUILT Cli absent from the import path
+PIN Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0 tracked-clean
+PASS source audit and 273 public theorem names
+SOURCE 7d1338c4af9e7e30b909616a6333bb392926a8b602bb7803db4c34d3957941f3  A1.lean
+SOURCE d5634173224bfc34eda257ae493f5b43da5c919bdb9e08db29747700e7243b9e  Optimal.lean
+SOURCE 72617c2e6fbb4f579acd6e85705becedb59d6507f78c8e1e4e7298f8b3e7d499  R10Core.lean
+SOURCE fef4becf8127aa2892cb9369777daa3c18ae2fcca28f7970fcb189973faeb4ef  R10Construction.lean
+SOURCE 6a1ecea990fd6de7100d2ac908b1e8402597ba5ab967f7cff97856be96bcfbb8  R10Consequences.lean
+SOURCE 8dc4da75d8852838f801c4a9c61360203d1e033a966bac20c0a23fe6f5263343  FieldInstance.lean
+SOURCE 2493d915c47d753aff9b2cbd6a199e27cd89dc458472bc97d02f0911cd63699b  Tables.lean
+SOURCE 7654e93bd0ed9c6e4e4e620727bfb178ea727d3036534b3553fdeb26299ec0f6  Scanner.lean
+SOURCE 87c7b5a6eaca57c850bcb0a38289716f0fb89169e66c46b850900d83f5d94b48  Cover.lean
+SOURCE 934018eab88d1dabffd58e22a6f00e8d3060244b34d2a6ffae9f75e675ed7076  Exhaust.lean
+SOURCE b4f3e391a114237921de3509a2139aed7ec414e1394eb6aaca276e0569b57dd2  Seed.lean
+SOURCE fdeb0780e87a75d589f793101d57c663d642d28c2fa0c2f3c36c60d9ad210799  Balance.lean
+SOURCE 5bc6c94d4a6299bc41e89b418f6d9b55ac2dd3ed3b6e289f94d9018b09cc45db  Book.lean
+SOURCE ccb112b9eb27b30cb76a3bb4a093f8c2064edac62db37ef365c4dcc8159c6a0f  Transport.lean
+SOURCE 893d4245d776046517b5df70023f69586f9e86626db278c3bd2d6f82a1cd88b1  Weight.lean
+SOURCE 8e01e20dac0f8529aa3a888be0d5edced3238dc5d47d34a267c8d4aa1cef7e7f  Graph.lean
+SOURCE 20dc7dc92d73912440394428e87bb66ed95541ef7515351bb155caf08dced40d  Sharp.lean
+SOURCE fc9dcfcc864a882e01ff24fb32bd8f359717a2d3eaf29ee015b2f2dd744e92b9  Binary.lean
+SOURCE 25ce33ff4bb20cff8b3c645e73ae77821767a9b52e5bbbc00522802e5b073a6f  audit/Interface.lean
+SOURCE dc2ece12aba5e7c85b0e1af99b41be75a9057c74fe1df042b96efadd95b42ce5  audit/Replay.lean
+SOURCE 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  lean-toolchain
+SOURCE 82496c38a2e1cabcb59f7c1e7a08d6e15931edf3b1f3174425571fbb55b3f370  lakefile.toml
+SOURCE faef4c115ef8db745f83bf08092d8f17d9f9fdd44449fcb54b65b0fa054168f1  lake-manifest.json
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o A1.olean A1.lean
+EXIT 0 elapsed 7.17s stderr empty diagnostics none
+BUILT A1.olean dca156bdb643af5067db565cd5a4d32baded37d0014a62bce1a2a267e483d038
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Optimal.olean Optimal.lean
+EXIT 0 elapsed 9.00s stderr empty diagnostics none
+BUILT Optimal.olean 244c8cc10119d3b707f3fed9a80135482587cfff46ff618d441679b7fe9931d3
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o R10Core.olean R10Core.lean
+EXIT 0 elapsed 16.42s stderr empty diagnostics none
+BUILT R10Core.olean c4b32ac9f2d257943580aee6b1ad32d1ce8a493519f99cac11a0b9250fe0f927
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o R10Construction.olean R10Construction.lean
+EXIT 0 elapsed 13.36s stderr empty diagnostics none
+BUILT R10Construction.olean 9a0b7c9d1590d6e94903c8af9c7b9efd686d7674e3662a1a3b9baf7409bffd2a
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o R10Consequences.olean R10Consequences.lean
+EXIT 0 elapsed 10.89s stderr empty diagnostics none
+BUILT R10Consequences.olean 965a256ad9d974a5d48231107486b1abcfae2033f0dfeab6f3bfa925c187afd2
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o FieldInstance.olean FieldInstance.lean
+EXIT 0 elapsed 5.02s stderr empty diagnostics none
+BUILT FieldInstance.olean 52a957124551100ef47ebfca37960867aad453435b26ad6d8c58404a9af9f9b1
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Tables.olean Tables.lean
+EXIT 0 elapsed 5.98s stderr empty diagnostics none
+BUILT Tables.olean 6bda7f87772447db661e956c90109faa5f0368c3d2279e59c3916dcff47a776d
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Scanner.olean Scanner.lean
+EXIT 0 elapsed 5.69s stderr empty diagnostics none
+BUILT Scanner.olean b8c0b1780181e3dcffe2fbb2e4cf53d92482c809128b45a627958e5772abcba0
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Cover.olean Cover.lean
+EXIT 0 elapsed 6.97s stderr empty diagnostics none
+BUILT Cover.olean 3a48e9ef927f4ed634eab97fc794e94b0bb12a077dcb2839d26d1a709fc7fada
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Exhaust.olean Exhaust.lean
+EXIT 0 elapsed 134.14s stderr empty diagnostics none
+BUILT Exhaust.olean 823281e467012605023de8bd8fadf611ccb1352e2fe5c2869a7e8f060e152282
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Seed.olean Seed.lean
+EXIT 0 elapsed 6.45s stderr empty diagnostics none
+BUILT Seed.olean 3b11081c35b15c22d37df295fe24fbaa936c1a8c577d45f27a7601f592c4bb30
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Balance.olean Balance.lean
+EXIT 0 elapsed 15.78s stderr empty diagnostics none
+BUILT Balance.olean 962f64e397717fd59f0d6f99436e2e80205577f06cf1a60ff13018ab5bb70e28
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Book.olean Book.lean
+EXIT 0 elapsed 70.92s stderr empty diagnostics none
+BUILT Book.olean ab1ef79bbe6d22de8fb57e072d83c4b5647e26978efa32b0a37d000a12ee871c
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Transport.olean Transport.lean
+EXIT 0 elapsed 6.58s stderr empty diagnostics none
+BUILT Transport.olean 52511e5f04700c9509bc9bbd401b635b956a9682c041cae97c05041e30802175
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Weight.olean Weight.lean
+EXIT 0 elapsed 17.61s stderr empty diagnostics none
+BUILT Weight.olean b7fcd89b0b934ff0a3dc8abebcfc8d6f7fc965208ed99f21580c1c5ba3dc8f8c
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Graph.olean Graph.lean
+EXIT 0 elapsed 11.38s stderr empty diagnostics none
+BUILT Graph.olean 2f4ac07abd0dd83d384969dcf7c1ab5976f8c53bdc3446726169a53ab59ef782
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Sharp.olean Sharp.lean
+EXIT 0 elapsed 14.17s stderr empty diagnostics none
+BUILT Sharp.olean 37cb8d349d77e586cbf4a8dcf587bb98a0e0deae5907e651147ae37bd28455b2
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true -o Binary.olean Binary.lean
+EXIT 0 elapsed 12.00s stderr empty diagnostics none
+BUILT Binary.olean 9152882115de5f0fb59d2965e9e5bb26a7ad99e914d5565cc97d37983d6b0c7f
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true audit/Interface.lean
+EXIT 0 elapsed 28.20s stderr empty diagnostics none
+PASS literal interface and axiom reports
+RUN lean -j1 -t0 -DElab.async=false -DwarningAsError=true --run audit/Replay.lean
+EXIT 0 elapsed 174.33s stderr empty diagnostics none
+MODULE A1 46
+MODULE R10Core 166
+MODULE Tables 14
+MODULE Scanner 15
+MODULE FieldInstance 17
+MODULE Book 95
+MODULE R10Construction 58
+MODULE R10Consequences 93
+MODULE Optimal 58
+MODULE Balance 16
+MODULE Transport 31
+MODULE Weight 16
+MODULE Cover 48
+MODULE Exhaust 408
+MODULE Seed 20
+MODULE Graph 12
+MODULE Sharp 13
+MODULE Binary 46
+PHYSICAL 1172 unique 1172 duplicates 0
+AXIOMS 1172 declarations, 12414 visited, union #[propext, Quot.sound, Classical.choice]
+BATCH A1 46
+BATCH Optimal 58
+BATCH R10Core 166
+BATCH R10Construction 58
+BATCH R10Consequences 93
+BATCH FieldInstance 17
+BATCH Tables 14
+BATCH Scanner 15
+BATCH Cover 48
+BATCH Exhaust 408
+BATCH Seed 20
+BATCH Balance 16
+BATCH Book 95
+BATCH Transport 31
+BATCH Weight 16
+BATCH Graph 12
+BATCH Sharp 13
+BATCH Binary 46
+AXIOMS 1172 declarations, 12414 visited, union #[propext, Quot.sound, Classical.choice]
+PASS kernel replay: 18 modules, 1172 declarations, 1031 theorems
+IMPORTED 2765 [('LeanSearchClient', 4), ('Qq', 12), ('aesop', 130), ('batteries', 71), ('importGraph', 2), ('mathlib', 1259), ('plausible', 8), ('proofwidgets', 7), ('toolchain', 1272)]
+IMPORTS_SHA256 dc0a44abf6c2f59b14a9d3994891923a68ac675e3ea52dc14a0a2437a61384b5
+PASS isolated compilation and verification

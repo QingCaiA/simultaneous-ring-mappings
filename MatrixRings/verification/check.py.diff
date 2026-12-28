@@ -1,0 +1,21 @@
+--- old/check.py
++++ new/check.py
+@@ -17,6 +17,9 @@
+ build=rd('verification/build.txt')
+ inventory=rd('verification/replay.txt')
+ api=rd('verification/interface.txt')
++require(not re.search(r'(?i)\bpanic\b|duplicate normalized declaration|uncaught exception|internal error|\berror:|\bwarning:',build+inventory+api),'diagnostic in verification log')
++require(build.count('stderr empty diagnostics none')==20,'stderr completeness')
++require(inventory.splitlines()[-1]=='PASS kernel replay: 18 modules, 1172 declarations, 1031 theorems','replay trailer')
+ require('PASS isolated compilation and verification' in build,'no isolated verification')
+ require(len(re.findall('^EXIT 0 ',build,re.M))==20,'Lean exits')
+ require('warning:' not in api and 'error:' not in api,'interface diagnostics')
+@@ -26,6 +29,8 @@
+ sources=set(re.findall(r'^SOURCE \w+  (.+\.lean)$',build,re.M))
+ require(sources=={p.relative_to(base/'Lean').as_posix() for p in (base/'Lean').rglob('*.lean')},'source set')
+ mods=dict(re.findall(r'^MODULE (\S+) (\d+)$',inventory,re.M))
++batches=re.findall(r'^BATCH (\S+) (\d+)$',inventory,re.M)
++require(len(batches)==18 and dict(batches)==mods and sum(int(b) for _,b in batches)==1172,'kernel batch coverage')
+ names=re.findall(r'^(?:THEOREM|DECL) (.+)$',inventory,re.M)
+ dups=re.findall(r'^DUPLICATE (.+)$',inventory,re.M)
+ require(len(set(names))==len(names) and len(mods)==18 and sum(map(int,mods.values()))==len(names)+len(dups),'inventory')

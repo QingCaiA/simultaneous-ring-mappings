@@ -1,3 +1,15 @@
+## [Simultaneous complete mappings of two finite matrix rings](MatrixRings/README.md)
+
+两种有限矩阵环上函数、和与积同时为双射的构造
+
+We require a single function F on a finite matrix ring to make the maps X ↦ F(X), X ↦ X + F(X) and X ↦ X F(X) each a bijection on the whole ring, with multiplication in the displayed order. On the 2 by 2 matrices over the field with three elements (81 inputs), put s(X) = adj(F(X)), where adj is the classical adjugate. Among all such functions F, the minimum number of inputs with s(s(X)) ≠ X is eight, and this minimum is attained. On the 3 by 3 matrices over the binary field, we exhibit a solution on all 512 inputs. The archive includes both witness tables and a verification procedure for replaying the Lean declarations.
+
+This software supplement contains Lean 4.19.0 sources, Chinese mathematical notes and verification records. Formal checks cover the stated Lean declarations and use precompiled dependencies. QingCaiA directed the research. OpenAI Codex contributed proofs, software and documentation. Gemini Helium reviewed the draft release wording. This release makes no claim of priority or of independent human peer review.
+
+[数学报告](MatrixRings/研究结论.md) · [Verification](MatrixRings/复现说明.md) · [Previous snapshot](https://github.com/QingCaiA/simultaneous-ring-mappings/tree/90a9bd31eb1a37ba94a8bca073b19db37d994769)
+
+---
+
 # Simultaneous complete mappings of finite rings
 
 [中文说明](README.zh-CN.md) · [Proof guide](NOTE.md) · [Claim index](CLAIMS.md) · [Priority review](PRIORITY.md) · [Lean transcript](verification/check.txt)

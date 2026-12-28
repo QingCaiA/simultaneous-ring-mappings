@@ -1,0 +1,4 @@
+n=5 split=0 steps=385840 valid=0 parity=0
+n=7 split=0 steps=43357728 valid=0 parity=0
+n=7 split=3 steps=61474364 valid=0 parity=0
+n=7 split=4 steps=45741212 valid=1152 parity=0

@@ -1,0 +1,8 @@
+n, first cycle length (0=single), permitted marked patterns, sign-feasible assignments, passing S
+4 0 1 48 0
+5 0 1 48 0
+6 0 6 5856 0
+6 3 6 6480 0
+7 0 5 10944 0
+7 3 10 5616 0
+PASS all marked cycle types excluded

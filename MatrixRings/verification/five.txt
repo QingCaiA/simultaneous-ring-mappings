@@ -1,0 +1,40 @@
+edges 122096
+trial 1 first 72
+best 278
+best 279
+best 280
+best 281
+best 282
+best 283
+best 284
+trial 6 first 73
+trial 11 first 72
+trial 16 first 72
+trial 21 first 72
+trial 26 first 77
+best 285
+trial 31 first 72
+trial 36 first 73
+trial 41 first 73
+trial 46 first 72
+trial 51 first 84
+best 286
+trial 56 first 72
+trial 61 first 72
+trial 66 first 72
+trial 71 first 72
+trial 76 first 72
+trial 81 first 78
+trial 86 first 73
+trial 91 first 72
+trial 96 first 75
+trial 101 first 72
+trial 106 first 72
+trial 111 first 72
+trial 116 first 72
+trial 121 first 95
+trial 126 first 77
+trial 131 first 72
+trial 136 first 73
+trial 141 first 75
+trial 146 first 72

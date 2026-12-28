@@ -1,0 +1,35 @@
+--- old/Lean/audit/Replay.lean
++++ new/Lean/audit/Replay.lean
+@@ -72,7 +72,31 @@
+   if base.header.moduleNames.any project then throw <| IO.userError "project in base"
+   for (k, _) in ds do
+     if base.contains k then throw <| IO.userError s!"name conflict {k}"
+-  let checked ← base.replay ds
++  -- Each original module gets its own elaborator name index. The accumulator is
++  -- always the kernel environment just checked by Lean, never the source environment.
++  let mut checked := base
++  let mut count := 0
++  for n in expected do
++    let some idx := source.header.moduleNames.idxOf? n
++      | throw <| IO.userError s!"missing source module {n}"
++    let data := source.header.moduleData[idx]!
++    let mut batch : Std.HashMap Name ConstantInfo := {}
++    for ci in data.constants do
++      let k := ci.name
++      if checked.toKernelEnv.find? k |>.isSome then
++        throw <| IO.userError s!"unexpected existing declaration {k}"
++      if batch.contains k then throw <| IO.userError s!"local duplicate {k}"
++      batch := batch.insert k ci
++    let step ← checked.replay batch
++    checked := Environment.ofKernelEnv step.toKernelEnv
++    for (k,ci) in batch do
++      let some got := checked.toKernelEnv.find? k
++        | throw <| IO.userError s!"missing after batch {n}: {k}"
++      unless sameInfo ci got do throw <| IO.userError s!"mismatched after batch {n}: {k}"
++    count := count + batch.size
++    IO.println s!"BATCH {n} {batch.size}"
++  unless count == physical && count == ds.size do
++    throw <| IO.userError "replay count mismatch"
+   for (k,ci) in ds do
+     let some got := checked.checked.get.find? k | throw <| IO.userError s!"missing replay {k}"
+     unless sameInfo ci got do throw <| IO.userError s!"replayed declaration mismatch {k}"

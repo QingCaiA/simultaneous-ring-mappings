@@ -1,0 +1,8 @@
+M2 F3 |F,S,P|=81 each. Exceptions: [7, 12, 15, 19, 28, 29, 45, 57] long cycles: [[7, 57, 45, 19], [12, 15, 28, 29]]
+GL bad sums / rank one bad sums [2, 6, 43, 53] [3, 49, 54, 67]
+M2 F3 verified 81^2 product and sum cells and all 2304 rotations onto 136 representatives
+M3 F2 |F,S,P|=512 each. Fixed inputs: [0, 99, 172, 207, 273, 370, 445, 478] rank counts: {0: 1, 1: 49, 2: 294, 3: 168}
+M3 F2 action, rank 1/2/3 free orbits: [7, 42, 23]
+M3 F2 reversed order F(X)*X has distinct count 295
+GL2 F5 old certificate only: F,P each 480 exceptions 0; distinct sums 336 S(30)=S(35)=0
+PASS

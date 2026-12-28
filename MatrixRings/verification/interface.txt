@@ -1,0 +1,529 @@
+@[reducible] def A1.M : Type :=
+Matrix (Fin 2) (Fin 2) (ZMod 3)
+def A1.f : A1.M → A1.M :=
+fun X => A1.coord.symm (A1.lookup A1.values (A1.coord X))
+def A1.number : A1.T → ℕ :=
+fun v => 27 * v.1.val + 9 * v.2.1.val + 3 * v.2.2.1.val + v.2.2.2.val
+def A1.values : List ℕ :=
+let y :=
+  let y :=
+    let y :=
+      let y := [38, 45, 74, 66, 12, 6];
+      27 :: 25 :: 1 :: 17 :: 26 :: y;
+    let y := 71 :: 65 :: 37 :: 72 :: 32 :: y;
+    20 :: 23 :: 42 :: 5 :: 61 :: y;
+  let y :=
+    let y := 43 :: 67 :: 10 :: 16 :: 79 :: y;
+    76 :: 22 :: 57 :: 56 :: 60 :: y;
+  let y := 36 :: 53 :: 46 :: 35 :: 29 :: y;
+  18 :: 62 :: 13 :: 51 :: 70 :: y;
+let y :=
+  let y :=
+    let y := 15 :: 54 :: 64 :: 69 :: 77 :: y;
+    63 :: 31 :: 47 :: 9 :: 34 :: y;
+  let y := 75 :: 14 :: 11 :: 55 :: 24 :: y;
+  7 :: 58 :: 59 :: 73 :: 41 :: y;
+let y :=
+  let y := 28 :: 48 :: 39 :: 4 :: 30 :: y;
+  44 :: 80 :: 21 :: 49 :: 78 :: y;
+let y := 2 :: 33 :: 8 :: 40 :: 52 :: y;
+0 :: 50 :: 19 :: 68 :: 3 :: y
+def R10.sigma.{u_1} : {K : Type u_1} → [inst : Field K] → (R10.M K → R10.M K) → R10.M K → Matrix (Fin 2) (Fin 2) K :=
+fun {K} [Field K] f x => adjugate (f x)
+def R10.bad.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → (R10.M K → R10.M K) → Finset (R10.M K) :=
+fun {K} [Field K] [Fintype K] [DecidableEq K] s => {x ∈ R10.gl K | s (s x) ≠ x}
+def R10.gl.{u_2} : (K : Type u_2) → [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → Finset (R10.M K) :=
+fun K [Field K] [Fintype K] [DecidableEq K] => {x | det x ≠ 0}
+def R10.layer.{u_1} : {K : Type u_1} → [inst : Field K] → Finset (R10.M K) → (R10.M K → R10.M K) → Prop :=
+fun {K} [Field K] S f => Set.BijOn f ↑S ↑S ∧ Set.BijOn (fun x => x * f x) ↑S ↑S
+def Eight.total : (A1.M → A1.M) → Finset A1.M :=
+fun F => {x | adjugate (F (adjugate (F x))) ≠ x}
+def Eight.allBad : (A1.M → A1.M) → Finset A1.M :=
+fun s => {x | s (s x) ≠ x}
+def Eight.move : A1.M → A1.M → A1.M → A1.M :=
+fun a b x => Eight.conj a (x * b)
+def Eight.graph : A1.M → A1.M → (A1.M → A1.M) → Finset Eight.Arc :=
+fun a b s => image (Eight.arc a b s) (R10.bad s)
+structure Eight.Law (sc : Bool) (E : Finset Eight.Arc) : Prop
+number of parameters: 2
+fields:
+  Eight.Law.source : Set.InjOn Prod.fst ↑E
+  Eight.Law.target : Set.InjOn Prod.snd ↑E
+  Eight.Law.product : Set.InjOn Eight.pr ↑E
+  Eight.Law.valid : ∀ (x y : ℕ), (x, y) ∈ E → x ∈ Eight.units ∧ y ∈ Eight.units
+  Eight.Law.longer : ∀ (x y : ℕ), (x, y) ∈ E → x ≠ y ∧ (y, x) ∉ E
+  Eight.Law.rules : ∀ (x y : ℕ),
+      (x, y) ∈ E →
+        Eight.jn (Eight.pn x y) = Eight.pn y x ∧
+          Eight.jn (Eight.pn y x) = Eight.pn x y ∧
+            Eight.follow x (Eight.pn y x) = y ∧
+              (Eight.pn y x = Eight.pn x y ↔ Eight.neg x = y) ∧ (Eight.pn y x = Eight.pn x y → sc = true)
+  Eight.Law.mates : ∀ p ∈ image Eight.pr E, Eight.jn p ∈ image Eight.pr E
+  Eight.Law.perm : image Prod.fst E = image Prod.snd E
+  Eight.Law.test : ∀ (l : List Eight.Arc), l.Nodup → l.toFinset = E → Eight.done l = true
+constructor:
+  Eight.Law.mk {sc : Bool} {E : Finset Eight.Arc} (source : Set.InjOn Prod.fst ↑E) (target : Set.InjOn Prod.snd ↑E)
+    (product : Set.InjOn Eight.pr ↑E) (valid : ∀ (x y : ℕ), (x, y) ∈ E → x ∈ Eight.units ∧ y ∈ Eight.units)
+    (longer : ∀ (x y : ℕ), (x, y) ∈ E → x ≠ y ∧ (y, x) ∉ E)
+    (rules :
+      ∀ (x y : ℕ),
+        (x, y) ∈ E →
+          Eight.jn (Eight.pn x y) = Eight.pn y x ∧
+            Eight.jn (Eight.pn y x) = Eight.pn x y ∧
+              Eight.follow x (Eight.pn y x) = y ∧
+                (Eight.pn y x = Eight.pn x y ↔ Eight.neg x = y) ∧ (Eight.pn y x = Eight.pn x y → sc = true))
+    (mates : ∀ p ∈ image Eight.pr E, Eight.jn p ∈ image Eight.pr E) (perm : image Prod.fst E = image Prod.snd E)
+    (test : ∀ (l : List Eight.Arc), l.Nodup → l.toFinset = E → Eight.done l = true) : Eight.Law sc E
+def Eight.Prior : Finset Eight.Arc → List Eight.Arc → ℕ → ℕ → Prop :=
+fun E l x h => x ≠ h → ((l.headD (0, 0)).1, x) ∈ E
+def Eight.units : List ℕ :=
+let y :=
+  let y :=
+    let y := [73, 74, 75, 77, 78, 79];
+    64 :: 65 :: 66 :: 67 :: 69 :: 71 :: y;
+  let y := 55 :: 56 :: 58 :: 59 :: 61 :: 62 :: y;
+  46 :: 47 :: 48 :: 49 :: 51 :: 53 :: y;
+let y :=
+  let y := 37 :: 38 :: 39 :: 41 :: 42 :: 43 :: y;
+  28 :: 29 :: 31 :: 32 :: 34 :: 35 :: y;
+let y := 21 :: 22 :: 23 :: 24 :: 25 :: 26 :: y;
+12 :: 13 :: 14 :: 15 :: 16 :: 17 :: y
+def Eight.reps : List Eight.Arc :=
+let y :=
+  let y :=
+    let y :=
+      let y :=
+        let y := [(56, 15), (56, 16), (56, 17), (56, 28), (56, 56)];
+        (28, 56) :: (56, 12) :: (56, 13) :: (56, 14) :: y;
+      let y := (28, 15) :: (28, 16) :: (28, 17) :: (28, 28) :: y;
+      (17, 75) :: (28, 12) :: (28, 13) :: (28, 14) :: y;
+    let y :=
+      let y := (17, 39) :: (17, 42) :: (17, 43) :: (17, 48) :: (17, 56) :: y;
+      (17, 28) :: (17, 29) :: (17, 32) :: (17, 34) :: y;
+    let y := (17, 21) :: (17, 22) :: (17, 23) :: (17, 24) :: y;
+    (17, 14) :: (17, 15) :: (17, 16) :: (17, 17) :: y;
+  let y :=
+    let y :=
+      let y := (16, 49) :: (16, 56) :: (16, 69) :: (17, 12) :: (17, 13) :: y;
+      (16, 35) :: (16, 39) :: (16, 42) :: (16, 48) :: y;
+    let y := (16, 24) :: (16, 28) :: (16, 29) :: (16, 31) :: y;
+    (16, 17) :: (16, 21) :: (16, 22) :: (16, 23) :: y;
+  let y :=
+    let y := (16, 12) :: (16, 13) :: (16, 14) :: (16, 15) :: (16, 16) :: y;
+    (15, 49) :: (15, 56) :: (15, 71) :: (15, 77) :: y;
+  let y := (15, 32) :: (15, 35) :: (15, 41) :: (15, 43) :: y;
+  (15, 21) :: (15, 22) :: (15, 23) :: (15, 28) :: y;
+let y :=
+  let y :=
+    let y :=
+      let y := (15, 13) :: (15, 14) :: (15, 15) :: (15, 16) :: (15, 17) :: y;
+      (14, 56) :: (14, 67) :: (14, 78) :: (15, 12) :: y;
+    let y := (14, 35) :: (14, 39) :: (14, 42) :: (14, 53) :: y;
+    (14, 25) :: (14, 26) :: (14, 28) :: (14, 31) :: y;
+  let y :=
+    let y := (14, 14) :: (14, 15) :: (14, 16) :: (14, 17) :: (14, 24) :: y;
+    (13, 66) :: (13, 79) :: (14, 12) :: (14, 13) :: y;
+  let y := (13, 41) :: (13, 42) :: (13, 51) :: (13, 56) :: y;
+  (13, 26) :: (13, 28) :: (13, 32) :: (13, 34) :: y;
+let y :=
+  let y :=
+    let y := (13, 15) :: (13, 16) :: (13, 17) :: (13, 24) :: (13, 25) :: y;
+    (12, 71) :: (13, 12) :: (13, 13) :: (13, 14) :: y;
+  let y := (12, 53) :: (12, 56) :: (12, 59) :: (12, 62) :: y;
+  (12, 38) :: (12, 41) :: (12, 43) :: (12, 47) :: y;
+let y :=
+  let y := (12, 29) :: (12, 31) :: (12, 32) :: (12, 34) :: (12, 35) :: y;
+  (12, 24) :: (12, 25) :: (12, 26) :: (12, 28) :: y;
+let y := (12, 16) :: (12, 17) :: (12, 22) :: (12, 23) :: y;
+(12, 12) :: (12, 13) :: (12, 14) :: (12, 15) :: y
+Eight.id_mul (x y : A1.M) : Eight.idn (x * y) = Eight.mn (Eight.idn x) (Eight.idn y)
+Eight.id_add (x y : A1.M) : Eight.idn (x + y) = Eight.an (Eight.idn x) (Eight.idn y)
+Eight.id_j (x : A1.M) : Eight.idn (adjugate x) = Eight.jn (Eight.idn x)
+Eight.id_d (x : A1.M) : (det x).val = Eight.dn (Eight.idn x)
+Eight.unit_trial :
+  (Eight.units.all fun x =>
+      Eight.units.all fun y =>
+        Eight.follow x (Eight.pn y x) == y && (Eight.pn x y == Eight.pn y x) == (x == y || Eight.neg x == y)) =
+    true
+Eight.representatives {x y : A1.M} (hx : det x ≠ 0) (hy : det y ≠ 0) :
+  ∃ a, det a ≠ 0 ∧ (Eight.idn (Eight.conj a x), Eight.idn (Eight.conj a y)) ∈ Eight.reps
+Eight.weighted {s : A1.M → A1.M} {a b : A1.M} (ha : det a ≠ 0) (hb : det b ≠ 0) (hs : Bijective s)
+  (hp : Bijective (R10.edge s)) : ∏ x ∈ R10.bad s, Eight.W (Eight.actP a b (R10.edge s x)) * det (Eight.move a b x) = -1
+Eight.mov_sum {a b : A1.M} (ha : det a ≠ 0) (hb : det b ≠ 0) (x y : A1.M) :
+  Eight.actS (Eight.conj a b⁻¹) (Eight.move a b x) (Eight.move a b y) = Eight.conj a (x + adjugate y)
+Eight.mov_rsum {a b : A1.M} {s : A1.M → A1.M} (ha : det a ≠ 0) (hs : Bijective s) (hp : Bijective (R10.edge s))
+  (hd : Bijective fun x => x + adjugate (s x)) (he : Eight.allBad s = R10.bad s) :
+  (∑ x ∈ R10.bad s, adjugate (Eight.move a b (s x)) * Eight.move a b x).adjugate =
+    ∑ x ∈ R10.bad s, adjugate (Eight.move a b (s x)) * Eight.move a b x
+Eight.Law.start_ok {sc : Bool} {E : Finset Eight.Arc} (d : Eight.Law sc E) (a b : ℕ)
+  (m : (Eight.seed sc a b).toFinset ⊆ E) (r : ℕ) (hp : 0 < r) (hr : #E = r + (Eight.seed sc a b).length) :
+  Eight.start sc r a b = true
+Eight.Law.seedpool {sc : Bool} {E : Finset Eight.Arc} {l : List Eight.Arc} (d : Eight.Law sc E) (n : l.Nodup)
+  (m : l.toFinset ⊆ E) :
+  Eight.Pool E (E \ l.toFinset)
+    (List.filter (fun p => !(List.map Eight.pr l).contains (Eight.jn p)) (List.map Eight.pr l))
+Eight.Law.endgame {sc : Bool} {E : Finset Eight.Arc} {l : List Eight.Arc} (d : Eight.Law sc E) (n : l.Nodup)
+  (m : l.toFinset ⊆ E) : Eight.Endgame (E \ l.toFinset) l
+def Eight.Pool : Finset Eight.Arc → Finset Eight.Arc → List ℕ → Prop :=
+fun E R ms => ms.Nodup ∧ ∀ (p : ℕ), p ∈ ms ↔ p ∈ image Eight.pr E ∧ Eight.jn p ∈ image Eight.pr R ∧ p ∉ image Eight.pr R
+def Eight.Flow : Finset Eight.Arc → ℕ → ℕ → Prop :=
+fun R x h =>
+  ∀ (z : ℕ),
+    ((∑ e ∈ R, if e.1 = z then 1 else 0) + if h = z then 1 else 0) =
+      (∑ e ∈ R, if e.2 = z then 1 else 0) + if x = z then 1 else 0
+def Eight.tour : Bool → ℕ → ℕ → ℕ → List ℕ → List Eight.Arc → Bool :=
+fun sc =>
+  Nat.rec (motive := fun x => ℕ → ℕ → List ℕ → List Eight.Arc → Bool) (fun x x x x => false) fun k next x h ms l =>
+    if x = h then
+      decide (3 ≤ k + 1) &&
+        List.casesOn ms (Eight.units.any fun z => Eight.advance sc k z z [] l next) fun p ps =>
+          Eight.units.any fun z =>
+            let y := Eight.follow z p;
+            next y z ps ((z, y) :: l)
+    else if k = 0 then Eight.last sc x h ms l else Eight.advance sc k x h ms l next
+def Eight.advance : Bool → ℕ → ℕ → ℕ → List ℕ → List Eight.Arc → (ℕ → ℕ → List ℕ → List Eight.Arc → Bool) → Bool :=
+fun sc k x h ms l next =>
+  let b := l.headD (0, 0);
+  let cont := fun y ns => (x == h || !y == b.1) && (decide (3 ≤ k) || !y == h) && next y h ns ((x, y) :: l);
+  (ms.any fun p => cont (Eight.follow x p) (ms.erase p)) || sc && decide (ms.length ≤ k) && cont (Eight.neg x) ms ||
+    decide (ms.length < k) && Eight.units.any fun y => !x == y && !Eight.neg x == y && cont y (Eight.pn x y :: ms)
+def Eight.check : Eight.Arc → Bool :=
+fun ab =>
+  !Eight.start false 2 ab.1 ab.2 && !Eight.start false 4 ab.1 ab.2 && !Eight.start true 1 ab.1 ab.2 &&
+        !Eight.start true 2 ab.1 ab.2 &&
+      !Eight.start true 3 ab.1 ab.2 &&
+    !Eight.start true 4 ab.1 ab.2
+def Eight.done : List Eight.Arc → Bool :=
+fun l =>
+  ((List.map Eight.term l).prod % 3 == 2 &&
+      let z := List.foldr Eight.an 0 (List.map Eight.rv l);
+      z == Eight.jn z) &&
+    Eight.units.any fun h => Eight.sumOK (List.map (Eight.sm h) l)
+theorem Eight.sharp : (∀ (F : A1.M → A1.M),
+    Bijective F → (Bijective fun x => x + F x) → (Bijective fun x => x * F x) → 8 ≤ #(Eight.total F)) ∧
+  ∃ F, Bijective F ∧ (Bijective fun x => x + F x) ∧ (Bijective fun x => x * F x) ∧ #(Eight.total F) = 8 :=
+⟨Eight.lower, Exists.intro A1.f ⟨A1.f_spec.left, ⟨A1.f_spec.right.left, ⟨A1.f_spec.right.right, Eight.attained⟩⟩⟩⟩
+@[reducible] def Binary.M : Type :=
+Matrix (Fin 3) (Fin 3) (ZMod 2)
+def Binary.f : Binary.M → Binary.M :=
+fun X => Binary.coord.symm (Binary.lookup (Binary.coord X))
+def Binary.num : Binary.T → ℕ :=
+fun x =>
+  1 * x.1.val + 2 * x.2.1.val + 4 * x.2.2.1.val + 8 * x.2.2.2.1.val + 16 * x.2.2.2.2.1.val + 32 * x.2.2.2.2.2.1.val +
+        64 * x.2.2.2.2.2.2.1.val +
+      128 * x.2.2.2.2.2.2.2.1.val +
+    256 * x.2.2.2.2.2.2.2.2.val
+def Binary.lookup : Binary.T → Binary.T :=
+fun x => Binary.vec (Binary.readAt Binary.values (Binary.num x))
+def Binary.readAt : ℕ → ℕ → ℕ :=
+fun table n => table >>> (9 * n) % 512
+def Binary.values : ℕ :=
+5265873584492758713218539323010263707120703977424352922374035724759817752710027469847011204290656340129071370851753325947509866435519560477594394629814958150407158732743978790201231016850073802356541143562508956175515561485799597038370677661366916661914957848935307649902478078212628540211445390697746581456461827126731488220920768574406282821718700275094125888962292352262206124547738131925903207529514736919827878133100459076372455086318452624381742935174850579747581827226192488051479776336000096934625342218243239175108360639793331092379431042648442315438421889078314110282343841556857929766826604656394036296055787910809502898662956882530324404368133921130284370818945529791326665945979573285377284500401582488689635573886269652301917589227183296850054548455174362421782490674035745268997483812082497815848541822390268303525285915090985389930315703740997217764520355278053556005057358457075402516162703258192616170290982243446763406679387803894423309774573943579981881527867399026899669745142331986720113106352763724589237247674603108453263252848667440731294340499920478396934865064889555240031573928996024001035449780865991771227192742874720291450102897192664660683802172771715070436274033059124479885878866241280701640670798560907100798997506202028703742274890111131483816476040369164290651040865456735696592116736126313345349299236579563714853082988173381266259480500605196206592
+theorem Binary.simultaneous : ∃ F, Bijective F ∧ (Bijective fun X => X + F X) ∧ Bijective fun X => X * F X :=
+Exists.intro Binary.f Binary.witness
+R10.same_values.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] (q : Odd (Fintype.card K)) (n : ℕ) :
+  (∃ f, Bijective f ∧ (Bijective fun x => x * f x) ∧ #(R10.bad (R10.sigma f)) = n) ↔
+    ∃ g, R10.layer (R10.gl K) g ∧ #(R10.bad (R10.sigma g)) = n
+R10.master.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {s : R10.M K → R10.M K} (q : Odd (Fintype.card K))
+  (hs : Bijective s) (hg : Bijective (R10.edge s)) : ∏ x ∈ R10.bad s, R10.weight (R10.edge s x) / det x = R10.signQ K
+A1.f_spec : Bijective A1.f ∧ (Bijective fun X => X + A1.f X) ∧ Bijective fun X => X * A1.f X
+Eight.exhausted : Eight.reps.all Eight.check = true
+Eight.Law.tour_ok {sc : Bool} {E R : Finset Eight.Arc} {x h : ℕ} {ms : List ℕ} {l : List Eight.Arc} (d : Eight.Law sc E)
+  (s : R ⊆ E) (w : Eight.Pool E R ms) (g : Eight.Endgame R l) (f : Eight.Flow R x h) (p : Eight.Prior E l x h) {r : ℕ}
+  (size : #R = r) (pos : 0 < r) : Eight.tour sc r x h ms l = true
+Eight.Law.exclude {sc : Bool} {E : Finset Eight.Arc} (d : Eight.Law sc E) {a b : ℕ} (pair : (a, b) ∈ Eight.reps)
+  (m : (Eight.seed sc a b).toFinset ⊆ E) (lo : 4 ≤ #E) (hi : #E ≤ 7) (ev : sc = false → Even #E) : False
+Eight.makeLaw {s : A1.M → A1.M} {a b : A1.M} (ha : det a ≠ 0) (hb : det b ≠ 0) (hs : Bijective s)
+  (hp : Bijective (R10.edge s)) (hd : Bijective fun x => x + adjugate (s x)) (he : Eight.allBad s = R10.bad s)
+  (hz : s 0 = 0) (sc : Bool) (hc : ∀ x ∈ R10.bad s, (R10.edge s x).adjugate = R10.edge s x → sc = true) :
+  Eight.Law sc (Eight.graph a b s)
+Eight.cut {f : A1.M → A1.M} (hf : Bijective f) (hp : Bijective fun x => x * f x)
+  (hi : #(Eight.allBad (R10.sigma f)) ≤ 7) : Eight.allBad (R10.sigma f) = R10.bad (R10.sigma f)
+Eight.reverse_sum {s : A1.M → A1.M} (hs : Bijective s) (hp : Bijective (R10.edge s))
+  (hd : Bijective fun x => x + adjugate (s x)) (he : Eight.allBad s = R10.bad s) :
+  (∑ x ∈ R10.bad s, adjugate (s x) * x).adjugate = ∑ x ∈ R10.bad s, adjugate (s x) * x
+Eight.lower (F : A1.M → A1.M) (hf : Bijective F) (ha : Bijective fun x => x + F x) (hm : Bijective fun x => x * F x) :
+  8 ≤ #(Eight.total F)
+Eight.attained : #(Eight.total A1.f) = 8
+Eight.sharp :
+  (∀ (F : A1.M → A1.M),
+      Bijective F → (Bijective fun x => x + F x) → (Bijective fun x => x * F x) → 8 ≤ #(Eight.total F)) ∧
+    ∃ F, Bijective F ∧ (Bijective fun x => x + F x) ∧ (Bijective fun x => x * F x) ∧ #(Eight.total F) = 8
+Binary.index_f (X : Binary.M) :
+  Binary.num (Binary.entries (Binary.f X)) = Binary.readAt Binary.values (Binary.num (Binary.entries X))
+Binary.witness : Bijective Binary.f ∧ (Bijective fun X => X + Binary.f X) ∧ Bijective fun X => X * Binary.f X
+Binary.simultaneous : ∃ F, Bijective F ∧ (Bijective fun X => X + F X) ∧ Bijective fun X => X * F X
+'A1.number_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.code_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.coord_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.coord_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.values_length' does not depend on any axioms
+'A1.code_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.f_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.four_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.four_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.two_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.ne_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.mem_gl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.mem_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.card_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.prod_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.jj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.dj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.js' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.ji' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.jadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.trI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.jfix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.scal_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.edge_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.sigma_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.de' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.pair_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.edge_gl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.s_gl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.bad_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.bad_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.edge_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.fiber_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.count_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.orient_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.weight_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.weight_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.weight_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.scalar_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.fixed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.twist_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.dtwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.tt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.tn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.aux_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.aux_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.fiber_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.weight_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.sign_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.sign_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.odd_three' depends on axioms: [propext, Quot.sound]
+'R10.odd_one' depends on axioms: [propext, Quot.sound]
+'R10.master' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.determinant_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.other_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.other_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.other_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.other_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.other_gl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.fixed_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.fixed_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.single_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.path_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.cycle_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.letter_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.letter_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.letter_noncentral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.word_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.cycle_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.cycle_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.join_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.word_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.word_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.ratio_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.neg_one_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.len_two' depends on axioms: [propext]
+'R10.len_four' depends on axioms: [propext]
+'R10.at_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.four_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.tr_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.zero_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.anti_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.letter_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.cannot_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.two_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.translated_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.shape_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.equality_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.no_alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.sqrt_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.entry_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.line_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.antidiagonal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.card_gl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.mem_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.card_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.layer_of_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.dup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.dbig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.up_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.big_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.group_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.group_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.prod_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.prod_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.group_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.beta_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.block_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.block_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.block_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.block_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.side_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.bump_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.mix_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.flip_ne' depends on axioms: [propext, Quot.sound]
+'R10.flip_inj' depends on axioms: [propext, Quot.sound]
+'R10.rank_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.rank_out_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.rank_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.to_gl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.glue_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.from_gl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.same_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.multiplicative_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.minimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.no_inverse_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.no_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.unit_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.no_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.no_sigma_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.det_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.no_det_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.three_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.plus_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.plus_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.trace_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.trace_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.plus_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.no_isolated_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.chart_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.chart_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.chart_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.chart_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.scalar_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.rank_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.minus_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.rho_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.rho_opp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.signed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.special_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.special_opp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.special_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.table3_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.table3_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.table3_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.table3_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.table3_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.size_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.count_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.same_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.no_square_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R10.scalar_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.distinct_iff' depends on axioms: [propext, Quot.sound]
+'Eight.Law.jjm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Flow.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Flow.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Flow.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Endgame.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Pool.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Law.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Pool.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Pool.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Pool.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Law.finalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Law.tour_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.exhausted' depends on axioms: [propext, Quot.sound]
+'Eight.map_nd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.mapset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.noentry' depends on axioms: [propext]
+'Eight.Law.seedpool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Law.endgame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Law.fl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Law.start_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Law.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.all_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.qcard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.qodd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.no_loop' does not depend on any axioms
+'Eight.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.jsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.fixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.perm_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.sum_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.reverse_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.real_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_jj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.d_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.unit_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.unit_trial' does not depend on any axioms
+'Eight.conj_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.id_cj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.det_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.cj_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.cj_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.cj_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.cj_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.cj_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.cj_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.cj_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.mov_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.mov_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.act_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.act_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.mov_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.mov_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.mov_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.mov_rsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.arc_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.arc_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.arc_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.arc_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Wval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Wfixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Wpair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Wtransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.term_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.term_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.mx_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.fold_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.rev_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.sum_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.makeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.scalarStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.matrix_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.matrix_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.digits' depends on axioms: [propext, Quot.sound]
+'Binary.index_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
