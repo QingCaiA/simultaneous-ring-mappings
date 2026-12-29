@@ -1,3 +1,15 @@
+## [Product permutations and adjugate defects on two-by-two matrix rings](ProductPairs/README.md)
+
+二阶矩阵环上 F 与 X ↦ XF(X) 同时双射时伴随复合迭代两次的最小例外数
+
+On M₂(F_q) require F and X ↦ XF(X) to be permutations. Put s(X) = adj(F(X)). For q = 3, 5 and 7 the minimum counts of inputs with s(s(X)) ≠ X are 4, 0 and 4, respectively. A separate example for q = 5 satisfies both permutation conditions and s(s(X)) = X everywhere, with 597 distinct sums X + F(X). Lean proofs establish the minima and the example. We do not claim 597 is maximal. Whether F, X ↦ XF(X) and X ↦ X + F(X) can all be permutations for q = 5 remains open here.
+
+OpenAI Codex generated mathematical arguments, Lean code and documentation. Gemini Helium assisted with literature searches and static review of drafts. This software release includes a technical report. It has not undergone human peer review and makes no claim of priority.
+
+[Report and source](ProductPairs/README.md) · [Previous snapshot](https://github.com/QingCaiA/simultaneous-ring-mappings/tree/7e026f98445bc9859b0940f51c1e6d6f9cf6ac3b)
+
+---
+
 ## [Simultaneous complete mappings of two finite matrix rings](MatrixRings/README.md)
 
 两种有限矩阵环上函数、和与积同时为双射的构造

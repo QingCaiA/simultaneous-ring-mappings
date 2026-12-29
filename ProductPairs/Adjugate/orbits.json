@@ -1,0 +1,150 @@
+{
+ "q": 5,
+ "statistics": {
+  "tested": 6144,
+  "involutions": 160,
+  "both": 6,
+  "survivors": 1
+ },
+ "maps": [
+  {
+   "perm": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "scales": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "fixed": 125,
+   "uncovered_products": 40,
+   "first_uncovered": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "uncovered_sums": 0,
+   "keep": false
+  },
+  {
+   "perm": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "scales": [
+    1,
+    2,
+    3,
+    1
+   ],
+   "fixed": 125,
+   "uncovered_products": 60,
+   "first_uncovered": [
+    0,
+    1,
+    3,
+    0
+   ],
+   "uncovered_sums": 0,
+   "keep": false
+  },
+  {
+   "perm": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "scales": [
+    1,
+    3,
+    2,
+    1
+   ],
+   "fixed": 125,
+   "uncovered_products": 60,
+   "first_uncovered": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "uncovered_sums": 0,
+   "keep": false
+  },
+  {
+   "perm": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "scales": [
+    1,
+    4,
+    4,
+    1
+   ],
+   "fixed": 125,
+   "uncovered_products": 40,
+   "first_uncovered": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "uncovered_sums": 0,
+   "keep": false
+  },
+  {
+   "perm": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "scales": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "fixed": 125,
+   "uncovered_products": 40,
+   "first_uncovered": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "uncovered_sums": 0,
+   "keep": false
+  },
+  {
+   "perm": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "scales": [
+    1,
+    4,
+    4,
+    1
+   ],
+   "fixed": 5,
+   "uncovered_products": 0,
+   "first_uncovered": null,
+   "uncovered_sums": 0,
+   "keep": true
+  }
+ ]
+}
