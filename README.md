@@ -1,3 +1,15 @@
+## [Simultaneous permutations under addition and multiplication on full two-by-two matrix rings](MatrixTriples/README.md)
+
+二阶全矩阵环三列同时双射的偶特征分类与五个奇阶域构造
+
+We seek one map F on all two-by-two matrices over a finite field such that F(X), XF(X) and X + F(X) are permutations, including singular matrices. In characteristic two this is possible exactly for field orders greater than two. Over all finite fields, the additional condition F(aX) = aF(X) for every nonzero scalar a is compatible with the three permutations if and only if the characteristic is two and the field order exceeds two. Without requiring full scalar homogeneity we supply explicit solutions for field orders 5, 7, 11, 19 and 23. The general odd case is open. Some optimality arguments and finite table checks lie outside Lean.
+
+Research software and technical report. The verification notes specify the scope of formal proofs, finite checks and written arguments. AI systems assisted with research, drafting and review. This record makes no claim of priority or human peer review.
+
+[Report and source](MatrixTriples/README.md) · [Previous snapshot](https://github.com/QingCaiA/simultaneous-ring-mappings/tree/c3c536c4e40a1106ed82dd4a2a721c6dd8ec81bb)
+
+---
+
 ## [Product permutations and adjugate defects on two-by-two matrix rings](ProductPairs/README.md)
 
 二阶矩阵环上 F 与 X ↦ XF(X) 同时双射时伴随复合迭代两次的最小例外数

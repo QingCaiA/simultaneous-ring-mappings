@@ -1,0 +1,17 @@
+PASS primary, CSV, and four packed Lean arrays
+PASS Replay 435 341 ['Classical.choice', 'Quot.sound', 'propext']
+PASS ReplayPeel 170 150 ['Classical.choice', 'Quot.sound', 'propext']
+PASS 52 64
+PASS 116 patterns [(19, 40, {10: 12, 11: 28}, [286, 293]), (23, 55, {12: 5, 13: 50}, [425, 437])]
+PASS family 7 6 6
+PASS family 19 72 80
+PASS family 23 110 110
+PASS extra 7 9
+PASS extra 11 17
+PASS extra 7 17
+PASS extra 11 9
+PASS extra 9 9
+PASS extra 17 17
+PASS extra 9 17
+PASS extra 17 9
+PASS

@@ -1,0 +1,173 @@
+Crossing.polar.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] (x y : R10.M K) :
+  Matrix.det (x + y) = Matrix.det x + Matrix.det y + Matrix.trace x * Matrix.trace y - (x * y).trace
+'Crossing.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossing.nil_zero.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] (x y : R10.M K) (a : Matrix.det x = 0)
+  (b : Matrix.det y = 0) (c : Matrix.trace x = 0) (d : Matrix.trace y = 0) (e : (x * y).trace = 0) : x * y = 0
+'Crossing.nil_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossing.point.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x) (x : R10.M K) :
+  Crossing.mark x + Crossing.mark (f x) ≤ Crossing.mark (x * f x) + 2 * if Crossing.C f x then 1 else 0
+'Crossing.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossing.seed_injective.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] : Function.Injective Crossing.seed
+'Crossing.seed_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossing.many.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] : Fintype.card K ^ 2 - 1 ≤ ∑ x, Crossing.mark x
+'Crossing.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossing.lower.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x) :
+  Fintype.card K ^ 2 - 1 ≤ 2 * (Crossing.crossings f).card
+'Crossing.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.required {g : Eleven.M → Eleven.M} (e : ScalarOrbit.Homog Eleven.H g) (h : Function.Bijective g)
+  (p : Function.Bijective fun x => x * g x) : 20 ≤ (R10.other (R10.sigma g)).card ∧ 20 ≤ (R10.bad (R10.sigma g)).card
+'Eleven.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.spec {p : ℕ → Bool} (h : ∀ k < 11, Eleven.test p k = true) {i : ℕ} (hi : i < 14641) : p i = true
+'Eleven.spec' depends on axioms: [propext, Quot.sound]
+Eleven.invert (g : Eleven.M → Eleven.M) (t : Eleven.T → Eleven.T) (tab : Eleven.Table)
+  (ht : ∀ (X : Eleven.M), Eleven.en (g X) = t (Eleven.en X))
+  (h : ∀ i < 14641, (Eleven.rd tab (Eleven.num (t (Eleven.vec i))) == i) = true) : Function.Bijective g
+'Eleven.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.digits (x : Eleven.T) : Eleven.num x < 14641 ∧ Eleven.vec (Eleven.num x) = x
+'Eleven.digits' depends on axioms: [propext, Quot.sound]
+Eleven.undo (X : Eleven.M) : Eleven.mat (Eleven.en X) = X
+'Eleven.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.prod_eq (X Y : Eleven.M) : Eleven.en (X * Y) = Eleven.mulT (Eleven.en X) (Eleven.en Y)
+'Eleven.prod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.det_eq (X : Eleven.M) : Eleven.detT (Eleven.en X) = Matrix.det X
+'Eleven.det_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.adj_eq (X : Eleven.M) : Eleven.en (Matrix.adjugate X) = Eleven.adjT (Eleven.en X)
+'Eleven.adj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.homog {f : Eleven.M → Eleven.M} (three : ∀ (X : Eleven.M), f (X + X + X) = f X + f X + f X) :
+  ScalarOrbit.Homog Eleven.H f
+'Eleven.homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.regular : ScalarOrbit.Regular Eleven.H
+'Eleven.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.cardH : Eleven.H.card = 5
+'Eleven.cardH' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.lower.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {H : Finset K} {f : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (reg : ScalarOrbit.Regular H) (hom : ScalarOrbit.Homog H f) (hf : Function.Bijective f)
+  (hp : Function.Bijective fun x => x * f x) :
+  4 * H.card ≤ (R10.other (R10.sigma f)).card ∧ 4 * H.card ≤ (R10.bad (R10.sigma f)).card
+'ScalarOrbit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.layers.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x) (x : R10.M K) :
+  ((f x = 0 ↔ x = 0) ∧ (x * f x = 0 ↔ x = 0)) ∧
+    (Matrix.det (f x) ≠ 0 ↔ Matrix.det x ≠ 0) ∧ ((x * f x).det ≠ 0 ↔ Matrix.det x ≠ 0)
+'R10.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimum.joint :
+  ScalarOrbit.Homog Eleven.H Minimum.F ∧
+    Function.Bijective Minimum.F ∧
+      (Function.Bijective fun x => x * Minimum.F x) ∧
+        (Function.Bijective fun x => x + Minimum.F x) ∧
+          (R10.bad (R10.sigma Minimum.F)).card = 20 ∧
+            Minimum.allBad.card = 30 ∧ (Crossing.crossings Minimum.F).card = 60
+'Minimum.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimum.crossing_lower (f : Eleven.M → Eleven.M) (hf : Function.Bijective f)
+  (hp : Function.Bijective fun x => x * f x) : 60 ≤ (Crossing.crossings f).card
+'Minimum.crossing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimum.cross_count : (Crossing.crossings Minimum.F).card = 60
+'Minimum.cross_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimum.simultaneous : Simultaneous.HasBoth (Matrix (Fin 2) (Fin 2) (ZMod 11))
+'Minimum.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimum.homogeneous : ScalarOrbit.Homog Eleven.H Minimum.F
+'Minimum.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimum.function_perm : Function.Bijective Minimum.F
+'Minimum.function_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimum.product_perm : Function.Bijective fun X => X * Minimum.F X
+'Minimum.product_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimum.sum_perm : Function.Bijective fun X => X + Minimum.F X
+'Minimum.sum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimum.counts : Minimum.allBad.card = 30 ∧ (R10.bad (R10.sigma Minimum.F)).card ≤ 20
+'Minimum.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimum.checked (i : ℕ) (h : i < 14641) : Minimum.ok i = true
+'Minimum.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Simultaneous.HasBoth.{u_1} : (R : Type u_1) → [inst : Add R] → [inst : Mul R] → Prop :=
+fun R [Add R] [Mul R] =>
+  ∃ f, Function.Bijective f ∧ (Function.Bijective fun x => x + f x) ∧ Function.Bijective fun x => x * f x
+@[reducible] def R10.M.{u_2} : Type u_2 → Type u_2 :=
+fun K => Matrix (Fin 2) (Fin 2) K
+def R10.sigma.{u_1} : {K : Type u_1} → [inst : Field K] → (R10.M K → R10.M K) → R10.M K → Matrix (Fin 2) (Fin 2) K :=
+fun {K} [Field K] f x => Matrix.adjugate (f x)
+def R10.bad.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → (R10.M K → R10.M K) → Finset (R10.M K) :=
+fun {K} [Field K] [Fintype K] [DecidableEq K] s => {x ∈ R10.gl K | s (s x) ≠ x}
+def R10.gl.{u_2} : (K : Type u_2) → [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → Finset (R10.M K) :=
+fun K [Field K] [Fintype K] [DecidableEq K] => {x | Matrix.det x ≠ 0}
+def ScalarOrbit.Homog.{u_1} : {K : Type u_1} → [inst : Field K] → Finset K → (R10.M K → R10.M K) → Prop :=
+fun {K} [Field K] H f => ∀ a ∈ H, ∀ (x : R10.M K), f (a • x) = a • f x
+def Eleven.H : Finset Eleven.K :=
+{1, 3, 4, 5, 9}
+@[reducible] def Eleven.M : Type :=
+R10.M Eleven.K
+@[reducible] def Eleven.K : Type :=
+ZMod 11
+def Eleven.rd : Eleven.Table → ℕ → ℕ :=
+fun b i => b (i / 1331) >>> (14 * (i % 1331)) % 16384
+def Eleven.en : Eleven.M → Eleven.T :=
+fun X => (X 0 0, X 0 1, X 1 0, X 1 1)
+def Eleven.mat : Eleven.T → Eleven.M :=
+fun x => Matrix.of fun i j => if i = 0 then if j = 0 then x.1 else x.2.1 else if j = 0 then x.2.2.1 else x.2.2.2
+def Eleven.num : Eleven.T → ℕ :=
+fun x => 1331 * ZMod.val x.1 + 121 * ZMod.val x.2.1 + 11 * ZMod.val x.2.2.1 + ZMod.val x.2.2.2
+def Eleven.vec : ℕ → Eleven.T :=
+fun n => (Eleven.dig (n / 1331), Eleven.dig (n / 121), Eleven.dig (n / 11), Eleven.dig n)
+def Eleven.test : (ℕ → Bool) → ℕ → Bool :=
+fun p k => (List.range 11).all fun a => (List.range 121).all fun b => p (k * 1331 + a * 121 + b)
+def Eleven.mulT : Eleven.T → Eleven.T → Eleven.T :=
+fun x y =>
+  (x.1 * y.1 + x.2.1 * y.2.2.1, x.1 * y.2.1 + x.2.1 * y.2.2.2, x.2.2.1 * y.1 + x.2.2.2 * y.2.2.1,
+    x.2.2.1 * y.2.1 + x.2.2.2 * y.2.2.2)
+def Eleven.adjT : Eleven.T → Eleven.T :=
+fun x => (x.2.2.2, -x.2.1, -x.2.2.1, x.1)
+def Minimum.F : Eleven.M → Eleven.M :=
+fun X => Eleven.mat (Minimum.value (Eleven.en X))
+def Minimum.value : Eleven.T → Eleven.T :=
+fun x => Eleven.vec (Eleven.rd Minimum.tab (Eleven.num x))
+def Minimum.ok : ℕ → Bool :=
+fun i =>
+  let x := Eleven.vec i;
+  let y := Minimum.value x;
+  Eleven.rd Minimum.backF (Eleven.num y) == i && Eleven.rd Minimum.backP (Eleven.num (Eleven.mulT x y)) == i &&
+          Eleven.rd Minimum.backS (Eleven.num (x + y)) == i &&
+        Minimum.value (x + x + x) == y + y + y &&
+      (Minimum.twice x == x || Minimum.E.contains i && (Eleven.detT x == 0 || Minimum.G.contains i)) &&
+    (!Eleven.detT x == 0 || Eleven.detT (x + y) == 0 || Minimum.W.contains i)
+def Minimum.allBad : Finset Eleven.M :=
+{x | R10.sigma Minimum.F (R10.sigma Minimum.F x) ≠ x}
+def Minimum.twice : Eleven.T → Eleven.T :=
+fun x => Minimum.partner (Minimum.partner x)
+def Minimum.partner : Eleven.T → Eleven.T :=
+fun x => Eleven.adjT (Minimum.value x)
+def Minimum.E : List ℕ :=
+[1572, 1971, 2033, 2357, 3283, 3925, 4288, 4452, 4504, 4582, 5892, 6432, 6526, 6634, 7072, 7096, 7332, 7539, 8507, 8970,
+  9538, 9596, 11553, 11790, 12162, 12170, 12721, 13092, 13731, 14136]
+def Minimum.G : List ℕ :=
+[1971, 2033, 2357, 3283, 4288, 4504, 4582, 6432, 6526, 6634, 7072, 7096, 7539, 8507, 9538, 11790, 12162, 12170, 12721,
+  13731]
+def Minimum.W : List ℕ :=
+let y :=
+  let y :=
+    let y :=
+      let y := [13938, 14136, 14191, 14466];
+      13092 :: 13608 :: 13751 :: 13883 :: y;
+    11333 :: 11421 :: 11553 :: 11850 :: 11960 :: 12322 :: 12674 :: y;
+  let y :=
+    let y := 10388 :: 10498 :: 10794 :: 11201 :: y;
+    9596 :: 9706 :: 10036 :: 10058 :: y;
+  8277 :: 8464 :: 8497 :: 8970 :: 9157 :: 9234 :: 9508 :: y;
+let y :=
+  let y :=
+    let y := 7167 :: 7332 :: 7442 :: 8200 :: y;
+    5200 :: 5518 :: 5892 :: 6222 :: y;
+  3265 :: 3364 :: 3529 :: 3694 :: 3925 :: 4452 :: 5002 :: y;
+let y :=
+  let y := 1781 :: 2562 :: 2869 :: 3100 :: y;
+  484 :: 605 :: 1089 :: 1572 :: y;
+11 :: 33 :: 44 :: 55 :: 99 :: 121 :: 363 :: y
+def Crossing.N.{u_1} : {K : Type u_1} → [inst : Field K] → R10.M K → Prop :=
+fun {K} [Field K] x => x ≠ 0 ∧ Matrix.det x = 0 ∧ Matrix.trace x = 0
+def Crossing.C.{u_1} : {K : Type u_1} → [inst : Field K] → (R10.M K → R10.M K) → R10.M K → Prop :=
+fun {K} [Field K] f x => Matrix.det x = 0 ∧ Matrix.det (x + f x) ≠ 0
+def Crossing.mark.{u_1} : {K : Type u_1} → [inst : Field K] → [inst : DecidableEq K] → R10.M K → ℕ :=
+fun {K} [Field K] [DecidableEq K] x => if Crossing.N x then 1 else 0
+def Crossing.crossings.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → (R10.M K → R10.M K) → Finset (R10.M K) :=
+fun {K} [Field K] [Fintype K] [DecidableEq K] f => Finset.filter (Crossing.C f) Finset.univ

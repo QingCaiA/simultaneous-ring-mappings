@@ -1,0 +1,2 @@
+'Frozen.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frozen.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

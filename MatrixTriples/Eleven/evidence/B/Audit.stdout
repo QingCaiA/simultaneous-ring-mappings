@@ -1,0 +1,182 @@
+Eleven.complete : Simultaneous.HasBoth Eleven.M
+'Eleven.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.tight :
+  ScalarOrbit.Homog Eleven.H Record.F ∧
+    Function.Bijective Record.F ∧
+      (Function.Bijective fun x => x * Record.F x) ∧
+        (Function.Bijective fun x => x + Record.F x) ∧
+          (R10.bad (R10.sigma Record.F)).card = 20 ∧ {x | R10.sigma Record.F (R10.sigma Record.F x) ≠ x}.card = 30
+'Eleven.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.sharp :
+  (∀ (g : Eleven.M → Eleven.M),
+      ScalarOrbit.Homog Eleven.H g →
+        Function.Bijective g → (Function.Bijective fun x => x * g x) → 20 ≤ (R10.bad (R10.sigma g)).card) ∧
+    ∃ f,
+      ScalarOrbit.Homog Eleven.H f ∧
+        Function.Bijective f ∧
+          (Function.Bijective fun x => x * f x) ∧
+            (Function.Bijective fun x => x + f x) ∧
+              (R10.bad (R10.sigma f)).card = 20 ∧ {x | R10.sigma f (R10.sigma f x) ≠ x}.card = 30
+'Eleven.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.two_witnesses :
+  Record.F ≠ Repair.F ∧
+    ScalarOrbit.Homog Eleven.H Repair.F ∧
+      ScalarOrbit.Triple Repair.F ∧ ScalarOrbit.Homog Eleven.H Record.F ∧ ScalarOrbit.Triple Record.F
+'Eleven.two_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.classes :
+  (R10.gl Eleven.K).card = 2640 * Eleven.H.card ∧
+    (R10.rankOne Eleven.K).card = 288 * Eleven.H.card ∧ Fintype.card Eleven.M = 1 + 2928 * Eleven.H.card
+'Eleven.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.required {g : Eleven.M → Eleven.M} (e : ScalarOrbit.Homog Eleven.H g) (h : Function.Bijective g)
+  (p : Function.Bijective fun x => x * g x) : 20 ≤ (R10.other (R10.sigma g)).card ∧ 20 ≤ (R10.bad (R10.sigma g)).card
+'Eleven.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.spec {p : ℕ → Bool} (h : ∀ k < 11, Eleven.test p k = true) {i : ℕ} (hi : i < 14641) : p i = true
+'Eleven.spec' depends on axioms: [propext, Quot.sound]
+Eleven.invert (g : Eleven.M → Eleven.M) (t : Eleven.T → Eleven.T) (tab : Eleven.Table)
+  (ht : ∀ (X : Eleven.M), Eleven.en (g X) = t (Eleven.en X))
+  (h : ∀ i < 14641, (Eleven.rd tab (Eleven.num (t (Eleven.vec i))) == i) = true) : Function.Bijective g
+'Eleven.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.digits (x : Eleven.T) : Eleven.num x < 14641 ∧ Eleven.vec (Eleven.num x) = x
+'Eleven.digits' depends on axioms: [propext, Quot.sound]
+Eleven.undo (X : Eleven.M) : Eleven.mat (Eleven.en X) = X
+'Eleven.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.prod_eq (X Y : Eleven.M) : Eleven.en (X * Y) = Eleven.mulT (Eleven.en X) (Eleven.en Y)
+'Eleven.prod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.det_eq (X : Eleven.M) : Eleven.detT (Eleven.en X) = Matrix.det X
+'Eleven.det_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.adj_eq (X : Eleven.M) : Eleven.en (Matrix.adjugate X) = Eleven.adjT (Eleven.en X)
+'Eleven.adj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.homog {f : Eleven.M → Eleven.M} (three : ∀ (X : Eleven.M), f (X + X + X) = f X + f X + f X) :
+  ScalarOrbit.Homog Eleven.H f
+'Eleven.homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.regular : ScalarOrbit.Regular Eleven.H
+'Eleven.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.cardH : Eleven.H.card = 5
+'Eleven.cardH' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.lower.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {H : Finset K} {f : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (reg : ScalarOrbit.Regular H) (hom : ScalarOrbit.Homog H f) (hf : Function.Bijective f)
+  (hp : Function.Bijective fun x => x * f x) :
+  4 * H.card ≤ (R10.other (R10.sigma f)).card ∧ 4 * H.card ≤ (R10.bad (R10.sigma f)).card
+'ScalarOrbit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.noncommuting.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {s : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (hs : Function.Bijective s) (hg : Function.Bijective (R10.edge s)) :
+  ∃ u ∈ R10.other s, ∃ v ∈ R10.other s, u * v ≠ v * u
+'ScalarOrbit.noncommuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.compress.{u_1, u_2} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {ι : Type u_2} {H : Finset K}
+  {X : ι → R10.M K} (reg : ScalarOrbit.Regular H) (closed : ∀ a ∈ H, ∀ b ∈ H, a * b ∈ H) (fr : ScalarOrbit.Frame H X) :
+  (∃ f, ScalarOrbit.Homog H f ∧ ScalarOrbit.Triple f) ↔
+    ∃ Y, ScalarOrbit.Covers H Y ∧ (ScalarOrbit.Covers H fun i => X i * Y i) ∧ ScalarOrbit.Covers H fun i => X i + Y i
+'ScalarOrbit.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.four_required.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x) :
+  4 ≤ (R10.other (R10.sigma f)).card ∧ 4 ≤ (R10.bad (R10.sigma f)).card
+'R10.four_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.layers.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x) (x : R10.M K) :
+  ((f x = 0 ↔ x = 0) ∧ (x * f x = 0 ↔ x = 0)) ∧
+    (Matrix.det (f x) ≠ 0 ↔ Matrix.det x ≠ 0) ∧ ((x * f x).det ≠ 0 ↔ Matrix.det x ≠ 0)
+'R10.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Record.simultaneous : Simultaneous.HasBoth (Matrix (Fin 2) (Fin 2) (ZMod 11))
+'Record.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Record.homogeneous : ScalarOrbit.Homog Eleven.H Record.F
+'Record.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Record.function_perm : Function.Bijective Record.F
+'Record.function_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Record.product_perm : Function.Bijective fun X => X * Record.F X
+'Record.product_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Record.sum_perm : Function.Bijective fun X => X + Record.F X
+'Record.sum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Record.counts : Record.allBad.card = 30 ∧ (R10.bad (R10.sigma Record.F)).card ≤ 20
+'Record.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Record.twice_eq (x : Eleven.M) : Record.twice (Eleven.en x) = Eleven.en (R10.sigma Record.F (R10.sigma Record.F x))
+'Record.twice_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Record.checked (i : ℕ) (h : i < 14641) : Record.ok i = true
+'Record.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repair.simultaneous : Simultaneous.HasBoth (Matrix (Fin 2) (Fin 2) (ZMod 11))
+'Repair.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repair.homogeneous : ScalarOrbit.Homog Eleven.H Repair.F
+'Repair.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repair.function_perm : Function.Bijective Repair.F
+'Repair.function_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repair.product_perm : Function.Bijective fun X => X * Repair.F X
+'Repair.product_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repair.sum_perm : Function.Bijective fun X => X + Repair.F X
+'Repair.sum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repair.checked (i : ℕ) (h : i < 14641) : Repair.ok i = true
+'Repair.checked' depends on axioms: [propext, Quot.sound]
+def Simultaneous.HasBoth.{u_1} : (R : Type u_1) → [inst : Add R] → [inst : Mul R] → Prop :=
+fun R [Add R] [Mul R] =>
+  ∃ f, Function.Bijective f ∧ (Function.Bijective fun x => x + f x) ∧ Function.Bijective fun x => x * f x
+@[reducible] def R10.M.{u_2} : Type u_2 → Type u_2 :=
+fun K => Matrix (Fin 2) (Fin 2) K
+def R10.sigma.{u_1} : {K : Type u_1} → [inst : Field K] → (R10.M K → R10.M K) → R10.M K → Matrix (Fin 2) (Fin 2) K :=
+fun {K} [Field K] f x => Matrix.adjugate (f x)
+def R10.bad.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → (R10.M K → R10.M K) → Finset (R10.M K) :=
+fun {K} [Field K] [Fintype K] [DecidableEq K] s => {x ∈ R10.gl K | s (s x) ≠ x}
+def R10.gl.{u_2} : (K : Type u_2) → [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → Finset (R10.M K) :=
+fun K [Field K] [Fintype K] [DecidableEq K] => {x | Matrix.det x ≠ 0}
+def ScalarOrbit.Homog.{u_1} : {K : Type u_1} → [inst : Field K] → Finset K → (R10.M K → R10.M K) → Prop :=
+fun {K} [Field K] H f => ∀ a ∈ H, ∀ (x : R10.M K), f (a • x) = a • f x
+def ScalarOrbit.Triple.{u_1} : {K : Type u_1} → [inst : Field K] → (R10.M K → R10.M K) → Prop :=
+fun {K} [Field K] f =>
+  Function.Bijective f ∧ (Function.Bijective fun z => z * f z) ∧ Function.Bijective fun z => z + f z
+def Eleven.H : Finset Eleven.K :=
+{1, 3, 4, 5, 9}
+@[reducible] def Eleven.M : Type :=
+R10.M Eleven.K
+@[reducible] def Eleven.K : Type :=
+ZMod 11
+def Eleven.rd : Eleven.Table → ℕ → ℕ :=
+fun b i => b (i / 1331) >>> (14 * (i % 1331)) % 16384
+def Eleven.en : Eleven.M → Eleven.T :=
+fun X => (X 0 0, X 0 1, X 1 0, X 1 1)
+def Eleven.mat : Eleven.T → Eleven.M :=
+fun x => Matrix.of fun i j => if i = 0 then if j = 0 then x.1 else x.2.1 else if j = 0 then x.2.2.1 else x.2.2.2
+def Eleven.num : Eleven.T → ℕ :=
+fun x => 1331 * ZMod.val x.1 + 121 * ZMod.val x.2.1 + 11 * ZMod.val x.2.2.1 + ZMod.val x.2.2.2
+def Eleven.vec : ℕ → Eleven.T :=
+fun n => (Eleven.dig (n / 1331), Eleven.dig (n / 121), Eleven.dig (n / 11), Eleven.dig n)
+def Eleven.test : (ℕ → Bool) → ℕ → Bool :=
+fun p k => (List.range 11).all fun a => (List.range 121).all fun b => p (k * 1331 + a * 121 + b)
+def Eleven.mulT : Eleven.T → Eleven.T → Eleven.T :=
+fun x y =>
+  (x.1 * y.1 + x.2.1 * y.2.2.1, x.1 * y.2.1 + x.2.1 * y.2.2.2, x.2.2.1 * y.1 + x.2.2.2 * y.2.2.1,
+    x.2.2.1 * y.2.1 + x.2.2.2 * y.2.2.2)
+def Eleven.adjT : Eleven.T → Eleven.T :=
+fun x => (x.2.2.2, -x.2.1, -x.2.2.1, x.1)
+def Record.F : Eleven.M → Eleven.M :=
+fun X => Eleven.mat (Record.value (Eleven.en X))
+def Record.value : Eleven.T → Eleven.T :=
+fun x => Eleven.vec (Eleven.rd Record.tab (Eleven.num x))
+def Record.ok : ℕ → Bool :=
+fun i =>
+  let x := Eleven.vec i;
+  let y := Record.value x;
+  Eleven.rd Record.backF (Eleven.num y) == i && Eleven.rd Record.backP (Eleven.num (Eleven.mulT x y)) == i &&
+        Eleven.rd Record.backS (Eleven.num (x + y)) == i &&
+      Record.value (x + x + x) == y + y + y &&
+    (Record.twice x == x || Record.E.contains i && (Eleven.detT x == 0 || Record.G.contains i))
+def Record.allBad : Finset Eleven.M :=
+{x | R10.sigma Record.F (R10.sigma Record.F x) ≠ x}
+def Record.twice : Eleven.T → Eleven.T :=
+fun x => Record.partner (Record.partner x)
+def Record.partner : Eleven.T → Eleven.T :=
+fun x => Eleven.adjT (Record.value x)
+def Record.E : List ℕ :=
+[1513, 2120, 2565, 2649, 2925, 3068, 4407, 4886, 5021, 5033, 5675, 5909, 6207, 6267, 7301, 7393, 7501, 7663, 8753, 9182,
+  9979, 10265, 10787, 11667, 12269, 12305, 13089, 13206, 13844, 14581]
+def Record.G : List ℕ :=
+[1513, 2565, 2649, 2925, 4407, 5021, 5033, 5909, 6207, 6267, 7301, 7393, 7501, 8753, 10265, 11667, 12269, 12305, 13089,
+  14581]
+def Repair.F : Eleven.M → Eleven.M :=
+fun X => Eleven.mat (Repair.value (Eleven.en X))
+def Repair.value : Eleven.T → Eleven.T :=
+fun x => Eleven.vec (Eleven.rd Repair.tab (Eleven.num x))
+def Repair.ok : ℕ → Bool :=
+fun i =>
+  let x := Eleven.vec i;
+  let y := Repair.value x;
+  Eleven.rd Repair.backF (Eleven.num y) == i && Eleven.rd Repair.backP (Eleven.num (Eleven.mulT x y)) == i &&
+      Eleven.rd Repair.backS (Eleven.num (x + y)) == i &&
+    Repair.value (x + x + x) == y + y + y

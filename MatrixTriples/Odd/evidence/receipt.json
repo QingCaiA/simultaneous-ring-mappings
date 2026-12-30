@@ -1,0 +1,110 @@
+{
+ "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+ "lock": "36688a95836df758edfec6a235b34ebe8e6a13c2fda1537c8f821a94aa256ce8",
+ "sources": {
+  "R10Core": "72617c2e6fbb4f579acd6e85705becedb59d6507f78c8e1e4e7298f8b3e7d499",
+  "FieldInstance": "8dc4da75d8852838f801c4a9c61360203d1e033a966bac20c0a23fe6f5263343",
+  "Original": "e4804256349a72cc74cc1ffc2d46954d2dfd79e55588a2a4ddfaf2b1f7b72a96",
+  "OrbitBound": "2d6b9ae92d5067bf25d49df09bb06172c279d567625b6f5fb563048f51f432b9",
+  "Compression": "059dab16b05e933a6258f6416f7f51f9c0befe1d293d270beabbb60b4b9d4632",
+  "Encode": "4194684969293bb40616d4da195988f22c24fcfc3eb552bfd8ce1d4b621a75b1",
+  "Cross": "8e1e4a551643dea796118a76cdf330eea24d35a3faaffaf1219d553079039c1a",
+  "Patterns": "373f59cda9215ae4088d9d4f17cbfed32b57a4e7fe7f770fc6403fcd02ac2aa6",
+  "Data": "46e5fa8781cee8574e1bbb1ed78b751b4b531ad4706ae047f4acf5776692197c",
+  "Page0": "d8d7754fcee42a49d28014b0e2646ca7aa2620c938d547157e7dcbe67eabfbc7",
+  "Page1": "a5f5fc8263440a3494ebb7d21ea35d2e0f0f9ff84ec3b5cc64382af9583ef770",
+  "Page2": "f432d5b4121303559f91742535ecff6ab263f2e68a0a9805a8f1d811250df32e",
+  "Page3": "2a68442f899d491295ddffe6660870b2efb70669d31539594c75266618649855",
+  "Page4": "d53ba66a692ec2088625c84132e0bbf4590e2bf2e1d94156dc01c4c17ad92a36",
+  "Page5": "315612bc01943154e46963b2e6dc3bd8f4a6d978a115c3979a3df530fa8884dd",
+  "Page6": "deebd84b91e40c9345c07e393f3c3b42d5b1069af6864c368f6c801947a7e25c",
+  "Cert": "09b53d9eb92c96dc385b3f55013600eea9d655c8d35d6554edb9926b207ac311",
+  "Minimum": "dbd46de077e573384e786abc9de5b5875510aa5db0f6aeeb1885465b1bfd80e1",
+  "Peel": "0e39c3c99f582d6f85fa5b7051c7aacd753fa9a225b9bf67116ac288fac4ade2",
+  "Replay": "df59ac2457f32a9c287a5325b6f8f71d485e467c21eeed1c5912b79e255be5e0",
+  "ReplayPeel": "f1a8ef579888ecd2a0be0642fced01f18d9df7f5e4ea69cee824e935cbcf7a71",
+  "Audit": "43dd975d22767ac3bb8875f95c86a615dc552bcdb3917be23e0782142ff1fca2"
+ },
+ "probes": [
+  "Sharp.joint",
+  "Sharp.simultaneous",
+  "Sharp.crossing_lower",
+  "Nineteen.required",
+  "Projective.templates",
+  "Prescribed.inject",
+  "Prescribed.avoid"
+ ],
+ "audit": "15032c8f8a6d687f9d628152e4a3e044d80f7454b5a986bad9cb8827a3ef1bd4",
+ "Replay": {
+  "passed": true,
+  "modules": {
+   "R10Core": 166,
+   "FieldInstance": 17,
+   "Original": 1,
+   "OrbitBound": 16,
+   "Compression": 8,
+   "Encode": 85,
+   "Cross": 27,
+   "Patterns": 22,
+   "Data": 13,
+   "Page0": 13,
+   "Page1": 5,
+   "Page2": 5,
+   "Page3": 5,
+   "Page4": 5,
+   "Page5": 5,
+   "Page6": 7,
+   "Cert": 3,
+   "Minimum": 32
+  },
+  "declarations": 435,
+  "theorems": 341,
+  "imports": 2765,
+  "visited": 11507,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "log": "d4708319ae61d6dda92e80221099334d2b4e562a11534093941197c499e2a448"
+ },
+ "ReplayPeel": {
+  "passed": true,
+  "modules": {
+   "R10Core": 166,
+   "Peel": 4
+  },
+  "declarations": 170,
+  "theorems": 150,
+  "imports": 2762,
+  "visited": 10795,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "log": "d96ba959650bd87480b2af6c1108d1a54b2c1b5ad97219cb602bd5c69c4d7ed0"
+ },
+ "objects": {
+  "R10Core": "c4b32ac9f2d257943580aee6b1ad32d1ce8a493519f99cac11a0b9250fe0f927",
+  "FieldInstance": "52a957124551100ef47ebfca37960867aad453435b26ad6d8c58404a9af9f9b1",
+  "Original": "60d4af29ebd794fb1861127f21d85b45258b402f38f5db5c8209e04ca166bebd",
+  "OrbitBound": "91208b8ceb029c84ee3fd3dbf6f1c8b98b916459150e13f4fb1681dce07c3aba",
+  "Compression": "ba3189b149cf085b45555673093ebf09980d27ba21a5592cbaafb6a78bfb38c5",
+  "Encode": "16c9d2a4f54c0d0ac1fa5ba598133ec803320dfb0f1f79670c96a6c59e3ddbcc",
+  "Cross": "e75874aed560e6a1adb50bce00f984b0a5c35b92c46a2606580aeac5a692684c",
+  "Patterns": "78ec1ecef8974135d47b45dd7c494342f82cd2bfa1f4e849b6f4d1e34b2a09bb",
+  "Data": "2f4cf71d1d53ae07ad7fa62074a86caa300da904691bd769f7c7a17d26313923",
+  "Page0": "0182a77785d829826d04cf2475d8eb2539f2c41da74d813ced2835457ee82413",
+  "Page1": "4b8fcfbb4f22e3281e857637378ac1cd2424e7082df8787dfb6b9907856c4cde",
+  "Page2": "45c2f760acd6da165d8d5b0b224216e72698000a115c6e9c82b66586a2134c08",
+  "Page3": "72b3146a81015061ba0c960d37e3e478332ea65ec98aab47dba724fe8fd5b147",
+  "Page4": "2ed048c3120770774f14d88f7e8a14ab5378fca9de952a1b3d09d51aafeffeb5",
+  "Page5": "887d22a7ac608f6ed554a12cbbc1b9b4dc330f66389dfc39967f0f91268e380b",
+  "Page6": "681ca9e307d5ededc8496b1d710a8ace467cc9ccce23f811a90eb994553ef434",
+  "Cert": "67526d728ae64c0c70e449139a421fc4ab61003e2d3c9912a65622ca78388789",
+  "Minimum": "8e43a4c7701de523c1d3e02c2856bed22bfce1ee26fc2ccbd6cc0a0e1eeb518a",
+  "Peel": "12ce7ec13387ee3b9b3672d90eba1744a83aa39478d53ae14d9ca12841ab5223"
+ },
+ "note": "Serial project compilation, unchanged Page0-6 proof objects reused after noncomputable annotations, all declarations replayed from external base."
+}

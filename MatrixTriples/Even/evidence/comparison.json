@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "matching": [
+    "project sources",
+    "10 project olean hashes",
+    "tool and dependencies",
+    "probes",
+    "Audit.lean",
+    "commands",
+    "all stdout and stderr hashes",
+    "modules and counts"
+  ],
+  "version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "modules": {
+    "Original": 1,
+    "Labels": 64,
+    "Ordinary": 11,
+    "Trades": 28,
+    "Lifting": 35,
+    "Criterion": 7,
+    "Quadratic": 93,
+    "MatrixResult": 28,
+    "Boundary": 23,
+    "Accepted": 2
+  },
+  "theorems": 213,
+  "declarations": 292,
+  "visited": 7525,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external": 2400,
+  "probes": 36,
+  "calls_per_run": 13,
+  "minimumFreeMiB": [
+    12493,
+    11001
+  ],
+  "totalSeconds": [
+    175.39,
+    207.58
+  ]
+}

@@ -1,0 +1,3 @@
+q4 permutations 3 x 256, scalar tests 1024, g tests 256, fixed 16, F(I) = (2, 0, 0, 2)
+nonzero (length,rank): {(15, 1): 5, (15, 2): 11, (3, 2): 5} conjugation actions, order 5, order 5 commuting, all commuting 60 24 4 5
+rank one -> two, two -> one (sum) 45 45

@@ -1,0 +1,13 @@
+{
+ "insertion_ranks_checked": 9,
+ "square_cases": {
+  "normal_forms": 108864,
+  "sum_collision": 792,
+  "twist_records_1": 48,
+  "twist_records_2": 40,
+  "twist_records_4": 40,
+  "unpaired_2": 504,
+  "unpaired_4": 106704,
+  "with_scalar": 864
+ }
+}

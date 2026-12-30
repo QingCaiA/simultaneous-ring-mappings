@@ -1,0 +1,15 @@
+1 2 22 956 traces 1 6 1 det 5 4 cost 2
+stage 1 63 63 rows depth steps attempts outside degree [5072, 62, 8830, 1, 2, 1, 0, 1]
+PASS 7 h01-t02-l02-u02.json
+2 2 500 53 traces 4 4 3 det 6 4 cost 2
+stage 1 63 63 rows depth steps attempts outside degree [5078, 62, 30065, 2, 2, 1, 0, 1]
+PASS 7 h02-t02-l01-u04.json
+2 4 1666 1268 traces 4 4 3 det 6 4 cost 2
+stage 1 63 63 rows depth steps attempts outside degree [5078, 62, 71, 1, 2, 1, 0, 1]
+PASS 7 h02-t04-l01-u04.json
+stage 1 399 399 rows depth steps attempts outside degree [271154, 398, 399, 1, 2, 1, 0, 3]
+stage 0 900 609 rows depth steps attempts outside degree [142518, 609, 202398, 6, 2, 0, 0, 1]
+PASS 19 primary
+PASS 19 h01-t04-l00-u00.json
+PASS 19 h07-t09-l05-u01.json
+PASS 23 h01-t02-l00-u00.json

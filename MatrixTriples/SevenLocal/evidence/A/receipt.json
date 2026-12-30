@@ -1,0 +1,342 @@
+{
+ "tables": {
+  "witness": "473cfe42555229e2d77a2ab6afa89e1621ca720354e4c4de6e20f2174675fbf8",
+  "seeds": "0bf7d8b2a8938b1162e06250d469c9d3f50212167da0ebe9e7f72c7571d7baa2",
+  "rows": "1006aa47b3359aacfbc8c3bfc973098f923cdc7b86bb2682abb97320d4c38cc3",
+  "second": "15575138c5c7ff71670fff32626e70bfbec5ca9890b3663e97e7b0b80621c2e8",
+  "seeds7": "64649b655fee8427005148d39e5c25b52a80db4bcda799d645fb020a9a4bb894"
+ },
+ "tool": "f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c",
+ "lock": "3da3ecb19c7a0a224870fa76c208ca5509cea6fe4971f2b5527355230d757337",
+ "sources": {
+  "R10Core": "72617c2e6fbb4f579acd6e85705becedb59d6507f78c8e1e4e7298f8b3e7d499",
+  "FieldInstance": "8dc4da75d8852838f801c4a9c61360203d1e033a966bac20c0a23fe6f5263343",
+  "Original": "e4804256349a72cc74cc1ffc2d46954d2dfd79e55588a2a4ddfaf2b1f7b72a96",
+  "Plus": "c7bf15a1f5f047372cfb3c853aa7804658b9f8e03d4cd934eabb15dcd109711c",
+  "Forced": "61d2ac81e4e464a448bda32553c3b4d1adb062fc05df0bc49f69a7a93a6cb347",
+  "Balance": "a07c99c0ab9f0b51c8c2b3d794a9a6ecd92168eedfc77c0db18a93643a31fa01",
+  "Seven": "2e8cfb5070cef0400ff30ce1e9c9b34cfc2396e06acd5a439a67d73d2af008dd",
+  "Data7": "f4f8e4e73630596eeec42c7a95f28510586072135c645a1d9b45023ce1d99627",
+  "Witness": "db883d107e3af5c6a419bec4142dc69d00cad27e1e1c4b6b13279b026353e244",
+  "Second": "a88a4a0cf308d5728c3150c8d40611ca999e2e735d031798b86374f676ca19b9",
+  "Total": "4249c57cf5b1062220c9749bb331621165235f58170490d6acbacacc209f698a",
+  "Replay": "7ca7ee5244d823161c1689c40225a6cba00ffa949a7d4f6c0e31727f2d5ddb31"
+ },
+ "verifier": "887ff7d49c4bfb4293814432f9810f79ae0e417149455e343e775d733bd399ee",
+ "objects": {
+  "R10Core": "c4b32ac9f2d257943580aee6b1ad32d1ce8a493519f99cac11a0b9250fe0f927",
+  "FieldInstance": "52a957124551100ef47ebfca37960867aad453435b26ad6d8c58404a9af9f9b1",
+  "Original": "60d4af29ebd794fb1861127f21d85b45258b402f38f5db5c8209e04ca166bebd",
+  "Plus": "da32b065d527c2211df59e73ff006c9d03d134a55728ee8a02693e704b9471ff",
+  "Forced": "3bd74883d4e403a0415897f1081373f13206eb82fa449f02fac5436cab3aa04e",
+  "Balance": "6b50d13579adc2368b9c48e872db77cd9d95461756e6f9623bc68646b6592026",
+  "Seven": "3499ccfa96d6e9ec95a730987b57d63805e5da3ad3873ed8d495c57dc87521a3",
+  "Data7": "2cd79b606a28bdaaa13990f835c22b9b7510982c893b2d3d79246ee675ab623e",
+  "Witness": "3835d3483b0c1d6746175678fec537fb85c6f5c1556a7d172ad211bd0a05a4e5",
+  "Second": "ca1de68935bf14da331ffd1f825172b57c37eae023e6471f7e0bda0dc2f7a2c5",
+  "Total": "5d8f58ea29e2f6a083e277bb14d3bc2b9a20cd2b200bb2f8b4ac841558372ca3"
+ },
+ "calls": [
+  {
+   "tag": "version",
+   "cmd": [
+    "--version"
+   ],
+   "exit": 0,
+   "stdout": "ac45440c370c2409c4fda2e1693aa1f1354989a0bcf1563ee3133bb006806400",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 0.31,
+   "minFreeMiB": 12842
+  },
+  {
+   "tag": "R10Core",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "R10Core.olean",
+    "R10Core.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 23.44,
+   "minFreeMiB": 12608
+  },
+  {
+   "tag": "FieldInstance",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "FieldInstance.olean",
+    "FieldInstance.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 7.52,
+   "minFreeMiB": 12822
+  },
+  {
+   "tag": "Original",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Original.olean",
+    "Original.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 3.92,
+   "minFreeMiB": 12950
+  },
+  {
+   "tag": "Plus",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Plus.olean",
+    "Plus.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 9.61,
+   "minFreeMiB": 13033
+  },
+  {
+   "tag": "Forced",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Forced.olean",
+    "Forced.lean"
+   ],
+   "exit": 0,
+   "stdout": "907fad10ba05f0e3bc7aa247f6ecae33fd72cfa9a680487d26a6ec08bffd9931",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 18.64,
+   "minFreeMiB": 13202
+  },
+  {
+   "tag": "Balance",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Balance.olean",
+    "Balance.lean"
+   ],
+   "exit": 0,
+   "stdout": "349ab64610d576d4e2e47c004fcb1e4a4e9234037c0e2e0075746790a1c8a6fb",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 9.02,
+   "minFreeMiB": 12644
+  },
+  {
+   "tag": "Seven",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Seven.olean",
+    "Seven.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 9.31,
+   "minFreeMiB": 11135
+  },
+  {
+   "tag": "Data7",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Data7.olean",
+    "Data7.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 9.02,
+   "minFreeMiB": 11015
+  },
+  {
+   "tag": "Witness",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Witness.olean",
+    "Witness.lean"
+   ],
+   "exit": 0,
+   "stdout": "cf1cca1f54cec30878a30606a0b9d4eb4625242fcd5787ddfee43d731cfd18c5",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 27.95,
+   "minFreeMiB": 9176
+  },
+  {
+   "tag": "Second",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Second.olean",
+    "Second.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 9.02,
+   "minFreeMiB": 10085
+  },
+  {
+   "tag": "Total",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Total.olean",
+    "Total.lean"
+   ],
+   "exit": 0,
+   "stdout": "86e2758fc57bcd54f8cdd622f452803cabebf368506da1f0fdd406dc944a389a",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 27.03,
+   "minFreeMiB": 9123
+  },
+  {
+   "tag": "Audit",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "Audit.lean"
+   ],
+   "exit": 0,
+   "stdout": "90a5d7e43893a935d43a1bdd1dc7e703665ddc48a27624393f71ecb312e2b384",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 12.62,
+   "minFreeMiB": 13742
+  },
+  {
+   "tag": "Replay",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "--run",
+    "Replay.lean"
+   ],
+   "exit": 0,
+   "stdout": "d009f9ba42f7dcc5a2ca9b69dd37d9b267cbde5e656c89b5914f6e593ce4c5c4",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 73.91,
+   "minFreeMiB": 8783
+  }
+ ],
+ "version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+ "external": "61b2f722f915c6d60fd0c84da836bf43da753b745b8674dbde2a9bf33c44abee",
+ "nBase": 2765,
+ "visited": 11337,
+ "runtime": {
+  "bin/lean.exe": "f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c",
+  "bin/libc++.dll": "6515f9b35dae3d99946f3a4a0f4bb929064febdf900658c786ae572577fd8e4b",
+  "bin/libclang-cpp.dll": "8996bae6da403884769f774ea6ddc6981dfc748c1904e584cea87aebc3ed3a1a",
+  "bin/libInit_shared.dll": "ec66d1db0d9e0b355c7fb0a2f935c11387f299c3ff24d1cd2b5e35c7cfc22d54",
+  "bin/libLake_shared.dll": "34c35b363925564391d32b33df6565cb6f5231cdfe02d08a12d5e55e4ca22462",
+  "bin/libleanshared.dll": "be79037cb5e0b477f0014d6d19d147676137e17258236b2400876f06acbcfa88",
+  "bin/libleanshared_1.dll": "77db54d1d915b8edcbff31b05223bc138a901ba7fb16c7a2ba85576834748d67",
+  "bin/libLLVM-15.dll": "fc469182948cfa0af89009c8e2d2ac9d5b3e02aa6bdd6274414812b7d373f524",
+  "bin/zlib1.dll": "260997c016819f60cef902f3e7c0267804785d7b70c87cf541d0e40e6b693c75",
+  "lib/lean/Lean/Replay.olean": "b99332f1e48cab089d45ecc5b6fadb71f95adb915b95ac7d5f513b8866b65d4e",
+  "lib/lean/Lean/Util/CollectAxioms.olean": "9dd674224d00ea6e9044e05e9022d0997ed842b0eceee5157da199ea523614d3"
+ },
+ "passed": true,
+ "modules": {
+  "R10Core": 166,
+  "FieldInstance": 17,
+  "Original": 1,
+  "Plus": 7,
+  "Forced": 7,
+  "Balance": 7,
+  "Seven": 40,
+  "Data7": 7,
+  "Witness": 37,
+  "Second": 7,
+  "Total": 38
+ },
+ "declarations": 334,
+ "theorems": 276,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "probes": [
+  "TotalSeven.witness",
+  "TotalSeven.count",
+  "TotalSeven.units",
+  "TotalSeven.bad_codes",
+  "Seven.original",
+  "Seven.simultaneous",
+  "Seven.function_perm",
+  "Seven.product_perm",
+  "Seven.sum_perm",
+  "Seven.exceptions",
+  "Seven.strata",
+  "Seven.gl_eq",
+  "Seven.low_eq",
+  "Seven.sharp",
+  "Seven.fixed_data",
+  "Seven.invert",
+  "Seven.spec",
+  "Seven.digits",
+  "Seven.prod_eq",
+  "Seven.adj_eq",
+  "R10.rank_lower",
+  "R10.forced",
+  "R10.nonscalar_cross",
+  "R10.opposite_forbidden",
+  "R10.consecutive_forbidden",
+  "R10.trace_bijection",
+  "R10.plus_remainder",
+  "R10.four_required",
+  "R10.equality_shape",
+  "R10.layers",
+  "OrbitBalance.pair",
+  "OrbitBalance.compressed"
+ ]
+}

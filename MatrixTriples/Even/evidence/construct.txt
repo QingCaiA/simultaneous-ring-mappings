@@ -1,0 +1,6 @@
+compressed 4 h 2 parameters 4 rows each 16
+compressed 8 h 1 parameters 6 rows each 64
+q=8 u=20 t=2, 4096 rows, X,Y,P,S distinct counts 4096 each
+compressed 16 h 8 parameters 16 rows each 256
+compressed 32 h 1 parameters 30 rows each 1024
+compressed 64 h 32 parameters 64 rows each 4096

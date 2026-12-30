@@ -1,0 +1,185 @@
+FullFive.simultaneous :
+  ∃ g, Function.Bijective g ∧ (Function.Bijective fun X => X * g X) ∧ Function.Bijective fun X => X + g X
+'FullFive.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFive.witness :
+  Function.Bijective FullFive.F ∧
+    (Function.Bijective fun X => X * FullFive.F X) ∧
+      (Function.Bijective fun X => X + FullFive.F X) ∧
+        ∀ (X : Improved.M), Matrix.adjugate (FullFive.F (Matrix.adjugate (FullFive.F X))) = X
+'FullFive.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFive.function_perm : Function.Bijective FullFive.F
+'FullFive.function_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFive.product_perm : Function.Bijective fun X => X * FullFive.F X
+'FullFive.product_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFive.sum_perm : Function.Bijective fun X => X + FullFive.F X
+'FullFive.sum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFive.pairing (X : Improved.M) : Matrix.adjugate (FullFive.F (Matrix.adjugate (FullFive.F X))) = X
+'FullFive.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFive.size : Fintype.card Improved.M = 625
+'FullFive.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFive.optimum :
+  (∀ (g : Improved.M → Improved.M), (Finset.image (fun X => X + g X) Finset.univ).card ≤ 625) ∧
+    Function.Bijective FullFive.F ∧
+      (Function.Bijective fun X => X * FullFive.F X) ∧
+        (∀ (X : Improved.M), Matrix.adjugate (FullFive.F (Matrix.adjugate (FullFive.F X))) = X) ∧
+          (Finset.image (fun X => X + FullFive.F X) Finset.univ).card = 625
+'FullFive.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFive.agreement (X : Improved.M) :
+  FullFive.F X = Improved.f X ↔ FullFive.code X = 0 ∨ FullFive.code X = 78 ∨ FullFive.code X = 208
+'FullFive.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFive.distance : {X | FullFive.F X ≠ Improved.f X}.card = 622
+'FullFive.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blocks.joint :
+  Function.Bijective Blocks.input ∧
+    Function.Bijective Blocks.output ∧
+      (Function.Bijective fun i => Blocks.input i * Blocks.output i) ∧
+        Function.Bijective fun i => Blocks.input i + Blocks.output i
+'Blocks.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blocks.inputs : Function.Bijective Blocks.input
+'Blocks.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blocks.rows (i : Fin 625) : FullFive.F (Blocks.input i) = Blocks.output i
+'Blocks.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blocks.conjugation (t : Improved.K) (X : Improved.M) :
+  Blocks.spin t (Improved.en X) = Improved.en (!![1, t; 0, 1] * X * !![1, -t; 0, 1])
+'Blocks.conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shear.lower.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] (F : R10.M K → R10.M K)
+  (hf : Function.Bijective F) (hp : Function.Bijective fun x => x * F x) :
+  2 * (Fintype.card K - 1) ≤ (Shear.breaks F).card
+'Shear.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shear.no_pair.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {F : R10.M K → R10.M K}
+  (hf : Function.Bijective F) (hp : Function.Bijective fun x => x * F x) {x : R10.M K} (h : x ≠ 0)
+  (d : Matrix.det x = 0) (u : Shear.turn x = x) (v : Shear.turn (F x) = F x) : False
+'Shear.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shear.singular_fixed.{u_1} {K : Type u_1} [Field K] {x : R10.M K} (h : Shear.turn x = x) (d : Matrix.det x = 0) :
+  x = Shear.nil (x 0 1)
+'Shear.singular_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.layers.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x) (x : R10.M K) :
+  ((f x = 0 ↔ x = 0) ∧ (x * f x = 0 ↔ x = 0)) ∧
+    (Matrix.det (f x) ≠ 0 ↔ Matrix.det x ≠ 0) ∧ ((x * f x).det ≠ 0 ↔ Matrix.det x ≠ 0)
+'R10.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Improved.achieved :
+  ∃ F,
+    Function.Bijective F ∧
+      (Function.Bijective fun X => X * F X) ∧
+        (∀ (X : Matrix (Fin 2) (Fin 2) (ZMod 5)), (F (F X).adjugate).adjugate = X) ∧
+          (Finset.image (fun X => X + F X) Finset.univ).card = 617
+'Improved.achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Improved.invert (g : Improved.M → Improved.M) (t : Improved.T → Improved.T) (tab : ℕ)
+  (ht : ∀ (X : Improved.M), Improved.en (g X) = t (Improved.en X))
+  (h : (Improved.test fun i => Improved.rd tab (Improved.num (t (Improved.vec i))) == i) = true) : Function.Bijective g
+'Improved.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Improved.spec {p : ℕ → Bool} (h : Improved.test p = true) {i : ℕ} (hi : i < 625) : p i = true
+'Improved.spec' depends on axioms: [propext, Quot.sound]
+Improved.digits (x : Improved.T) : Improved.num x < 625 ∧ Improved.vec (Improved.num x) = x
+'Improved.digits' depends on axioms: [propext, Quot.sound]
+Improved.prod_eq (X Y : Improved.M) : Improved.en (X * Y) = Improved.mulT (Improved.en X) (Improved.en Y)
+'Improved.prod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Improved.adj_eq (X : Improved.M) : Improved.en (Matrix.adjugate X) = Improved.adjT (Improved.en X)
+'Improved.adj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frozen.peel {α : Type} (mul : α → α → α) {g h : α → α} (a : Function.Bijective g)
+  (b : Function.Bijective fun x => mul x (g x)) (d : Function.Bijective h) (e : Function.Bijective fun x => mul x (h x))
+  {n : ℕ} (L : ℕ → α) (s : ℕ → ℕ) (inj : Set.InjOn L ↑(Finset.range n))
+  (support : ∀ (x : α), h x ≠ g x → ∃ i < n, L i = x)
+  (block :
+    ∀ (i j k : ℕ),
+      i < n →
+        j < n →
+          k < n →
+            i ≠ j →
+              mul (L i) (g (L j)) = mul (L k) (g (L k)) →
+                let m := min i (min j k);
+                Frozen.pick (s m) (L i) (L j) (L k) ≠ L m) :
+  h = g
+'Frozen.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frozen.touch {α : Type} (mul : α → α → α) {g h : α → α} (a : Function.Bijective g)
+  (b : Function.Bijective fun x => mul x (g x)) (d : Function.Bijective h) (e : Function.Bijective fun x => mul x (h x))
+  {z : α} (dz : h z ≠ g z) (s : ℕ) :
+  ∃ x u v, h x ≠ g x ∧ h u ≠ g u ∧ h v ≠ g v ∧ x ≠ u ∧ mul x (g u) = mul v (g v) ∧ Frozen.pick s x u v = z
+'Frozen.touch' depends on axioms: [propext, Quot.sound]
+Frozen.duplicates (X : Improved.M) : Frozen.sameSum X ↔ X ∈ Frozen.inside
+'Frozen.duplicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frozen.size : Frozen.inside.card = 16
+'Frozen.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frozen.blocked (i j k : ℕ) (hi : i < 16) (hj : j < 16) (hk : k < 16) (ne : i ≠ j)
+  (eq : Frozen.row i * Improved.f (Frozen.row j) = Frozen.row k * Improved.f (Frozen.row k)) :
+  let m := min i (min j k);
+  Frozen.pick (Frozen.side m) (Frozen.row i) (Frozen.row j) (Frozen.row k) ≠ Frozen.row m
+'Frozen.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frozen.rigid (g : Improved.M → Improved.M) (a : Function.Bijective g) (b : Function.Bijective fun X => X * g X)
+  (h : ∀ (X : Improved.M), ¬Frozen.sameSum X → g X = Improved.f X) : g = Improved.f
+'Frozen.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frozen.sharp (g : Improved.M → Improved.M) (a : Function.Bijective g) (b : Function.Bijective fun X => X * g X)
+  (h : ∀ (X : Improved.M), ¬Frozen.sameSum X → g X = Improved.f X) :
+  (Finset.image (fun X => X + g X) Finset.univ).card = 617
+'Frozen.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FullFive.F : Improved.M → Improved.M :=
+fun X => Improved.mat (FullFive.value (Improved.en X))
+def FullFive.value : Improved.T → Improved.T :=
+fun x => Improved.vec (Improved.rd FullFive.dataF (Improved.num x))
+def FullFive.code : Improved.M → ℕ :=
+fun X => Improved.num (Improved.en X)
+def FullFive.partner : Improved.T → Improved.T :=
+fun x => Improved.adjT (FullFive.value x)
+def Blocks.expand : ℕ → Improved.T × Improved.T :=
+fun i =>
+  let k := if i < 5 then i else if i < 105 then 5 + (i - 5) / 2 else 55 + (i - 105) / 10;
+  let t := Improved.dig ((i - 105) / 2);
+  let x := Blocks.spin t (Improved.vec (Improved.rd Blocks.starts k));
+  let y := Blocks.spin t (Improved.vec (Improved.rd Blocks.ends k));
+  if (i - 5) % 2 = 0 then (x, y) else (y, x)
+def Blocks.input : Fin 625 → Improved.M :=
+fun i => Improved.mat (Blocks.expand ↑i).1
+def Blocks.output : Fin 625 → Improved.M :=
+fun i => Matrix.adjugate (Improved.mat (Blocks.expand ↑i).2)
+def Blocks.spin : Improved.K → Improved.T → Improved.T :=
+fun t x => (x.1 + t * x.2.2.1, x.2.1 + t * (x.2.2.2 - x.1) - t * t * x.2.2.1, x.2.2.1, x.2.2.2 - t * x.2.2.1)
+def Shear.turn.{u_1} : {K : Type u_1} → [inst : Field K] → R10.M K → R10.M K :=
+fun {K} [Field K] x => !![1, 1; 0, 1] * x * !![1, -1; 0, 1]
+def Shear.breaks.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → (R10.M K → R10.M K) → Finset (R10.M K) :=
+fun {K} [Field K] [Fintype K] [DecidableEq K] F => {x | F (Shear.turn x) ≠ Shear.turn (F x)}
+def Improved.f : Improved.M → Improved.M :=
+fun X => Improved.mat (Improved.ft (Improved.en X))
+def Improved.ft : Improved.T → Improved.T :=
+fun x => Improved.vec (Improved.rd Improved.vals (Improved.num x))
+def Improved.en : Improved.M → Improved.T :=
+fun X => (X 0 0, X 0 1, X 1 0, X 1 1)
+def Improved.mat : Improved.T → Improved.M :=
+fun x => Matrix.of fun i j => if i = 0 then if j = 0 then x.1 else x.2.1 else if j = 0 then x.2.2.1 else x.2.2.2
+def Improved.num : Improved.T → ℕ :=
+fun x => 125 * ZMod.val x.1 + 25 * ZMod.val x.2.1 + 5 * ZMod.val x.2.2.1 + ZMod.val x.2.2.2
+def Improved.vec : ℕ → Improved.T :=
+fun n => (Improved.dig (n / 125), Improved.dig (n / 25), Improved.dig (n / 5), Improved.dig n)
+def Improved.mulT : Improved.T → Improved.T → Improved.T :=
+fun x y =>
+  (x.1 * y.1 + x.2.1 * y.2.2.1, x.1 * y.2.1 + x.2.1 * y.2.2.2, x.2.2.1 * y.1 + x.2.2.2 * y.2.2.1,
+    x.2.2.1 * y.2.1 + x.2.2.2 * y.2.2.2)
+def Improved.adjT : Improved.T → Improved.T :=
+fun x => (x.2.2.2, -x.2.1, -x.2.2.1, x.1)
+def Improved.rd : ℕ → ℕ → ℕ :=
+fun b i => b >>> (10 * i) % 1024
+def Improved.test : (ℕ → Bool) → Bool :=
+fun p => (List.range 25).all fun a => (List.range 25).all fun b => p (a * 25 + b)
+@[reducible] def Improved.K : Type :=
+ZMod 5
+@[reducible] def Improved.M : Type :=
+R10.M Improved.K
+@[reducible] def R10.M.{u_2} : Type u_2 → Type u_2 :=
+fun K => Matrix (Fin 2) (Fin 2) K
+def Frozen.inside : Finset Improved.M :=
+Finset.image Frozen.row (Finset.range 16)
+def Frozen.sameSum : Improved.M → Prop :=
+fun X => ∃ Y, Y ≠ X ∧ Y + Improved.f Y = X + Improved.f X
+def Frozen.check : ℕ → ℕ → ℕ → Bool :=
+fun i j k =>
+  let m := min i (min j k);
+  i == j || Frozen.pick (Frozen.side m) i j k != m ||
+    Improved.mulT (Frozen.vecRow i) (Improved.ft (Frozen.vecRow j)) !=
+      Improved.mulT (Frozen.vecRow k) (Improved.ft (Frozen.vecRow k))
+def Frozen.pick : {α : Type} → ℕ → α → α → α → α :=
+fun {α} side x u v => if side = 0 then x else if side = 1 then u else v
+def Frozen.side : ℕ → ℕ :=
+fun i => Improved.rd Frozen.sides i
+def Frozen.row : ℕ → Improved.M :=
+fun i => Improved.mat (Frozen.vecRow i)

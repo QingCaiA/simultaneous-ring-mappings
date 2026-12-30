@@ -1,0 +1,9 @@
+{
+  "scope": "Original SHA-256 to public SHA-256 for portable driver defaults and redacted paths. Matching fields in the distributed JSON logs are normalized. No new Lean execution is implied.",
+  "changes": {
+    "1542c84a7ade109c84b4000697e4950c6ac2a65240b46743ba5f349081bfcd3a": "10bbd3c630d9ed0a2ae79bedd6b28c2dfbd42934e198313dfde4f568789f45c0",
+    "103f04fcc7b594e5fc4cb9b524b9797dcd07da469eb0f9e285f73803b6222517": "d4708319ae61d6dda92e80221099334d2b4e562a11534093941197c499e2a448",
+    "2c9152da0a67ae3d704fded673c59a3e78fc90b10b2b554f7039aae9aa3b1455": "d96ba959650bd87480b2af6c1108d1a54b2c1b5ad97219cb602bd5c69c4d7ed0",
+    "a77cb076fe18c3c4ee96c37d01e5864be360de7a6dd928ec5bdb6af57b8ad2f6": "292880442876aa18ac14a3924609d2056abaa3ca6d1b9eac6457748fd34f070e"
+  }
+}

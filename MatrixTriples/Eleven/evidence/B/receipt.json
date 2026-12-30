@@ -1,0 +1,292 @@
+{
+ "tables": {
+  "witness.json": "de61c3392031fa1e0f7eabaa9c0dcf6bdbf042a1d9b58df3184ef4d1a8dff8a7",
+  "repair5.json": "0b722b277e1ce87342f8954ff696799dbc166f7629ff53236bcf874f86e3a712",
+  "seeds.json": "f2a77517f855a16ed0936bc9b972f382eaf75ddcb9be8094f7b5232fc40f0980",
+  "changes5.json": "a1b16b5fdb6d32900bca20372d2e15d6d42c59832981298e4c19d68dea0f3522",
+  "parent.csv": "f3f51ae94de80ce497d519c4a9b1495973c20fbe41eb21276a223b299e6a3c56"
+ },
+ "tool": "f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c",
+ "lock": "3e4ee146c199442e5c2ed386da9611c99c4b8728fe25fb590fb27cda26e5e59f",
+ "sources": {
+  "R10Core": "72617c2e6fbb4f579acd6e85705becedb59d6507f78c8e1e4e7298f8b3e7d499",
+  "FieldInstance": "8dc4da75d8852838f801c4a9c61360203d1e033a966bac20c0a23fe6f5263343",
+  "Original": "e4804256349a72cc74cc1ffc2d46954d2dfd79e55588a2a4ddfaf2b1f7b72a96",
+  "OrbitBound": "2d6b9ae92d5067bf25d49df09bb06172c279d567625b6f5fb563048f51f432b9",
+  "Compression": "059dab16b05e933a6258f6416f7f51f9c0befe1d293d270beabbb60b4b9d4632",
+  "Encode": "ad697ab6277a1a0cf40668b68adfa54655e5d40a4c4f415d0fc5df9a2a1d178e",
+  "Record": "dedf7b9a6717818511644b57db53e3c184358c419558461ac58fe4b56d748f5d",
+  "Repair": "d8f75ab48d26daedebb5cc0511803f341eed03bd742af7f46c2944057780af87",
+  "Accepted": "d82204675519baa3f82a864151ed898089d4207466e761970ab79ee34cd5ba0f",
+  "Replay": "c58c0d27f1ac2ef1b90c547022065865c144279d5e9d60be370ab82b414aabbd"
+ },
+ "verifier": "175fc6de913f93435cc4a251b73b8ce70885248b1750cbb9a02229b6ba396532",
+ "objects": {
+  "R10Core": "c4b32ac9f2d257943580aee6b1ad32d1ce8a493519f99cac11a0b9250fe0f927",
+  "FieldInstance": "52a957124551100ef47ebfca37960867aad453435b26ad6d8c58404a9af9f9b1",
+  "Original": "60d4af29ebd794fb1861127f21d85b45258b402f38f5db5c8209e04ca166bebd",
+  "OrbitBound": "91208b8ceb029c84ee3fd3dbf6f1c8b98b916459150e13f4fb1681dce07c3aba",
+  "Compression": "ba3189b149cf085b45555673093ebf09980d27ba21a5592cbaafb6a78bfb38c5",
+  "Encode": "4cb6a1e320560ef896706db1d22c78ff7950701bc426137e411ca2383eff1e9f",
+  "Record": "3a5282b5e168a246dca9c2afee3ed03153216dd75784783d2028770ef5b422a2",
+  "Repair": "bb5aa9df0adee4b1c344416f0f90edc0790acbb2078b8ace4dbe006d558339e8",
+  "Accepted": "7d151352d87b91e0fe143cf12964608597703ee123684d6cba109b5567f1d557"
+ },
+ "calls": [
+  {
+   "tag": "version",
+   "cmd": [
+    "--version"
+   ],
+   "exit": 0,
+   "stdout": "ac45440c370c2409c4fda2e1693aa1f1354989a0bcf1563ee3133bb006806400",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 0.31,
+   "minFreeMiB": 10215
+  },
+  {
+   "tag": "R10Core",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "R10Core.olean",
+    "R10Core.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 28.55,
+   "minFreeMiB": 9546
+  },
+  {
+   "tag": "FieldInstance",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "FieldInstance.olean",
+    "FieldInstance.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 8.8,
+   "minFreeMiB": 9785
+  },
+  {
+   "tag": "Original",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Original.olean",
+    "Original.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 3.61,
+   "minFreeMiB": 10338
+  },
+  {
+   "tag": "OrbitBound",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "OrbitBound.olean",
+    "OrbitBound.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 9.91,
+   "minFreeMiB": 9656
+  },
+  {
+   "tag": "Compression",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Compression.olean",
+    "Compression.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 8.72,
+   "minFreeMiB": 10446
+  },
+  {
+   "tag": "Encode",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Encode.olean",
+    "Encode.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 9.94,
+   "minFreeMiB": 10074
+  },
+  {
+   "tag": "Record",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Record.olean",
+    "Record.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 185.97,
+   "minFreeMiB": 6604
+  },
+  {
+   "tag": "Repair",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Repair.olean",
+    "Repair.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 148.12,
+   "minFreeMiB": 4492
+  },
+  {
+   "tag": "Accepted",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Accepted.olean",
+    "Accepted.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 10.22,
+   "minFreeMiB": 9788
+  },
+  {
+   "tag": "Audit",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "Audit.lean"
+   ],
+   "exit": 0,
+   "stdout": "5dd9596f63ea98e35e801b508d86945712d170ba33cb864bf88a55e833a8cc1f",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 14.12,
+   "minFreeMiB": 9910
+  },
+  {
+   "tag": "Replay",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "--run",
+    "Replay.lean"
+   ],
+   "exit": 0,
+   "stdout": "5f8a5997393865e87d24b5306b05af8c76c1d7144b10003070b820699c2869aa",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 330.16,
+   "minFreeMiB": 3634
+  }
+ ],
+ "version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+ "external": "61b2f722f915c6d60fd0c84da836bf43da753b745b8674dbde2a9bf33c44abee",
+ "nBase": 2765,
+ "visited": 11382,
+ "passed": true,
+ "modules": {
+  "R10Core": 166,
+  "FieldInstance": 17,
+  "Original": 1,
+  "OrbitBound": 16,
+  "Compression": 8,
+  "Encode": 57,
+  "Record": 56,
+  "Repair": 41,
+  "Accepted": 7
+ },
+ "declarations": 369,
+ "theorems": 301,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "probes": [
+  "Eleven.complete",
+  "Eleven.tight",
+  "Eleven.sharp",
+  "Eleven.two_witnesses",
+  "Eleven.classes",
+  "Eleven.required",
+  "Eleven.spec",
+  "Eleven.invert",
+  "Eleven.digits",
+  "Eleven.undo",
+  "Eleven.prod_eq",
+  "Eleven.det_eq",
+  "Eleven.adj_eq",
+  "Eleven.homog",
+  "Eleven.regular",
+  "Eleven.cardH",
+  "ScalarOrbit.lower",
+  "ScalarOrbit.noncommuting",
+  "ScalarOrbit.compress",
+  "R10.four_required",
+  "R10.layers",
+  "Record.simultaneous",
+  "Record.homogeneous",
+  "Record.function_perm",
+  "Record.product_perm",
+  "Record.sum_perm",
+  "Record.counts",
+  "Record.twice_eq",
+  "Record.checked",
+  "Repair.simultaneous",
+  "Repair.homogeneous",
+  "Repair.function_perm",
+  "Repair.product_perm",
+  "Repair.sum_perm",
+  "Repair.checked"
+ ]
+}

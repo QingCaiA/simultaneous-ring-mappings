@@ -1,0 +1,257 @@
+Seven.sharp :
+  (∀ (g : Seven.M → Seven.M),
+      ScalarOrbit.Homog Seven.H g →
+        Function.Bijective g → (Function.Bijective fun x => x * g x) → 12 ≤ (R10.bad (R10.sigma g)).card) ∧
+    ∃ f,
+      ScalarOrbit.Homog Seven.H f ∧
+        Function.Bijective f ∧
+          (Function.Bijective fun x => x * f x) ∧
+            (Function.Bijective fun x => x + f x) ∧ (R10.bad (R10.sigma f)).card = 12
+'Seven.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.required {g : Seven.M → Seven.M} (e : ScalarOrbit.Homog Seven.H g) (h : Function.Bijective g)
+  (p : Function.Bijective fun x => x * g x) : 12 ≤ (R10.other (R10.sigma g)).card ∧ 12 ≤ (R10.bad (R10.sigma g)).card
+'Seven.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.simultaneous : Simultaneous.HasBoth (Matrix (Fin 2) (Fin 2) (ZMod 7))
+'Seven.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.function_perm : Function.Bijective Seven.F
+'Seven.function_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.product_perm : Function.Bijective fun X => X * Seven.F X
+'Seven.product_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.sum_perm : Function.Bijective fun X => X + Seven.F X
+'Seven.sum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.homogeneous (a : Seven.K) (ha : a ∈ Seven.H) (X : Seven.M) : Seven.F (a • X) = a • Seven.F X
+'Seven.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.exact_count : (R10.bad (R10.sigma Seven.F)).card = 12
+'Seven.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.upper : (R10.bad (R10.sigma Seven.F)).card ≤ 12
+'Seven.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.classes :
+  (R10.gl Seven.K).card = 672 * Seven.H.card ∧
+    (R10.rankOne Seven.K).card = 128 * Seven.H.card ∧ Fintype.card Seven.M = 1 + 800 * Seven.H.card
+'Seven.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.fixed_dets (a : Seven.K) : a ≠ 0 → ∃! x, x ∈ R10.fixed (R10.sigma Seven.F) ∧ Matrix.det x = a
+'Seven.fixed_dets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.regular : ScalarOrbit.Regular Seven.H
+'Seven.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.double (X : Seven.M) : Seven.F (X + X) = Seven.F X + Seven.F X
+'Seven.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.invert (g : Seven.M → Seven.M) (t : Seven.T → Seven.T) (tab : ℕ)
+  (ht : ∀ (X : Seven.M), Seven.en (g X) = t (Seven.en X))
+  (h : (Seven.test fun i => Seven.rd tab (Seven.num (t (Seven.vec i))) == i) = true) : Function.Bijective g
+'Seven.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.spec {p : ℕ → Bool} (h : Seven.test p = true) {i : ℕ} (hi : i < 2401) : p i = true
+'Seven.spec' depends on axioms: [propext, Quot.sound]
+Seven.digits (x : Seven.T) : Seven.num x < 2401 ∧ Seven.vec (Seven.num x) = x
+'Seven.digits' depends on axioms: [propext, Quot.sound]
+Seven.prod_eq (X Y : Seven.M) : Seven.en (X * Y) = Seven.mulT (Seven.en X) (Seven.en Y)
+'Seven.prod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.adj_eq (X : Seven.M) : Seven.en (Matrix.adjugate X) = Seven.adjT (Seven.en X)
+'Seven.adj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.det_eq (X : Seven.M) : Seven.detT (Seven.en X) = Matrix.det X
+'Seven.det_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.four_required.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x) :
+  4 ≤ (R10.other (R10.sigma f)).card ∧ 4 ≤ (R10.bad (R10.sigma f)).card
+'R10.four_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.layers.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x) (x : R10.M K) :
+  ((f x = 0 ↔ x = 0) ∧ (x * f x = 0 ↔ x = 0)) ∧
+    (Matrix.det (f x) ≠ 0 ↔ Matrix.det x ≠ 0) ∧ ((x * f x).det ≠ 0 ↔ Matrix.det x ≠ 0)
+'R10.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.lower.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {H : Finset K} {f : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (reg : ScalarOrbit.Regular H) (hom : ScalarOrbit.Homog H f) (hf : Function.Bijective f)
+  (hp : Function.Bijective fun x => x * f x) :
+  4 * H.card ≤ (R10.other (R10.sigma f)).card ∧ 4 * H.card ≤ (R10.bad (R10.sigma f)).card
+'ScalarOrbit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.noncommuting.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {s : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (hs : Function.Bijective s) (hg : Function.Bijective (R10.edge s)) :
+  ∃ u ∈ R10.other s, ∃ v ∈ R10.other s, u * v ≠ v * u
+'ScalarOrbit.noncommuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.cancel.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] (q : Odd (Fintype.card K))
+  (l : List (R10.M K)) (nd : l.Nodup) (nm : ∀ u ∈ l, Matrix.det u ≠ 0 ∧ Matrix.adjugate u ≠ u ∧ Matrix.adjugate u ∈ l)
+  (cm : ∀ u ∈ l, ∀ v ∈ l, u * v = v * u) : (List.map R10.letter l).prod = 1
+'ScalarOrbit.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.separate.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {H : Finset K}
+  (reg : ScalarOrbit.Regular H) {u : R10.M K} (hu : Matrix.adjugate u ≠ u) :
+  Disjoint (ScalarOrbit.orb H u) (ScalarOrbit.orb H (Matrix.adjugate u))
+'ScalarOrbit.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.roots.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {H : Finset K}
+  (reg : ScalarOrbit.Regular H) (b : K) : b ∈ H → ∃ a ∈ H, a * a = b
+'ScalarOrbit.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.stable_other.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {H : Finset K}
+  {f : R10.M K → R10.M K} (reg : ScalarOrbit.Regular H) (hom : ScalarOrbit.Homog H f) {u : R10.M K}
+  (hu : u ∈ R10.other (R10.sigma f)) : ScalarOrbit.orb H u ⊆ R10.other (R10.sigma f)
+'ScalarOrbit.stable_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.compress.{u_1, u_2} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {ι : Type u_2} {H : Finset K}
+  {X : ι → R10.M K} (reg : ScalarOrbit.Regular H) (closed : ∀ a ∈ H, ∀ b ∈ H, a * b ∈ H) (fr : ScalarOrbit.Frame H X) :
+  (∃ f, ScalarOrbit.Homog H f ∧ ScalarOrbit.Triple f) ↔
+    ∃ Y, ScalarOrbit.Covers H Y ∧ (ScalarOrbit.Covers H fun i => X i * Y i) ∧ ScalarOrbit.Covers H fun i => X i + Y i
+'ScalarOrbit.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.lift.{u_1, u_2} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {ι : Type u_2} {H : Finset K}
+  {X : ι → R10.M K} (reg : ScalarOrbit.Regular H) (fr : ScalarOrbit.Frame H X) (Y : ι → R10.M K) :
+  ∃ f, f 0 = 0 ∧ ∀ (i : ι), ∀ a ∈ H, f (a • X i) = a • Y i
+'ScalarOrbit.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.criterion.{u_1, u_2} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {ι : Type u_2} {H : Finset K}
+  {X Y : ι → R10.M K} (reg : ScalarOrbit.Regular H) (cov : ScalarOrbit.Covers H X) {f : R10.M K → R10.M K}
+  (hz : f 0 = 0) (eq : ∀ (i : ι), ∀ a ∈ H, f (a • X i) = a • Y i) :
+  ScalarOrbit.Triple f ↔
+    ScalarOrbit.Covers H Y ∧ (ScalarOrbit.Covers H fun i => X i * Y i) ∧ ScalarOrbit.Covers H fun i => X i + Y i
+'ScalarOrbit.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.product_iff.{u_1, u_2} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {ι : Type u_2} {H : Finset K}
+  {X Y : ι → R10.M K} (reg : ScalarOrbit.Regular H) (cov : ScalarOrbit.Covers H X) {f : R10.M K → R10.M K}
+  (eq : ∀ (i : ι), ∀ a ∈ H, f (a • X i) = a • Y i) :
+  (Function.Bijective fun z => z * f z) ↔ ScalarOrbit.Covers H fun i => X i * Y i
+'ScalarOrbit.product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.classify_two.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {H : Finset K}
+  (q : Odd (Fintype.card K)) (nz : ∀ a ∈ H, a ≠ 0) (sqH : ∀ a ∈ H, a * a ∈ H) :
+  (∃ f, ScalarOrbit.Homog H f ∧ Function.Bijective f ∧ Function.Bijective fun x => x * f x) ↔ ∀ a ∈ H, -a ∉ H
+'ScalarOrbit.classify_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.exists_two.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {H : Finset K}
+  (q : Odd (Fintype.card K)) (reg : ScalarOrbit.Regular H) :
+  ∃ f, ScalarOrbit.Homog H f ∧ Function.Bijective f ∧ Function.Bijective fun x => x * f x
+'ScalarOrbit.exists_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.exponent.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {H : Finset K}
+  (q : Odd (Fintype.card K)) (reg : ScalarOrbit.Regular H) :
+  ∃ n, Odd n ∧ (∀ a ∈ H, a ^ n = 1) ∧ ∀ (b d : K), b ≠ 0 → d ≠ 0 → b ^ (n + 4) = d ^ (n + 4) → b = d
+'ScalarOrbit.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.unit_solution.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {n : ℕ} (q : Odd (Fintype.card K))
+  (good : ScalarOrbit.Good n K) : ScalarOrbit.layer (R10.gl K) (ScalarOrbit.unitMap n)
+'ScalarOrbit.unit_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.unit_hom.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {n : ℕ} {h : K} (hn : h ≠ 0)
+  (triv : h ^ n = 1) (X : R10.M K) (hx : X ∈ R10.gl K) : ScalarOrbit.unitMap n (h • X) = h • ScalarOrbit.unitMap n X
+'ScalarOrbit.unit_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.rank_solution.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] (r : ℕ) {H : Finset K}
+  (reg : ScalarOrbit.Regular H) (odd : Odd r) (triv : ∀ a ∈ H, a ^ r = 1) (q : Odd (Fintype.card K)) :
+  ∃ f, ScalarOrbit.layer (R10.rankOne K) f ∧ ∀ a ∈ H, ∀ X ∈ R10.rankOne K, f (a • X) = a • f X
+'ScalarOrbit.rank_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarOrbit.scale_rank.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {n : ℕ}
+  (E : Option K ≃ Fin (n + 1) × Bool) (r : ℕ) (t : K) (x y : Option K) (a h : K) (he : h ^ r = 1) :
+  ScalarOrbit.rankOut E r t x y (h * a) = h • ScalarOrbit.rankOut E r t x y a
+'ScalarOrbit.scale_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tight.simultaneous : Simultaneous.HasBoth (Matrix (Fin 2) (Fin 2) (ZMod 7))
+'Tight.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tight.function_perm : Function.Bijective Tight.F
+'Tight.function_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tight.product_perm : Function.Bijective fun X => X * Tight.F X
+'Tight.product_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tight.sum_perm : Function.Bijective fun X => X + Tight.F X
+'Tight.sum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tight.double (X : Tight.M) : Tight.F (X + X) = Tight.F X + Tight.F X
+'Tight.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tight.homogeneous (a : Tight.K) (ha : a ∈ Seven.H) (X : Tight.M) : Tight.F (a • X) = a • Tight.F X
+'Tight.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tight.twice_eq (x : Tight.M) : Tight.twice (Seven.en x) = Seven.en (R10.sigma Tight.F (R10.sigma Tight.F x))
+'Tight.twice_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tight.exceptions : Tight.allBad.card = 18 ∧ (R10.bad (R10.sigma Tight.F)).card ≤ 12
+'Tight.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.tight :
+  ScalarOrbit.Homog Seven.H Tight.F ∧
+    Function.Bijective Tight.F ∧
+      (Function.Bijective fun x => x * Tight.F x) ∧
+        (Function.Bijective fun x => x + Tight.F x) ∧
+          (R10.bad (R10.sigma Tight.F)).card = 12 ∧ {x | R10.sigma Tight.F (R10.sigma Tight.F x) ≠ x}.card = 18
+'Seven.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Simultaneous.HasBoth.{u_1} : (R : Type u_1) → [inst : Add R] → [inst : Mul R] → Prop :=
+fun R [Add R] [Mul R] =>
+  ∃ f, Function.Bijective f ∧ (Function.Bijective fun x => x + f x) ∧ Function.Bijective fun x => x * f x
+@[reducible] def R10.M.{u_2} : Type u_2 → Type u_2 :=
+fun K => Matrix (Fin 2) (Fin 2) K
+def R10.sigma.{u_1} : {K : Type u_1} → [inst : Field K] → (R10.M K → R10.M K) → R10.M K → Matrix (Fin 2) (Fin 2) K :=
+fun {K} [Field K] f x => Matrix.adjugate (f x)
+def R10.bad.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → (R10.M K → R10.M K) → Finset (R10.M K) :=
+fun {K} [Field K] [Fintype K] [DecidableEq K] s => {x ∈ R10.gl K | s (s x) ≠ x}
+def R10.gl.{u_2} : (K : Type u_2) → [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → Finset (R10.M K) :=
+fun K [Field K] [Fintype K] [DecidableEq K] => {x | Matrix.det x ≠ 0}
+def R10.other.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst : Fintype K] → [inst : DecidableEq K] → (R10.M K → R10.M K) → Finset (Matrix (Fin 2) (Fin 2) K) :=
+fun {K} [Field K] [Fintype K] [DecidableEq K] s => {u ∈ Finset.image (R10.edge s) (R10.bad s) | u.adjugate ≠ u}
+def R10.edge.{u_1} : {K : Type u_1} → [inst : Field K] → (R10.M K → R10.M K) → R10.M K → Matrix (Fin 2) (Fin 2) K :=
+fun {K} [Field K] s x => x * Matrix.adjugate (s x)
+def Seven.H : Finset Seven.K :=
+{1, 2, 4}
+def Seven.F : Seven.M → Seven.M :=
+fun X => Seven.mat (Seven.value (Seven.en X))
+def Seven.value : Seven.T → Seven.T :=
+fun x => Seven.vec (Seven.rd Seven.tab (Seven.num x))
+def Seven.code : Seven.M → ℕ :=
+fun X => Seven.num (Seven.en X)
+def Seven.partner : Seven.T → Seven.T :=
+fun x => Seven.adjT (Seven.value x)
+def Seven.en : Seven.M → Seven.T :=
+fun X => (X 0 0, X 0 1, X 1 0, X 1 1)
+def Seven.mat : Seven.T → Seven.M :=
+fun x => Matrix.of fun i j => if i = 0 then if j = 0 then x.1 else x.2.1 else if j = 0 then x.2.2.1 else x.2.2.2
+def Seven.num : Seven.T → ℕ :=
+fun x => 343 * ZMod.val x.1 + 49 * ZMod.val x.2.1 + 7 * ZMod.val x.2.2.1 + ZMod.val x.2.2.2
+def Seven.vec : ℕ → Seven.T :=
+fun n => (Seven.dig (n / 343), Seven.dig (n / 49), Seven.dig (n / 7), Seven.dig n)
+def Seven.mulT : Seven.T → Seven.T → Seven.T :=
+fun x y =>
+  (x.1 * y.1 + x.2.1 * y.2.2.1, x.1 * y.2.1 + x.2.1 * y.2.2.2, x.2.2.1 * y.1 + x.2.2.2 * y.2.2.1,
+    x.2.2.1 * y.2.1 + x.2.2.2 * y.2.2.2)
+def Seven.adjT : Seven.T → Seven.T :=
+fun x => (x.2.2.2, -x.2.1, -x.2.2.1, x.1)
+def Seven.rd : ℕ → ℕ → ℕ :=
+fun b i => b >>> (12 * i) % 4096
+def Seven.test : (ℕ → Bool) → Bool :=
+fun p => (List.range 49).all fun a => (List.range 49).all fun b => p (a * 49 + b)
+@[reducible] def Seven.K : Type :=
+ZMod 7
+@[reducible] def Seven.M : Type :=
+R10.M Seven.K
+def ScalarOrbit.Regular.{u_1} : {K : Type u_1} → [inst : Field K] → Finset K → Prop :=
+fun {K} [Field K] H => (∀ a ∈ H, a ≠ 0 ∧ -a ∉ H) ∧ ∀ a ∈ H, a * a ∈ H
+def ScalarOrbit.Homog.{u_1} : {K : Type u_1} → [inst : Field K] → Finset K → (R10.M K → R10.M K) → Prop :=
+fun {K} [Field K] H f => ∀ a ∈ H, ∀ (x : R10.M K), f (a • x) = a • f x
+def ScalarOrbit.Covers.{u_1, u_2} : {K : Type u_1} →
+  [inst : Field K] → {ι : Type u_2} → Finset K → (ι → R10.M K) → Prop :=
+fun {K} [Field K] {ι} H X => ∀ (z : R10.M K), z ≠ 0 → ∃ i, ∃ a ∈ H, z = a • X i
+def ScalarOrbit.Frame.{u_1, u_2} : {K : Type u_1} →
+  [inst : Field K] → {ι : Type u_2} → Finset K → (ι → R10.M K) → Prop :=
+fun {K} [Field K] {ι} H X =>
+  ScalarOrbit.Covers H X ∧ (∀ (i : ι), X i ≠ 0) ∧ ∀ (i j : ι), ∀ a ∈ H, ∀ b ∈ H, a • X i = b • X j → i = j ∧ a = b
+def ScalarOrbit.Triple.{u_1} : {K : Type u_1} → [inst : Field K] → (R10.M K → R10.M K) → Prop :=
+fun {K} [Field K] f =>
+  Function.Bijective f ∧ (Function.Bijective fun z => z * f z) ∧ Function.Bijective fun z => z + f z
+def ScalarOrbit.unitMap.{u_1} : {K : Type u_1} → [inst : Field K] → [inst : DecidableEq K] → ℕ → R10.M K → R10.M K :=
+fun {K} [Field K] [DecidableEq K] n X =>
+  if X 1 0 = 0 then
+    let d := ScalarOrbit.D n (X 0 0) (X 1 1);
+    ScalarOrbit.up (X 1 1) d (X 0 1 * d / X 0 0)
+  else
+    let a := X 1 0;
+    let x := X 0 0 / a;
+    let y := X 1 1 / a;
+    let b := X 0 1 - x * a * y;
+    ScalarOrbit.big b (ScalarOrbit.D n a b) (1 - y) (x + y)
+def ScalarOrbit.D.{u_1} : {K : Type u_1} → [inst : Field K] → ℕ → K → K → K :=
+fun {K} [Field K] n a b => b ^ (n + 2) / a
+def ScalarOrbit.rankOut.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst : Fintype K] → {n : ℕ} → Option K ≃ Fin (n + 1) × Bool → ℕ → K → Option K → Option K → K → R10.M K :=
+fun {K} [Field K] [Fintype K] {n} E r t x y a =>
+  ScalarOrbit.block (ScalarOrbit.flipLine E y) (ScalarOrbit.dest E r t x y a)
+    (ScalarOrbit.bump t (ScalarOrbit.parity E x y) a / ScalarOrbit.beta y (ScalarOrbit.flipLine E y))
+def ScalarOrbit.dest.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst : Fintype K] → {n : ℕ} → Option K ≃ Fin (n + 1) × Bool → ℕ → K → Option K → Option K → K → Option K :=
+fun {K} [Field K] [Fintype K] {n} E r t x y a =>
+  E.symm ((E x).1 + (E y).1, ScalarOrbit.tag r t (ScalarOrbit.parity E x y) a)
+def ScalarOrbit.tag.{u_1} : {K : Type u_1} → [inst : Field K] → [inst : Fintype K] → ℕ → K → Bool → K → Bool :=
+fun {K} [Field K] [Fintype K] r t i a => i ^^ ScalarOrbit.side (ScalarOrbit.bump t i a ^ r)
+def Tight.allBad : Finset Tight.M :=
+{x | R10.sigma Tight.F (R10.sigma Tight.F x) ≠ x}
+def Tight.F : Tight.M → Tight.M :=
+fun X => Seven.mat (Tight.value (Seven.en X))
+def Tight.value : Seven.T → Seven.T :=
+fun x => Seven.vec (Seven.rd Tight.tab (Seven.num x))
+def Tight.E : List ℕ :=
+[13, 19, 24, 31, 40, 48, 405, 803, 1207, 1233, 1273, 1599, 1837, 1845, 1979, 2123, 2147, 2365]
+def Tight.G : List ℕ :=
+[405, 803, 1207, 1233, 1273, 1599, 1837, 1845, 1979, 2123, 2147, 2365]
+def Tight.twice : Seven.T → Seven.T :=
+fun x => Tight.partner (Tight.partner x)
+def Tight.partner : Seven.T → Seven.T :=
+fun x => Seven.adjT (Tight.value x)

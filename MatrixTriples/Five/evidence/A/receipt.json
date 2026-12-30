@@ -1,0 +1,246 @@
+{
+ "tables": {
+  "baseline": "1401fda2041797fb0e7d90be1cb56548e32386503691808883bb6a50c81af5b7",
+  "witness": "88fe886144f64430ef856ba3f5ab2ae4df7dd9b9a99b34ba88d5a4b484420d0f",
+  "seeds": "6ec26e1e834e7edf77f2bad35cbff8a448bce7fc3f455f16efa1da18c8baeac7"
+ },
+ "tool": "f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c",
+ "lock": "e8adae04ce7285de6d3d462b7ae890f65a6c2d75d60998adb584e70132faba06",
+ "sources": {
+  "R10Core": "72617c2e6fbb4f579acd6e85705becedb59d6507f78c8e1e4e7298f8b3e7d499",
+  "FieldInstance": "8dc4da75d8852838f801c4a9c61360203d1e033a966bac20c0a23fe6f5263343",
+  "Improved": "5e47f087902264beb97ef7063b9d756957700754a06c36eea0eead858576e2d5",
+  "Complete": "437ed39571b4b656125121d50c3fa01ee9736a3609bd873d7bf7f983faf667ab",
+  "Shear": "6d6ce7c9d9c441772792dc2f509cc57037e03ebe37127052cd0014dbfffeced2",
+  "Frozen": "c6dff057ecd992eee333b18bbdcbab242144a7849aceb779b4214635ade14b8a",
+  "Blocks": "f4b76cf5402ba6d02552912c892235b57d34848b2b810229949bad338061a83c",
+  "Replay": "d79d12cf110b8689a4476511cd755b1508d117538ade9eb6e0caed966864d954"
+ },
+ "verifier": "63cf421780860bad37b126ba4e8f2d21f67506d3c8d05df871904e1a3ca92523",
+ "objects": {
+  "R10Core": "c4b32ac9f2d257943580aee6b1ad32d1ce8a493519f99cac11a0b9250fe0f927",
+  "FieldInstance": "52a957124551100ef47ebfca37960867aad453435b26ad6d8c58404a9af9f9b1",
+  "Improved": "ab98e03ac9fe63e5a1c1aa7943619e6745082c7a4721587ffb65d5c8cb7fc39a",
+  "Complete": "aecadb87998356692e49f8e9d266ec16d6d31b3984837390746e9b8e1c565b20",
+  "Shear": "01ecb85b21c1781fce54fabb22db8d46c85a640521a7a66898ca5998bc043bde",
+  "Frozen": "e3e99e9a1e99c8a9ead87c6317c39c2aaaa007f20d18d3b60ad5ac8015db1154",
+  "Blocks": "ff38833e481db47489f72eccbd51c20ef8ec20bdf96e6236ba78aa741fc313a9"
+ },
+ "calls": [
+  {
+   "tag": "version",
+   "cmd": [
+    "--version"
+   ],
+   "exit": 0,
+   "stdout": "ac45440c370c2409c4fda2e1693aa1f1354989a0bcf1563ee3133bb006806400",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 0.31,
+   "minFreeMiB": 18131
+  },
+  {
+   "tag": "R10Core",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "R10Core.olean",
+    "R10Core.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 18.92,
+   "minFreeMiB": 16812
+  },
+  {
+   "tag": "FieldInstance",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "FieldInstance.olean",
+    "FieldInstance.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 6.02,
+   "minFreeMiB": 17430
+  },
+  {
+   "tag": "Improved",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Improved.olean",
+    "Improved.lean"
+   ],
+   "exit": 0,
+   "stdout": "8b44f30395d374a2bdd8c9530980fb8f9b14355b3b90d8afb86cac329a464d49",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 46.25,
+   "minFreeMiB": 14119
+  },
+  {
+   "tag": "Complete",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Complete.olean",
+    "Complete.lean"
+   ],
+   "exit": 0,
+   "stdout": "5a21f6652a1d9d6ae1e80ad96a3a0856443ff987a313773b7d47a9d090b6d28d",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 11.12,
+   "minFreeMiB": 16534
+  },
+  {
+   "tag": "Shear",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Shear.olean",
+    "Shear.lean"
+   ],
+   "exit": 0,
+   "stdout": "3d7e688f27e0a53938541a84ac1fab6b5050f644df5fbcce310e8e20ec99ed6a",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 8.42,
+   "minFreeMiB": 16954
+  },
+  {
+   "tag": "Frozen",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Frozen.olean",
+    "Frozen.lean"
+   ],
+   "exit": 0,
+   "stdout": "15d525a0dcae11fc596ecb7a402880296dc24d4eb4ec4ee5d0c8d78bdd09966e",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 9.92,
+   "minFreeMiB": 16682
+  },
+  {
+   "tag": "Blocks",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Blocks.olean",
+    "Blocks.lean"
+   ],
+   "exit": 0,
+   "stdout": "b6bc7a99e4fa40619db74d2b927f0c78bc7428890ca130c50216e0a23121eb36",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 11.11,
+   "minFreeMiB": 16545
+  },
+  {
+   "tag": "Audit",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "Audit.lean"
+   ],
+   "exit": 0,
+   "stdout": "3d53f76db812de3d7221c84616d550402af0f91fc937cfdfeafe37b594e9887b",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 9.31,
+   "minFreeMiB": 16895
+  },
+  {
+   "tag": "Replay",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "--run",
+    "Replay.lean"
+   ],
+   "exit": 0,
+   "stdout": "4855e4bdffa917eb81f5540bb29881bcaeefaa62095e91c70ad0ffb1b350b261",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 63.39,
+   "minFreeMiB": 11947
+  }
+ ],
+ "version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+ "external": "61b2f722f915c6d60fd0c84da836bf43da753b745b8674dbde2a9bf33c44abee",
+ "nBase": 2765,
+ "visited": 11439,
+ "passed": true,
+ "modules": {
+  "R10Core": 166,
+  "FieldInstance": 17,
+  "Improved": 65,
+  "Complete": 31,
+  "Shear": 11,
+  "Frozen": 30,
+  "Blocks": 15
+ },
+ "declarations": 335,
+ "theorems": 258,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "probes": [
+  "FullFive.simultaneous",
+  "FullFive.witness",
+  "FullFive.function_perm",
+  "FullFive.product_perm",
+  "FullFive.sum_perm",
+  "FullFive.pairing",
+  "FullFive.size",
+  "FullFive.optimum",
+  "FullFive.agreement",
+  "FullFive.distance",
+  "Blocks.joint",
+  "Blocks.inputs",
+  "Blocks.rows",
+  "Blocks.conjugation",
+  "Shear.lower",
+  "Shear.no_pair",
+  "Shear.singular_fixed",
+  "R10.layers",
+  "Improved.achieved",
+  "Improved.invert",
+  "Improved.spec",
+  "Improved.digits",
+  "Improved.prod_eq",
+  "Improved.adj_eq",
+  "Frozen.peel",
+  "Frozen.touch",
+  "Frozen.duplicates",
+  "Frozen.size",
+  "Frozen.blocked",
+  "Frozen.rigid",
+  "Frozen.sharp"
+ ]
+}

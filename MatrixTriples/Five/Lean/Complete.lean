@@ -1,0 +1,105 @@
+import Improved
+
+open Matrix Function Finset Improved
+namespace FullFive
+noncomputable section
+set_option maxHeartbeats 4800000
+set_option maxRecDepth 16000
+
+-- Each integer stores 625 entries, ten bits per entry with index zero at the low end.
+noncomputable def dataF : ℕ := 0x1fe0ba6924d1a0c2035d18926847240061e1cb7248671833249f788c5c09c175001117630784736bd9802e2c57949931e599423948026ce6196d8e8e21737a060b1d444120961ed4a8ac6fdc173d391f4447f44e20e4b2e6424adbc6095a12907669654741f369ce0e5bb93a2e6c54882804509ea9257e8a4f555151132571c0566a25e6354a945334c86a590d568d043b59523d88708b01e48d22a709553a721ff2ada0950545997f5c051414d33741e1355340a1b5e47f0a0e40d1ee5c5598cd222de315605f0b5301c8c80805e2386b419905365c779d332c166e5d1124058e93f75487435734214e3f5e94d4031d85a49de790dc53d0b276a63230a35f5ef11653758088d89c7421f29dd975d87069c77822a6b268264f65a0262b6123b8522d1e420626920a4761123e94b6b4d48641d8451555e279585b7e422504c1251963c1f497646225233cce86506f76cd68854770d7a38e3c300c422de63bdfb2f97c26ca54d8961822d7b01b165f3464cf1f978968ca0721e894ec122013816c395118d46e4bc0c30d178550c400367e9606aa0f2c5a74dd9b3a82a7000a1885083180470434611328155005215a59f4b9dc90498056321f22b7c0bf5b4ce50da155a622554f8f5b21de023449f0d4fc841f664d446f59c3166a9984278a3f748a68261a49024220651a64a085994b591964975d4406dc0e870d26da6d97ce76307191ce601e18541a9275b0880807120e7e0ae9b11b82d83689281d23b2a103384a19b9ae8519d9bc4f0ad3d51992900e21a0090ed8a2ea07980b63dd4c699616e12c811cd6d084160675ed14775f532622184e956d5d4989e331250a4bd3c5f25c8fe20a1d0f4370c46657dab3ee287c48563d6f2ee242cd671b4758f8b51e83a0f9160bdcc37d630fd81318f26e814404d80f18443cb831e3718d3115deb105b54ec5384e2f364eb035be5b80f62c553e18535d6a3e5a442c389126b729623355c7a16b4d2672f11e061864f8910947b2a93c69605309fc11a50371768011f8d2451b10a77ca9935298e64f439974e109040d085a0d04d529919e514ff78caf5dc321904b064a28201236c00
+noncomputable def backF : ℕ := 0x1f42dcbb368c7100f69b9920e0f59240f6a108910a9366085b5c690d4738e39831777cded68a478142806a1b0764b8b0e884d853556c088416b62a454b13c8734155e301bd06e411719f4ec2375d127525414a1a5424e441948447e5e18650c7896c9658ccd67144218dd780ee5f4d2900134d4b914d8c5ecfd4b8ca04923316173bc032aa3e0b0a19a902500257c2708bc2a561315d4c9970fc2616e5308a1f50f691da8e14f162146d03b6b95a9298802cf394d9507dc526516595a966983665a16ee3c710f17019d8ce1e2806c9883f985f165a5f6b0cb585f98d1278d44e3e62887065704a337cdb1589f91504864ce944ba5fd932012f342094b0a50b4447fcc3429ee4600e2e0f84aa2339a50061707f1673ecb2391c81ee4281cd712cac9a1fa6603412060312271a1227aa126955626d6077d4802426386696e089765e91e84d4353e0e8464658f1d9eb88a011a83e291302064d2483c24e26761d35e5094720f78810838d1419b671ca66020693218588b3034fa42e155ce576f0332d02e155f28c8174ad536cc3981203169d04e517394a28a637070c26bc91238ed5a9d646a3a090368852131a6c52d1f4d86e5e89a479824f23b17c196e53410c20059b7891c979dfe2f9e118d33030886d4fe1fd811144929d90841ab5a46622d6f5658b7f5421412925168360d44f5dc57cb02f53f1ae3f794270061f1446211d648017e798dc404145290c0f48f70d4625dce174673dd5c4dc2b5c95d43957230371e4ab8ac5e754a81c9891ddaa4b5f8028c8636367bc2f078bf66cf055184698042f11d4009033d9e55667645143895241d719b65d0ca657edcb7d9a756df55aceb6ea601f09e8b48761ccc779498c5110c0717de6340db11d0c1949cf35a0b5993a1d42172a023a4af270823a80716d2525551749cc9565a5d9b05349d1660a129ec1518a7a1242da2e78e0d01a256fd419982968e30480f415ce01a46f214612b47087442211323fddb9780820e6b1b66f7463d2d528235dd9658e0c4ec9217439dcd881e45f1455399701435961c244c640440295815130de13d3893d262b9a034e646fa166ca4646c00
+noncomputable def backP : ℕ := 0x1383510b9a5833a61e79c4637e42496644eceb88c726e19e09993588ca3b4fa912225bde46a1e84e90d720623c9c75d1e50c0e71204d6bcbe7e1df38c584b1ef3611e58df20d8f91f11833cc39a11d07070894c68015c620c94c07e86d5e1d9727f6561457f0e9444185c0b4db94a4e1d509954370ec8671517261cc44c554e5360a6701aa67128271302f7d5ec7ee3115dab7d9e2559ac3f8b15a4196ce4c76912151d44408a4a09b6842b415ce9b9cd06dd8079e951ddc5f8cb1f5f1115ed335416123c4aa2f72853810351bd8d2ad088ae031e51570e45778c88182c5c58b7a9bf56cd08e2120a1b6179a47cd2984d66668523f5aa1a480258dd936600f1206ba4a0801a8653e18cb4806100ba2834d891252e644d1264e18606c665597f9873c1b475c68964ec68ca65b9c41114c16a6a3f0e4408b20c9d2438c47fd2208d516f01d8c96c2258531e4048e092a1fc2a88130114719776e4a5370ee1e8749506597c5f6304e5b4928d8665f4bb24ddd525d14b57b640a216d1c278a49b1f90c4e63a0253cd5296d00090b8108bf3549a175466b5a927439568c50fc9172e3e4053d2399892d863d1c98690c285403953c57d787088885507365758ea4952c3d4984187cf75d9ba968b77e8f56f8b381c7f6504b6886022cae464e02b04f920f810cbd8ed57251046c1805e5cf8c11633097898ce6c5e60a9d05942159c8f358716766f93e331b5a043e62534405222a5ea3f1acde4ce3d368b55522d2320519e0c8a62742878999ee63e0f28cfb97160960f698c7b6d4c116433088562b5245a2391cc9046958996089ad6a4be112c1f48dc618815060582508b950da70e1d511e6121c508752b5743466d6190ce2190ef6598a7813f8841f349f091d537660e94deb4dd4f700a09748265cff859db892577043e35dd64d66d5acbc5cd11309b740e506399227c95538ea8b97c8360a5546e8d531655e1591bb85cba49c8467cf12a54a47e41215e39789c4c8af8519c80a1c20c8d48477695a6945f774d708d1346f60b29e2c9191b6c8b651417038140341600404040150240a0480f02c0304c1106002030070180801400
+noncomputable def backS : ℕ := 0x1f79607d2811c92264068ba808530754b4e4224358b0a08a82daa8c00f835de08e1d419cb3cd7e894b806c9f4d8c38f4d795a468290998d2b770a393d172c8fa625e64d2209692147d1a6793c4cca54790b948c43c5e56999166dba5888009413610380a8f9049736ad8d1cda7738ac9549b85a5e0b26670c404f93032d5300dd5640419bc78465ef61ce633a6b14a59170d037e2e3e0e45a8db3f8997d0a62d1555ac0b7347b84dbf1a1525c640746709a8894dd5486d2d972082050c385c26284b24e0c5a21a24a6e110a2404c2181a35bd5b8156957e11319492fa4973dec475e81b0340b5649122f8f90e7295965db2121e31611490dbe269a003a476c64b8e4650ed3d344915c94a749005f14285d8e239cc519db060e5138566c24e96d5c8b1dd0fe417913f2915d2200955d079501f3b47f8a9292ccc840d243ae500cd41446286f4cf68a35494399a2347c14e4ca1e514972508b2f1771da422a1666148f17e191e80d0b86a0d8bf870ab67df9041943306348138090d89281c9884d351f3619ed4a2279857610cff88e5f05c8c7197894d9c4e82024113064f75f54d0ea092f5fc8483e2791b544468e0dc4997b2c18c7fe517ea148cc5a781920324521ca71b81681e3c75c3c098f06a1d46b4e25d055421ea675888ca010de0f5b89d8620e6859670427668827213b455751f1df664b581a295616d198d350c95006693a5355123760e3a0acde3a92e050ad64e1507a0435a030c8858ec2f5b050935da21131029055017f44a2151df1441c51ad981455e19db4710776b8491c8621164c0112330479236243d0af2b9a53f4836a45e3b2267fa57541020f5a439dc0174476549c381bb2d9ee3f2229b1ac58ccd79c42348646ce6d43dfd8ade130260375d663dbc01e1f3bd2f32a65975607ad2c55875801c949cb9131793da3613c29600f51d16501871520e37a5af324d96dc3525918410e83c9e2314da8b5d98c5b54a808568316e5611f94f531f84886f8fc59218c71a5d8354702a9c7151b816cbb429f274c053ec98284b75e970840a93b9fb99df66d830009f574015085811296718411609162c4571b400
+
+noncomputable def value (x : T) := vec (rd dataF (num x))
+noncomputable def F (X : M) : M := mat (value (en X))
+noncomputable def partner (x : T) := adjT (value x)
+
+theorem function_perm : Bijective F :=
+  invert F value backF (fun _ => rfl) (by decide +kernel)
+
+theorem product_perm : Bijective (fun X => X * F X) :=
+  invert _ (fun x => mulT x (value x)) backP (fun X => prod_eq X (F X)) (by decide +kernel)
+
+theorem sum_perm : Bijective (fun X => X + F X) :=
+  invert _ (fun x => x + value x) backS (fun _ => rfl) (by decide +kernel)
+
+theorem pairing (X : M) : (F (F X).adjugate).adjugate = X := by
+  have h : test (fun i => partner (partner (vec i)) == vec i) = true := by decide +kernel
+  have w := spec h (digits (en X)).1
+  rw [(digits (en X)).2] at w
+  have e (Y : M) : en (F Y).adjugate = partner (en Y) := adj_eq (F Y)
+  apply LeftInverse.injective undo
+  rw [e,e]
+  exact beq_iff_eq.mp w
+
+theorem witness :
+    Bijective F ∧ Bijective (fun X => X * F X) ∧ Bijective (fun X => X + F X) ∧
+    (∀ X, (F (F X).adjugate).adjugate = X) :=
+  ⟨function_perm, product_perm, sum_perm, pairing⟩
+
+theorem simultaneous :
+    ∃ g : Matrix (Fin 2) (Fin 2) (ZMod 5) → Matrix (Fin 2) (Fin 2) (ZMod 5),
+      Bijective g ∧ Bijective (fun X => X * g X) ∧ Bijective (fun X => X + g X) :=
+  ⟨F, function_perm, product_perm, sum_perm⟩
+
+theorem size : Fintype.card M = 625 := by
+  rw [← Fintype.card_congr (Matrix.of : (Fin 2 → Fin 2 → K) ≃ M), Fintype.card_fun,
+    Fintype.card_fun, Fintype.card_fin, ZMod.card]
+  rfl
+
+theorem optimum :
+    (∀ g : M → M, (univ.image (fun X => X + g X)).card ≤ 625) ∧
+    Bijective F ∧ Bijective (fun X => X * F X) ∧
+    (∀ X, (F (F X).adjugate).adjugate = X) ∧
+    (univ.image (fun X => X + F X)).card = 625 := by
+  refine ⟨fun g => card_image_le.trans (by rw [card_univ, size]), function_perm,
+    product_perm, pairing, ?_⟩
+  rw [card_image_of_injective _ sum_perm.1,card_univ,size]
+
+noncomputable def code (X : M) := num (en X)
+theorem code_injective : Injective code := by
+  have back (x : M) : mat (vec (code x)) = x := by rw [code,(digits _).2,undo]
+  exact LeftInverse.injective (g := fun n => mat (vec n)) back
+
+theorem agreement (X : M) :
+    F X = Improved.f X ↔ code X = 0 ∨ code X = 78 ∨ code X = 208 := by
+  have h : test (fun i =>
+      (value (vec i) == ft (vec i)) == ((i == 0) || (i == 78) || (i == 208))) = true := by
+    decide +kernel
+  have v := spec h (digits (en X)).1
+  rw [(digits (en X)).2] at v
+  have eq : F X = Improved.f X ↔ value (en X) = ft (en X) :=
+    (LeftInverse.injective undo).eq_iff.symm
+  rw [eq,← beq_iff_eq,beq_iff_eq.mp v]
+  simp only [Bool.or_eq_true, beq_iff_eq, code, or_assoc]
+
+theorem distance :
+    ((univ : Finset M).filter (fun X => F X ≠ Improved.f X)).card = 622 := by
+  let same := (univ : Finset M).filter (fun X => F X = Improved.f X)
+  have im : same.image code = {0, 78, 208} := by
+    ext i
+    constructor
+    · intro hi
+      obtain ⟨x,h,rfl⟩ := mem_image.mp hi
+      simpa using (agreement x).mp (mem_filter.mp h).2
+    · intro hi
+      have k : i = 0 ∨ i = 78 ∨ i = 208 := by simpa using hi
+      have b : code (mat (vec i)) = i := by
+        rcases k with rfl|rfl|rfl <;> decide +kernel
+      exact mem_image.mpr ⟨_, mem_filter.mpr ⟨mem_univ _,(agreement _).mpr (b.symm ▸ k)⟩, b⟩
+  have ct : same.card = 3 := by
+    rw [← card_image_of_injective _ code_injective, im]
+    decide +kernel
+  have diff : ((univ : Finset M).filter (fun X => F X ≠ Improved.f X)) = univ \ same := by
+    ext x
+    simp [same]
+  rw [diff, card_sdiff (subset_univ same), card_univ, size, ct]
+
+#print axioms simultaneous
+#print axioms optimum
+#print axioms distance
+end
+end FullFive
+

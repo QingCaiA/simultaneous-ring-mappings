@@ -1,0 +1,889 @@
+[
+ {
+  "q": 19,
+  "files": 40,
+  "matching": [
+   [
+    7,
+    9,
+    5,
+    1
+   ],
+   [
+    7,
+    9,
+    9,
+    5
+   ],
+   [
+    7,
+    17,
+    5,
+    9
+   ],
+   [
+    7,
+    17,
+    9,
+    7
+   ],
+   [
+    9,
+    9,
+    5,
+    17
+   ],
+   [
+    9,
+    9,
+    17,
+    9
+   ],
+   [
+    9,
+    17,
+    5,
+    1
+   ],
+   [
+    9,
+    17,
+    17,
+    5
+   ],
+   [
+    11,
+    9,
+    4,
+    11
+   ],
+   [
+    11,
+    9,
+    17,
+    17
+   ],
+   [
+    11,
+    17,
+    4,
+    4
+   ],
+   [
+    11,
+    17,
+    17,
+    1
+   ],
+   [
+    17,
+    9,
+    4,
+    4
+   ],
+   [
+    17,
+    9,
+    9,
+    1
+   ],
+   [
+    17,
+    17,
+    4,
+    17
+   ],
+   [
+    17,
+    17,
+    9,
+    9
+   ]
+  ],
+  "debt": {
+   "10": 12,
+   "11": 28
+  },
+  "upper_range": [
+   286,
+   293
+  ],
+  "data": [
+   {
+    "file": "h01-t04-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 290
+   },
+   {
+    "file": "h01-t06-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 287
+   },
+   {
+    "file": "h01-t07-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 287
+   },
+   {
+    "file": "h01-t09-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 289
+   },
+   {
+    "file": "h04-t04-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 292
+   },
+   {
+    "file": "h04-t05-l00-u00.json",
+    "seed": 3,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 287
+   },
+   {
+    "file": "h04-t06-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 289
+   },
+   {
+    "file": "h04-t07-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 286
+   },
+   {
+    "file": "h04-t09-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 288
+   },
+   {
+    "file": "h04-t11-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 288
+   },
+   {
+    "file": "h04-t16-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 291
+   },
+   {
+    "file": "h04-t17-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 290
+   },
+   {
+    "file": "h06-t04-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 291
+   },
+   {
+    "file": "h06-t05-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 290
+   },
+   {
+    "file": "h06-t06-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 287
+   },
+   {
+    "file": "h06-t07-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 288
+   },
+   {
+    "file": "h06-t09-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 289
+   },
+   {
+    "file": "h06-t11-l00-u00.json",
+    "seed": 2,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 290
+   },
+   {
+    "file": "h06-t16-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 288
+   },
+   {
+    "file": "h06-t17-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 290
+   },
+   {
+    "file": "h07-t04-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 289
+   },
+   {
+    "file": "h07-t05-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 289
+   },
+   {
+    "file": "h07-t06-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 292
+   },
+   {
+    "file": "h07-t07-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 287
+   },
+   {
+    "file": "h07-t09-l05-u01.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 290
+   },
+   {
+    "file": "h07-t09-l09-u05.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 292
+   },
+   {
+    "file": "h07-t11-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 288
+   },
+   {
+    "file": "h07-t16-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 288
+   },
+   {
+    "file": "h07-t17-l05-u09.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 287
+   },
+   {
+    "file": "h07-t17-l09-u07.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 286
+   },
+   {
+    "file": "h09-t04-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 288
+   },
+   {
+    "file": "h09-t05-l00-u00.json",
+    "seed": 3,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 291
+   },
+   {
+    "file": "h09-t06-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 291
+   },
+   {
+    "file": "h09-t07-l00-u00.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 288
+   },
+   {
+    "file": "h09-t09-l05-u17.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 293
+   },
+   {
+    "file": "h09-t09-l17-u09.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 287
+   },
+   {
+    "file": "h09-t11-l00-u00.json",
+    "seed": 2,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 287
+   },
+   {
+    "file": "h09-t16-l00-u00.json",
+    "seed": 2,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 11,
+    "upper": 291
+   },
+   {
+    "file": "h09-t17-l05-u01.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 292
+   },
+   {
+    "file": "h09-t17-l17-u05.json",
+    "seed": 1,
+    "rank": 399,
+    "remaining": 6837,
+    "debt": 10,
+    "upper": 291
+   }
+  ]
+ },
+ {
+  "q": 23,
+  "files": 55,
+  "matching": [],
+  "debt": {
+   "12": 5,
+   "13": 50
+  },
+  "upper_range": [
+   425,
+   437
+  ],
+  "data": [
+   {
+    "file": "h01-t02-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 12,
+    "upper": 428
+   },
+   {
+    "file": "h01-t03-l00-u00.json",
+    "seed": 4,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 12,
+    "upper": 432
+   },
+   {
+    "file": "h01-t04-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 12,
+    "upper": 428
+   },
+   {
+    "file": "h01-t09-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 12,
+    "upper": 434
+   },
+   {
+    "file": "h01-t13-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 12,
+    "upper": 434
+   },
+   {
+    "file": "h02-t02-l00-u00.json",
+    "seed": 3,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 430
+   },
+   {
+    "file": "h02-t03-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 435
+   },
+   {
+    "file": "h02-t04-l00-u00.json",
+    "seed": 4,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 431
+   },
+   {
+    "file": "h02-t06-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 428
+   },
+   {
+    "file": "h02-t08-l00-u00.json",
+    "seed": 3,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 428
+   },
+   {
+    "file": "h02-t09-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 425
+   },
+   {
+    "file": "h02-t12-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 433
+   },
+   {
+    "file": "h02-t13-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 430
+   },
+   {
+    "file": "h02-t16-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 436
+   },
+   {
+    "file": "h02-t18-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 435
+   },
+   {
+    "file": "h03-t02-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 433
+   },
+   {
+    "file": "h03-t03-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 434
+   },
+   {
+    "file": "h03-t04-l00-u00.json",
+    "seed": 4,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 433
+   },
+   {
+    "file": "h03-t06-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 432
+   },
+   {
+    "file": "h03-t08-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 430
+   },
+   {
+    "file": "h03-t09-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 433
+   },
+   {
+    "file": "h03-t12-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 429
+   },
+   {
+    "file": "h03-t13-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 431
+   },
+   {
+    "file": "h03-t16-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 433
+   },
+   {
+    "file": "h03-t18-l00-u00.json",
+    "seed": 3,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 428
+   },
+   {
+    "file": "h04-t02-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 431
+   },
+   {
+    "file": "h04-t03-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 435
+   },
+   {
+    "file": "h04-t04-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 431
+   },
+   {
+    "file": "h04-t06-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 431
+   },
+   {
+    "file": "h04-t08-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 429
+   },
+   {
+    "file": "h04-t09-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 432
+   },
+   {
+    "file": "h04-t12-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 431
+   },
+   {
+    "file": "h04-t13-l00-u00.json",
+    "seed": 3,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 432
+   },
+   {
+    "file": "h04-t16-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 435
+   },
+   {
+    "file": "h04-t18-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 437
+   },
+   {
+    "file": "h09-t02-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 432
+   },
+   {
+    "file": "h09-t03-l00-u00.json",
+    "seed": 6,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 432
+   },
+   {
+    "file": "h09-t04-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 431
+   },
+   {
+    "file": "h09-t06-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 430
+   },
+   {
+    "file": "h09-t08-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 434
+   },
+   {
+    "file": "h09-t09-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 432
+   },
+   {
+    "file": "h09-t12-l00-u00.json",
+    "seed": 4,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 433
+   },
+   {
+    "file": "h09-t13-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 433
+   },
+   {
+    "file": "h09-t16-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 437
+   },
+   {
+    "file": "h09-t18-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 433
+   },
+   {
+    "file": "h13-t02-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 431
+   },
+   {
+    "file": "h13-t03-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 429
+   },
+   {
+    "file": "h13-t04-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 436
+   },
+   {
+    "file": "h13-t06-l00-u00.json",
+    "seed": 3,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 432
+   },
+   {
+    "file": "h13-t08-l00-u00.json",
+    "seed": 3,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 436
+   },
+   {
+    "file": "h13-t09-l00-u00.json",
+    "seed": 3,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 432
+   },
+   {
+    "file": "h13-t12-l00-u00.json",
+    "seed": 2,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 428
+   },
+   {
+    "file": "h13-t13-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 429
+   },
+   {
+    "file": "h13-t16-l00-u00.json",
+    "seed": 5,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 430
+   },
+   {
+    "file": "h13-t18-l00-u00.json",
+    "seed": 1,
+    "rank": 575,
+    "remaining": 12141,
+    "debt": 13,
+    "upper": 432
+   }
+  ]
+ }
+]

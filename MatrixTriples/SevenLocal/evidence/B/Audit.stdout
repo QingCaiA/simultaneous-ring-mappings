@@ -1,0 +1,203 @@
+TotalSeven.witness :
+  ∃ f,
+    Function.Bijective f ∧
+      (Function.Bijective fun x => x * f x) ∧
+        (Function.Bijective fun x => x + f x) ∧
+          {x | R10.sigma f (R10.sigma f x) ≠ x}.card = 7 ∧
+            ∀ (x : R10.M (ZMod 7)), Matrix.det x = 0 → R10.sigma f (R10.sigma f x) = x
+'TotalSeven.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+TotalSeven.count : TotalSeven.total.card = 7
+'TotalSeven.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+TotalSeven.units {x : Seven.M} (h : x ∈ TotalSeven.total) : Matrix.det x ≠ 0
+'TotalSeven.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+TotalSeven.bad_codes (X : Seven.M) : X ∈ TotalSeven.total ↔ Seven.code X ∈ TotalSeven.indices
+'TotalSeven.bad_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TotalSeven.total : Finset Seven.M :=
+{x | R10.sigma TotalSeven.F (R10.sigma TotalSeven.F x) ≠ x}
+def TotalSeven.F : Seven.M → Seven.M :=
+fun X => Seven.mat (TotalSeven.ft (Seven.en X))
+def TotalSeven.indices : Finset ℕ :=
+{444, 476, 492, 531, 592, 836, 984}
+Seven.original : Simultaneous.HasBoth (Matrix (Fin 2) (Fin 2) (ZMod 7))
+'Seven.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.simultaneous :
+  ∃ f,
+    Function.Bijective f ∧
+      (Function.Bijective fun x => x * f x) ∧
+        (Function.Bijective fun x => x + f x) ∧ (R10.bad (R10.sigma f)).card = 4 ∧ (R10.lowBad (R10.sigma f)).card = 4
+'Seven.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.function_perm : Function.Bijective Seven.F
+'Seven.function_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.product_perm : Function.Bijective fun X => X * Seven.F X
+'Seven.product_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.sum_perm : Function.Bijective fun X => X + Seven.F X
+'Seven.sum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.exceptions (X : Seven.M) :
+  R10.sigma Seven.F (R10.sigma Seven.F X) ≠ X ↔ Seven.code X ∈ Seven.up ∨ Seven.code X ∈ Seven.low
+'Seven.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.strata (X : Seven.M) :
+  (Seven.code X ∈ Seven.up → Matrix.det X ≠ 0) ∧ (Seven.code X ∈ Seven.low → Matrix.det X = 0)
+'Seven.strata' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.gl_eq : (R10.bad (R10.sigma Seven.F)).card = 4
+'Seven.gl_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.low_eq : (R10.lowBad (R10.sigma Seven.F)).card = 4
+'Seven.low_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.sharp (f : Seven.M → Seven.M) (hf : Function.Bijective f) (hp : Function.Bijective fun x => x * f x)
+  (hs : Function.Bijective fun x => x + f x) :
+  (R10.bad (R10.sigma Seven.F)).card ≤ (R10.bad (R10.sigma f)).card ∧
+    ((R10.bad (R10.sigma f)).card = 4 → (R10.lowBad (R10.sigma Seven.F)).card ≤ (R10.lowBad (R10.sigma f)).card)
+'Seven.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.fixed_data :
+  (R10.fixed (R10.sigma Seven.F)).card = 6 ∧
+    (∀ (z : Seven.K), z ≠ 0 → ∃! x, x ∈ R10.fixed (R10.sigma Seven.F) ∧ Matrix.det x = z) ∧
+      Set.BijOn (fun x => Matrix.trace x) ↑(R10.fixed (R10.sigma Seven.F)) ↑(R10.nz Seven.K)
+'Seven.fixed_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.invert (g : Seven.M → Seven.M) (t : Seven.T → Seven.T) (tab : ℕ)
+  (ht : ∀ (X : Seven.M), Seven.en (g X) = t (Seven.en X))
+  (h : (Seven.test fun i => Seven.rd tab (Seven.num (t (Seven.vec i))) == i) = true) : Function.Bijective g
+'Seven.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.spec {p : ℕ → Bool} (h : Seven.test p = true) {i : ℕ} (hi : i < 2401) : p i = true
+'Seven.spec' depends on axioms: [propext, Quot.sound]
+Seven.digits (x : Seven.T) : Seven.num x < 2401 ∧ Seven.vec (Seven.num x) = x
+'Seven.digits' depends on axioms: [propext, Quot.sound]
+Seven.prod_eq (X Y : Seven.M) : Seven.en (X * Y) = Seven.mulT (Seven.en X) (Seven.en Y)
+'Seven.prod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.adj_eq (X : Seven.M) : Seven.en (Matrix.adjugate X) = Seven.adjT (Seven.en X)
+'Seven.adj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.rank_lower.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x)
+  (hh : Function.Bijective fun x => x + f x) (four : (R10.bad (R10.sigma f)).card = 4) :
+  4 ≤ (R10.lowBad (R10.sigma f)).card
+'R10.rank_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.forced.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x)
+  (hh : Function.Bijective fun x => x + f x) (four : (R10.bad (R10.sigma f)).card = 4) (x : R10.M K) :
+  x ∈ R10.bad (R10.sigma f) → ∃ y ∈ R10.lowBad (R10.sigma f), R10.plus f y = Matrix.adjugate (R10.plus f x)
+'R10.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.nonscalar_cross.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] (q : Odd (Fintype.card K))
+  {A B c : R10.M K} (hc : Matrix.det c ≠ 0) (da : Matrix.det A = -1) (ta : Matrix.trace A = 0) (ab : A * B = -(B * A))
+  (z : K) : (A + 1 - B + A * B) * c ≠ z • 1
+'R10.nonscalar_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.opposite_forbidden.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] (q : Odd (Fintype.card K))
+  {a b c d A B : R10.M K} (hc : Matrix.det c ≠ 0) (ha : a = A * c) (hb : b = B * c) (hd : d = -(A * B) * c)
+  (da : Matrix.det A = -1) (ta : Matrix.trace A = 0) (ab : A * B = -(B * A))
+  (e : c + Matrix.adjugate d = Matrix.adjugate a + b) : False
+'R10.opposite_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.consecutive_forbidden.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  {a b : R10.M K} (ha : R10.sigma f a = b) (hn : R10.sigma f (R10.sigma f a) ≠ a) :
+  R10.plus f b ≠ Matrix.adjugate (R10.plus f a)
+'R10.consecutive_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.trace_bijection.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x)
+  (hh : Function.Bijective fun x => x + f x) (four : (R10.bad (R10.sigma f)).card = 4) :
+  Set.BijOn (fun x => Matrix.trace x) ↑(R10.fixed (R10.sigma f)) ↑(R10.nz K)
+'R10.trace_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.plus_remainder.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x)
+  (hh : Function.Bijective fun x => x + f x) (four : (R10.bad (R10.sigma f)).card = 4) {u : R10.M K}
+  (hu : u ∈ Finset.image (R10.plus f) (R10.rankOne K ∪ R10.bad (R10.sigma f))) :
+  Matrix.adjugate u ≠ u ∧ Matrix.adjugate u ∈ Finset.image (R10.plus f) (R10.rankOne K ∪ R10.bad (R10.sigma f))
+'R10.plus_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.four_required.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x) :
+  4 ≤ (R10.other (R10.sigma f)).card ∧ 4 ≤ (R10.bad (R10.sigma f)).card
+'R10.four_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.equality_shape.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (h3 : Fintype.card K % 4 = 3) (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x)
+  (four : (R10.bad (R10.sigma f)).card = 4) :
+  (R10.fixed (R10.sigma f)).card = Fintype.card K - 1 ∧
+    (∀ (z : K), z ≠ 0 → ∃! x, x ∈ R10.fixed (R10.sigma f) ∧ Matrix.det x = z) ∧
+      ∃ a b c d A B,
+        [a, b, c, d].Nodup ∧
+          [a, b, c, d].toFinset = R10.bad (R10.sigma f) ∧
+            List.map (R10.sigma f) [a, b, c, d] = [b, c, d, a] ∧
+              c * f c = -(a * f a) ∧
+                d * f d = -(b * f b) ∧
+                  a * f a * (b * f b) = -(b * f b * (a * f a)) ∧
+                    (a * f a).trace = 0 ∧
+                      (b * f b).trace = 0 ∧
+                        (a * f a * (b * f b)).trace = 0 ∧
+                          a = A * c ∧
+                            b = B * c ∧
+                              d = -(A * B) * c ∧
+                                Matrix.det A = -1 ∧
+                                  Matrix.det B ≠ 0 ∧ Matrix.trace A = 0 ∧ Matrix.trace B = 0 ∧ A * B = -(B * A)
+'R10.equality_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+R10.layers.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] {f : R10.M K → R10.M K}
+  (hf : Function.Bijective f) (hg : Function.Bijective fun x => x * f x) (x : R10.M K) :
+  ((f x = 0 ↔ x = 0) ∧ (x * f x = 0 ↔ x = 0)) ∧
+    (Matrix.det (f x) ≠ 0 ↔ Matrix.det x ≠ 0) ∧ ((x * f x).det ≠ 0 ↔ Matrix.det x ≠ 0)
+'R10.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrbitBalance.pair.{u_1} {K : Type u_1} [Field K] (x y : R10.M K) :
+  Matrix.trace (x + Matrix.adjugate y) = Matrix.trace x + Matrix.trace y ∧
+    OrbitBalance.Q (x + Matrix.adjugate y) = OrbitBalance.Q x + OrbitBalance.Q y + 2 * (x * Matrix.adjugate y).trace
+'OrbitBalance.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrbitBalance.compressed.{u_1, u_2} {K : Type u_1} [Field K] {ι : Type u_2} [Fintype ι] (x y p s : ι → R10.M K)
+  (h :
+    ∀ (i : ι),
+      ∃ a b,
+        OrbitBalance.same (x i) a ∧
+          OrbitBalance.same (y i) b ∧
+            OrbitBalance.same (p i) (a * Matrix.adjugate b) ∧ OrbitBalance.same (s i) (a + Matrix.adjugate b)) :
+  ∑ i, Matrix.trace (s i) = ∑ i, Matrix.trace (x i) + ∑ i, Matrix.trace (y i) ∧
+    ∑ i, OrbitBalance.Q (s i) = ∑ i, OrbitBalance.Q (x i) + ∑ i, OrbitBalance.Q (y i) + 2 * ∑ i, Matrix.trace (p i)
+'OrbitBalance.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Simultaneous.HasBoth.{u_1} : (R : Type u_1) → [inst : Add R] → [inst : Mul R] → Prop :=
+fun R [Add R] [Mul R] =>
+  ∃ f, Function.Bijective f ∧ (Function.Bijective fun x => x + f x) ∧ Function.Bijective fun x => x * f x
+def Seven.F : Seven.M → Seven.M :=
+fun X => Seven.mat (Seven.ft (Seven.en X))
+def Seven.ft : Seven.T → Seven.T :=
+fun x => Seven.vec (Seven.rd Seven.dataF (Seven.num x))
+def Seven.sig : Seven.T → Seven.T :=
+fun x => Seven.adjT (Seven.ft x)
+def Seven.test : (ℕ → Bool) → Bool :=
+fun p => (List.range 49).all fun a => (List.range 49).all fun b => p (a * 49 + b)
+def Seven.en : Seven.M → Seven.T :=
+fun X => (X 0 0, X 0 1, X 1 0, X 1 1)
+def Seven.mat : Seven.T → Seven.M :=
+fun x => Matrix.of fun i j => if i = 0 then if j = 0 then x.1 else x.2.1 else if j = 0 then x.2.2.1 else x.2.2.2
+def Seven.rd : ℕ → ℕ → ℕ :=
+fun b i => b >>> (12 * i) % 4096
+def Seven.num : Seven.T → ℕ :=
+fun x => 343 * ZMod.val x.1 + 49 * ZMod.val x.2.1 + 7 * ZMod.val x.2.2.1 + ZMod.val x.2.2.2
+def Seven.vec : ℕ → Seven.T :=
+fun n => (Seven.dig (n / 343), Seven.dig (n / 49), Seven.dig (n / 7), Seven.dig n)
+def Seven.decode : ℕ → Seven.M :=
+fun i => Seven.mat (Seven.vec i)
+def Seven.mulT : Seven.T → Seven.T → Seven.T :=
+fun x y =>
+  (x.1 * y.1 + x.2.1 * y.2.2.1, x.1 * y.2.1 + x.2.1 * y.2.2.2, x.2.2.1 * y.1 + x.2.2.2 * y.2.2.1,
+    x.2.2.1 * y.2.1 + x.2.2.2 * y.2.2.2)
+def Seven.adjT : Seven.T → Seven.T :=
+fun x => (x.2.2.2, -x.2.1, -x.2.2.1, x.1)
+def Seven.up : Finset ℕ :=
+{56, 91, 344, 349}
+def Seven.low : Finset ℕ :=
+{43, 2065, 637, 295}
+@[reducible] def Seven.K : Type :=
+ZMod 7
+@[reducible] def Seven.M : Type :=
+R10.M Seven.K
+def R10.bad.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → (R10.M K → R10.M K) → Finset (R10.M K) :=
+fun {K} [Field K] [Fintype K] [DecidableEq K] s => {x ∈ R10.gl K | s (s x) ≠ x}
+def R10.fixed.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → (R10.M K → R10.M K) → Finset (R10.M K) :=
+fun {K} [Field K] [Fintype K] [DecidableEq K] s => {x ∈ R10.gl K | s x = x}
+def R10.gl.{u_2} : (K : Type u_2) → [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → Finset (R10.M K) :=
+fun K [Field K] [Fintype K] [DecidableEq K] => {x | Matrix.det x ≠ 0}
+def R10.rankOne.{u_2} : (K : Type u_2) →
+  [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → Finset (R10.M K) :=
+fun K [Field K] [Fintype K] [DecidableEq K] => {x | x ≠ 0 ∧ Matrix.det x = 0}
+def R10.lowBad.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → (R10.M K → R10.M K) → Finset (R10.M K) :=
+fun {K} [Field K] [Fintype K] [DecidableEq K] s => {x ∈ R10.rankOne K | s (s x) ≠ x}
+def R10.sigma.{u_1} : {K : Type u_1} → [inst : Field K] → (R10.M K → R10.M K) → R10.M K → Matrix (Fin 2) (Fin 2) K :=
+fun {K} [Field K] f x => Matrix.adjugate (f x)
+def R10.plus.{u_1} : {K : Type u_1} → [inst : Field K] → (R10.M K → R10.M K) → R10.M K → R10.M K :=
+fun {K} [Field K] f x => x + f x
+def OrbitBalance.Q.{u_1} : {K : Type u_1} → [inst : Field K] → R10.M K → K :=
+fun {K} [Field K] x => Matrix.trace x ^ 2 - 2 * Matrix.det x
+def OrbitBalance.same.{u_1} : {K : Type u_1} → [inst : Field K] → R10.M K → R10.M K → Prop :=
+fun {K} [Field K] x y => Matrix.trace x = Matrix.trace y ∧ Matrix.det x = Matrix.det y

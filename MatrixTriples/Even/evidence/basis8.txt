@@ -1,0 +1,2 @@
+theta=beta+6, delta=5, t=2. All 4096 rows agree after changing basis.
+fixed, zero-label, one-label, u-label, w-label, ordinary: [64, 63, 63, 63, 63, 3780]

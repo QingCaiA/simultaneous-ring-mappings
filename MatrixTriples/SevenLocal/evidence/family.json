@@ -1,0 +1,114 @@
+[
+ {
+  "prime": 7,
+  "h": 3,
+  "rows": 107,
+  "exceptions": [
+   4,
+   4
+  ],
+  "nonupper": [
+   63,
+   28,
+   84
+  ]
+ },
+ {
+  "prime": 23,
+  "h": 18,
+  "rows": 715,
+  "exceptions": [
+   4,
+   4
+  ],
+  "nonupper": [
+   391,
+   92,
+   644
+  ]
+ },
+ {
+  "prime": 31,
+  "h": 8,
+  "rows": 1211,
+  "exceptions": [
+   4,
+   4
+  ],
+  "nonupper": [
+   651,
+   124,
+   1116
+  ]
+ },
+ {
+  "prime": 47,
+  "h": 7,
+  "rows": 2587,
+  "exceptions": [
+   4,
+   4
+  ],
+  "nonupper": [
+   1363,
+   188,
+   2444
+  ]
+ },
+ {
+  "prime": 71,
+  "h": 12,
+  "rows": 5611,
+  "exceptions": [
+   4,
+   4
+  ],
+  "nonupper": [
+   2911,
+   284,
+   5396
+  ]
+ },
+ {
+  "prime": 79,
+  "h": 9,
+  "rows": 6875,
+  "exceptions": [
+   4,
+   4
+  ],
+  "nonupper": [
+   3555,
+   316,
+   6636
+  ]
+ },
+ {
+  "prime": 103,
+  "h": 38,
+  "rows": 11435,
+  "exceptions": [
+   4,
+   4
+  ],
+  "nonupper": [
+   5871,
+   412,
+   11124
+  ]
+ },
+ {
+  "prime": 127,
+  "h": 16,
+  "rows": 17147,
+  "exceptions": [
+   4,
+   4
+  ],
+  "nonupper": [
+   8763,
+   508,
+   16764
+  ]
+ }
+]

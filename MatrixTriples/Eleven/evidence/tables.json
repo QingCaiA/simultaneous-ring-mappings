@@ -1,0 +1,581 @@
+{
+ "repair5": {
+  "cardinalities": [
+   14641,
+   14641,
+   14641
+  ],
+  "homogeneous": 73205,
+  "reverse_product": 2296,
+  "cross": 1200,
+  "unit": 12940,
+  "rank1": 1430,
+  "total": 14370,
+  "cycles": {
+   "1": 1,
+   "2": 135,
+   "5": 2,
+   "6": 60,
+   "10": 91,
+   "11": 5,
+   "20": 2,
+   "22": 30,
+   "30": 18,
+   "33": 5,
+   "40": 2,
+   "42": 5,
+   "55": 4,
+   "60": 2,
+   "66": 25,
+   "110": 19,
+   "165": 4,
+   "330": 20
+  },
+  "function_sha256": "e2376b3d296e91412ef20d0f23fd6872a170a2ea2fac89e5206981a8460b68c0",
+  "function_orbits": 5,
+  "product_orbits": 4,
+  "row_changes": 95
+ },
+ "repair6": {
+  "cardinalities": [
+   14641,
+   14641,
+   14641
+  ],
+  "homogeneous": 73205,
+  "reverse_product": 2301,
+  "cross": 1200,
+  "unit": 12940,
+  "rank1": 1430,
+  "total": 14370,
+  "cycles": {
+   "1": 1,
+   "2": 135,
+   "5": 2,
+   "6": 55,
+   "10": 90,
+   "11": 5,
+   "20": 2,
+   "22": 15,
+   "30": 20,
+   "33": 5,
+   "40": 1,
+   "55": 4,
+   "60": 2,
+   "66": 25,
+   "70": 1,
+   "110": 22,
+   "160": 1,
+   "165": 4,
+   "330": 20
+  },
+  "function_sha256": "d01c6d577066a98114dfcf0544dd14da4e81d16ce51561f4d55027f456e29cdc",
+  "function_orbits": 6,
+  "product_orbits": 0,
+  "row_changes": 120
+ },
+ "record": {
+  "cardinalities": [
+   14641,
+   14641,
+   14641
+  ],
+  "homogeneous": 73205,
+  "reverse_product": 8901,
+  "cross": 1200,
+  "unit": 20,
+  "rank1": 10,
+  "total": 30,
+  "cycles": {
+   "1": 11,
+   "2": 7300,
+   "10": 1,
+   "20": 1
+  },
+  "function_sha256": "76a0975325b71c0016fbf1cbfece3f253d158f01105896e6948e13d25135581d"
+ },
+ "twists": {
+  "1-3": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9281,
+   "cross": 1270,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "4": 5,
+    "10": 1
+   },
+   "function_sha256": "e3041f32f72030eebb134ab6f49f7349fcc4fdbdbc673fd28f0debf6dca92026"
+  },
+  "1-4": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9281,
+   "cross": 1270,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "4": 5,
+    "10": 1
+   },
+   "function_sha256": "3d8edef86f430e54f71533aa50c7a8ec2807af1bb12467d47dbdb7a39b912912"
+  },
+  "1-5": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9061,
+   "cross": 1270,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "4": 5,
+    "10": 1
+   },
+   "function_sha256": "e33a5d685ea126ca47501e0529efb425dc8748cceabfdd0914025f7776a0bc67"
+  },
+  "1-9": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9061,
+   "cross": 1270,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "4": 5,
+    "10": 1
+   },
+   "function_sha256": "0141149b3f6716bd7e986a07cb65b76e28ca894b3c9d5d8d2e78189793894bfa"
+  },
+  "3-3": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9166,
+   "cross": 1270,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "b4004c35f009ef76fef864ba66e182e0daa88891ac376bbea5c994ed2e83015b"
+  },
+  "3-4": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 8851,
+   "cross": 1210,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "5a005bf1e233f2cea64cea7ae13fec770f061df4c29aa39919f4f492a1084bc9"
+  },
+  "3-5": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9241,
+   "cross": 1200,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "45f53a7f57864c05a6f9aaf3311a09bf391cb7fc1999b0ec4cd9b77d87ff15d7"
+  },
+  "3-9": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 8971,
+   "cross": 1270,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "92b46a7552d5090202a3b82d7443601f85f971018cc161c93138b3c0bcda83ad"
+  },
+  "4-3": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 8851,
+   "cross": 1210,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "36c0f0b723a878b0b2d092ea5488a94828440b17b1e1968a436fcd7e367550a8"
+  },
+  "4-4": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9166,
+   "cross": 1270,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "69354a030cf0ae6def2477d511c6a271e7272841edcd204a7dde3d7557fbba64"
+  },
+  "4-5": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 8971,
+   "cross": 1270,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "cadc110ca496f5624fd4a256e20bc348b91d99b52bda224c85faa9c80591682a"
+  },
+  "4-9": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9241,
+   "cross": 1200,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "ecc97fa04d45f83bf6e9b697350a8335ae39848b337ef2ef915c6c99199b8cfc"
+  },
+  "5-3": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9181,
+   "cross": 1280,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "3d5e271bc17b124fdfe24ccf2ad7f09351a90afa0b31698a2e4349237ae7d1e1"
+  },
+  "5-4": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 8901,
+   "cross": 1200,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "76a0975325b71c0016fbf1cbfece3f253d158f01105896e6948e13d25135581d"
+  },
+  "5-5": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 8876,
+   "cross": 1240,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "f8673821ab3bb62b0310002561d32a378b905a345e7ece57f9069cd722fcf183"
+  },
+  "5-9": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9191,
+   "cross": 1230,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "92d4e943e935e3b8407b75338d111521dd07cd1f5f9fa154e7496bad87e1af0a"
+  },
+  "9-3": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 8901,
+   "cross": 1200,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "0b248c24d88db5871e543fb601660c694d785f8c16661209b2e41fa753b6d0b8"
+  },
+  "9-4": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9181,
+   "cross": 1280,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "dcf127cf515fc37ebb4dcd2beb20879f85bd5750438417fba225fc539fd57c78"
+  },
+  "9-5": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9191,
+   "cross": 1230,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "d6492af70ce3aaabe2b6f28a73ff8230f5d9a8505a4bc4677c6b6abe3d4f7807"
+  },
+  "9-9": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 8876,
+   "cross": 1240,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "548a45f08c2974d7f51fe4133eda10e2c11d4a6ba68e874c2b0cbe77e7d43119"
+  }
+ },
+ "joint": {
+  "4-3": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9191,
+   "cross": 60,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "330b0652086da9adea7ff19d8881ed417bad2e576cc08f97cbcbeb07157d1bfa"
+  },
+  "3-4": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9191,
+   "cross": 60,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "1e7480b65f9dce6ffae44819760d85509134cfcf9552285463c8b22147f567d2"
+  },
+  "4-4": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9276,
+   "cross": 60,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "8d5c31e5a7808c6b3f0859e3599fb77e6cd34bf73faeb6c8f562777d9a14baf0"
+  },
+  "3-3": {
+   "cardinalities": [
+    14641,
+    14641,
+    14641
+   ],
+   "homogeneous": 73205,
+   "reverse_product": 9276,
+   "cross": 60,
+   "unit": 20,
+   "rank1": 10,
+   "total": 30,
+   "cycles": {
+    "1": 11,
+    "2": 7300,
+    "10": 1,
+    "20": 1
+   },
+   "function_sha256": "f2c67f3ec6afb93f51c7fdf5ae907fc886fde8bb775d58ef258af180bb8a639b"
+  }
+ }
+}

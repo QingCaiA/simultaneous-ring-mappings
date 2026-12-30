@@ -1,0 +1,15 @@
+{
+  "version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "source_sha256": {
+    "R10Core.lean": "72617c2e6fbb4f579acd6e85705becedb59d6507f78c8e1e4e7298f8b3e7d499",
+    "OrbitBound.lean": "2d6b9ae92d5067bf25d49df09bb06172c279d567625b6f5fb563048f51f432b9",
+    "Compression.lean": "059dab16b05e933a6258f6416f7f51f9c0befe1d293d270beabbb60b4b9d4632",
+    "FieldInstance.lean": "8dc4da75d8852838f801c4a9c61360203d1e033a966bac20c0a23fe6f5263343",
+    "Original.lean": "e4804256349a72cc74cc1ffc2d46954d2dfd79e55588a2a4ddfaf2b1f7b72a96",
+    "Encode.lean": "4194684969293bb40616d4da195988f22c24fcfc3eb552bfd8ce1d4b621a75b1",
+    "Patterns.lean": "373f59cda9215ae4088d9d4f17cbfed32b57a4e7fe7f770fc6403fcd02ac2aa6",
+    "PatternCheck.lean": "5e58c42619579ba5667dee66e795dea7392996f1faae044c0e9001c6b9462f49"
+  },
+  "axioms": "'Projective.strengthened' depends on axioms: [propext, Quot.sound]",
+  "crosscheck": "PASS 116 exact tables and 208 type (ii) signs"
+}

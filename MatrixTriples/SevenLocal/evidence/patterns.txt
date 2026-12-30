@@ -1,0 +1,4 @@
+CP 7 5 6 OPTIMAL 3.38
+same pattern seeds.json
+CP 9 5 40 OPTIMAL 0.48
+same pattern seeds7.json

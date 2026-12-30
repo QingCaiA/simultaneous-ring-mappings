@@ -1,0 +1,4 @@
+q=8 actual matrices: X, F, XF, X+F cover the ring once each. 4096 products and sums checked.
+conjugation tests 36864, scalar tests 32768, fixed field 64 with multiplier 2
+nonzero orbit counts (length,rank) {(63, 1): 9, (63, 2): 55, (7, 2): 9} cover8 gives the actual four-column cover.
+sum rank changes (all rows) 252

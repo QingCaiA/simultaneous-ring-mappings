@@ -1,0 +1,264 @@
+{
+ "tables": {
+  "witness.json": "e6aad3cec62d54fb078e344363f44e299d0cc67feebfbe8386e75e9e660b8e2d",
+  "seeds.json": "eb03770ae4042360179e4ae7292a9e5199faf9cb30b125b57be5c7e3716ecfc0",
+  "rows.csv": "5c405c9069f861dd590205c04a28f64f5071af08a56bb563707c4d7b7e9a06b6"
+ },
+ "tool": "f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c",
+ "lock": "e6f51f6031f760c303f6ae3dc69b0dc397b0d437e8f2904b22c978ff10fcc9af",
+ "sources": {
+  "R10Core": "72617c2e6fbb4f579acd6e85705becedb59d6507f78c8e1e4e7298f8b3e7d499",
+  "FieldInstance": "8dc4da75d8852838f801c4a9c61360203d1e033a966bac20c0a23fe6f5263343",
+  "Original": "e4804256349a72cc74cc1ffc2d46954d2dfd79e55588a2a4ddfaf2b1f7b72a96",
+  "OrbitBound": "2d6b9ae92d5067bf25d49df09bb06172c279d567625b6f5fb563048f51f432b9",
+  "Compression": "059dab16b05e933a6258f6416f7f51f9c0befe1d293d270beabbb60b4b9d4632",
+  "Encode": "ad697ab6277a1a0cf40668b68adfa54655e5d40a4c4f415d0fc5df9a2a1d178e",
+  "Cross": "8e1e4a551643dea796118a76cdf330eea24d35a3faaffaf1219d553079039c1a",
+  "Minimum": "37b1a2d327eb0ccbef78822cce8c477018c68bbd1a598a0ae8bf12e3b999cb56",
+  "Replay": "7338b617d7bc4cbd6474bac507c9b240ad67983cca2e492a2b6ac1d736e38b28"
+ },
+ "verifier": "f41fe377254a399737d311a1a764e3fd2b1706f8a91f393208940549eb367232",
+ "objects": {
+  "R10Core": "c4b32ac9f2d257943580aee6b1ad32d1ce8a493519f99cac11a0b9250fe0f927",
+  "FieldInstance": "52a957124551100ef47ebfca37960867aad453435b26ad6d8c58404a9af9f9b1",
+  "Original": "60d4af29ebd794fb1861127f21d85b45258b402f38f5db5c8209e04ca166bebd",
+  "OrbitBound": "91208b8ceb029c84ee3fd3dbf6f1c8b98b916459150e13f4fb1681dce07c3aba",
+  "Compression": "ba3189b149cf085b45555673093ebf09980d27ba21a5592cbaafb6a78bfb38c5",
+  "Encode": "4cb6a1e320560ef896706db1d22c78ff7950701bc426137e411ca2383eff1e9f",
+  "Cross": "e75874aed560e6a1adb50bce00f984b0a5c35b92c46a2606580aeac5a692684c",
+  "Minimum": "1ba960e5206f80f97699bb91e579ebbc21984fac0755e2c0b790d65e655d3140"
+ },
+ "calls": [
+  {
+   "tag": "version",
+   "cmd": [
+    "--version"
+   ],
+   "exit": 0,
+   "stdout": "ac45440c370c2409c4fda2e1693aa1f1354989a0bcf1563ee3133bb006806400",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 0.3,
+   "minFreeMiB": 7158
+  },
+  {
+   "tag": "R10Core",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "R10Core.olean",
+    "R10Core.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 26.75,
+   "minFreeMiB": 6397
+  },
+  {
+   "tag": "FieldInstance",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "FieldInstance.olean",
+    "FieldInstance.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 8.42,
+   "minFreeMiB": 6178
+  },
+  {
+   "tag": "Original",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Original.olean",
+    "Original.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 4.22,
+   "minFreeMiB": 5959
+  },
+  {
+   "tag": "OrbitBound",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "OrbitBound.olean",
+    "OrbitBound.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 12.33,
+   "minFreeMiB": 3788
+  },
+  {
+   "tag": "Compression",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Compression.olean",
+    "Compression.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 30.83,
+   "minFreeMiB": 7246
+  },
+  {
+   "tag": "Encode",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Encode.olean",
+    "Encode.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 11.42,
+   "minFreeMiB": 7404
+  },
+  {
+   "tag": "Cross",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Cross.olean",
+    "Cross.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 12.02,
+   "minFreeMiB": 7646
+  },
+  {
+   "tag": "Minimum",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Minimum.olean",
+    "Minimum.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 178.16,
+   "minFreeMiB": 5642
+  },
+  {
+   "tag": "Audit",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "Audit.lean"
+   ],
+   "exit": 0,
+   "stdout": "fa8e8bc1119d869cf048a9d6b542a920b931c7733b427bb97b5ebcc8878eee1f",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 11.12,
+   "minFreeMiB": 12790
+  },
+  {
+   "tag": "Replay",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "--run",
+    "Replay.lean"
+   ],
+   "exit": 0,
+   "stdout": "1a13d30299caec4b6df2bc27ad4ade990d9677721e6aef845c4baeb3c9c289ba",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 173.95,
+   "minFreeMiB": 7637
+  }
+ ],
+ "version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+ "external": "61b2f722f915c6d60fd0c84da836bf43da753b745b8674dbde2a9bf33c44abee",
+ "nBase": 2765,
+ "visited": 11418,
+ "passed": true,
+ "modules": {
+  "R10Core": 166,
+  "FieldInstance": 17,
+  "Original": 1,
+  "OrbitBound": 16,
+  "Compression": 8,
+  "Encode": 57,
+  "Cross": 27,
+  "Minimum": 62
+ },
+ "declarations": 354,
+ "theorems": 288,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "probes": [
+  "Crossing.polar",
+  "Crossing.nil_zero",
+  "Crossing.point",
+  "Crossing.seed_injective",
+  "Crossing.many",
+  "Crossing.lower",
+  "Eleven.required",
+  "Eleven.spec",
+  "Eleven.invert",
+  "Eleven.digits",
+  "Eleven.undo",
+  "Eleven.prod_eq",
+  "Eleven.det_eq",
+  "Eleven.adj_eq",
+  "Eleven.homog",
+  "Eleven.regular",
+  "Eleven.cardH",
+  "ScalarOrbit.lower",
+  "R10.layers",
+  "Minimum.joint",
+  "Minimum.crossing_lower",
+  "Minimum.cross_count",
+  "Minimum.simultaneous",
+  "Minimum.homogeneous",
+  "Minimum.function_perm",
+  "Minimum.product_perm",
+  "Minimum.sum_perm",
+  "Minimum.counts",
+  "Minimum.checked"
+ ]
+}

@@ -1,0 +1,3 @@
+'FullFive.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullFive.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullFive.distance' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,101 @@
+{
+ "four": {
+  "core": 245,
+  "residual": [
+   308,
+   154,
+   154
+  ],
+  "traces": [
+   6,
+   6
+  ],
+  "determinants": [
+   2,
+   2
+  ],
+  "quadratic_inputs": [
+   6,
+   2,
+   3
+  ],
+  "quadratic": [
+   3,
+   3
+  ],
+  "candidates": 203913,
+  "moved": [
+   43,
+   56,
+   91,
+   295,
+   344,
+   349,
+   637,
+   2065
+  ],
+  "paired_rows": 2401
+ },
+ "seven": {
+  "core": 259,
+  "residual": [
+   306,
+   153,
+   153
+  ],
+  "traces": [
+   0,
+   0
+  ],
+  "determinants": [
+   3,
+   3
+  ],
+  "quadratic_inputs": [
+   3,
+   0,
+   3
+  ],
+  "quadratic": [
+   3,
+   3
+  ],
+  "candidates": 189266,
+  "moved": [
+   444,
+   476,
+   492,
+   531,
+   592,
+   836,
+   984
+  ],
+  "paired_rows": 2401
+ },
+ "rejected": {
+  "core": 231,
+  "residual": [
+   310,
+   155,
+   155
+  ],
+  "traces": [
+   6,
+   6
+  ],
+  "determinants": [
+   6,
+   6
+  ],
+  "quadratic_inputs": [
+   5,
+   3,
+   1
+  ],
+  "quadratic": [
+   4,
+   1
+  ]
+ },
+ "passed": true
+}

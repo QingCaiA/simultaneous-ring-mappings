@@ -1,0 +1,1987 @@
+{
+ "q": 23,
+ "profiles": 110,
+ "quadratics": [],
+ "tables": [
+  {
+   "q": 23,
+   "h": 1,
+   "t": 2,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "009d7944d57993a16b656e5135ae772a258334efbf5558210ba067d526141148",
+   "source": "h01-t02-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 1,
+   "t": 12,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "a6542b19977180b41a96e02ac97511d261c653830f44edb172f5d3458e223827",
+   "source": "h01-t02-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 1,
+   "t": 3,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "0babec2f26aa46ccc5eace592efaec9edbc94b03e95ecba02edac9ce0cffa385",
+   "source": "h01-t03-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 1,
+   "t": 8,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "ebee4028aa25806548edbef88b0a369a94b6d09b6258501ae2d57f4f43d4497c",
+   "source": "h01-t03-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 1,
+   "t": 4,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "5f23566833a83c024e52aa58b9e22bbfd3edfd79d05d300d2fd212de4ced85d8",
+   "source": "h01-t04-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 1,
+   "t": 6,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "d018e26e6846589584a1820cc69e4c4838862e28ab0be4bdd2bd7eac003536bf",
+   "source": "h01-t04-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 1,
+   "t": 9,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "cc9995b31144a4deed9a1045efcf17974206e52882dd5a099f5b52973a58b857",
+   "source": "h01-t09-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 1,
+   "t": 18,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "5b6f00a586b9ebc3fd06660aa1dd2adaaa85a70eb1581fb2aec0efbf5eb22ee9",
+   "source": "h01-t09-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 1,
+   "t": 13,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "b9c8e986aa9d609b351e99e393bc0e6bac9a77767abe9253ecf765e3e295148a",
+   "source": "h01-t13-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 1,
+   "t": 16,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "228f65448ea9ae96b9d447e7bc722ea66ce48eebff74a76917b6ad6bdae7a3b8",
+   "source": "h01-t13-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 2,
+   "t": 2,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "a8bf10a2764a0ff244608e96c7c7848aa4b80bcf380fd2019093994a9c2aa37b",
+   "source": "h02-t02-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 12,
+   "t": 12,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "75d9c76b1c31461c4fe1b609cce6733cfcaa6d435355c29debf3db59fdcf417e",
+   "source": "h02-t02-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 2,
+   "t": 3,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "e74ba6ba40868f600b5b04dec2c15ec2c273e7151ab022a4a65cd121a130d9df",
+   "source": "h02-t03-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 12,
+   "t": 8,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "296ac1b20e520d1e1ba26068cd87daa1d8e76e48e087a54536eb248deb5d6e4c",
+   "source": "h02-t03-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 2,
+   "t": 4,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "dd78244353e3037caf261cc4f980b9c951dc03a1e4bd91617621a49cf27691bc",
+   "source": "h02-t04-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 12,
+   "t": 6,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "5bd69c6cb2a8fdb392ab160da253db05ae19c5bc9c81cd24d5ecea2e05e2f26a",
+   "source": "h02-t04-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 2,
+   "t": 6,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "835fcb03002a54bcb5c76d56da5876911aa021a8d8cea28b3221639e9b68c251",
+   "source": "h02-t06-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 12,
+   "t": 4,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "00fb8b497944f550cf7090d8fb8c17ad3b9eee4f968ba300ddcd0b6a48e95996",
+   "source": "h02-t06-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 2,
+   "t": 8,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "de435cb0959eb45cd28cf1a9327f28abc0fd3899a7436d3975927a0cdc51b177",
+   "source": "h02-t08-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 12,
+   "t": 3,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "6f5e12e697041b404c655029db9287f080f7eed437173d10f6c1ed5c18390cf6",
+   "source": "h02-t08-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 2,
+   "t": 9,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "b94cc0fc639bb4abfdbb5f570154cdccbb4a89e0bb4c53e745994f27eb09b8c9",
+   "source": "h02-t09-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 12,
+   "t": 18,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "761edfdd7c2a6c42b0b683be58d7073c757f0d96efbd414d68a7ff3ba2f12098",
+   "source": "h02-t09-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 2,
+   "t": 12,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "8116990befb2ed23881cdfd9766424e54c5dc8292188a920722a6bddb8f55b25",
+   "source": "h02-t12-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 12,
+   "t": 2,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "0ce105a6dd06613c9bd12b83003dfbad42113e24210305453f6fd70ee10a106a",
+   "source": "h02-t12-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 2,
+   "t": 13,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "3ffb9cc90d1f22ba72c5525da839cb2452c53fd090b49e19f5d3c0be49b15fd0",
+   "source": "h02-t13-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 12,
+   "t": 16,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "d443bd4bf9ae631865432257f606ca3d9a5a07876c1c31fe13c30524cfae2501",
+   "source": "h02-t13-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 2,
+   "t": 16,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "ed11334e2c389ac58a473560cf4f12bd6ed6750c2bbca0073e58847207e92f49",
+   "source": "h02-t16-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 12,
+   "t": 13,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "c2d85b311b7172c4029a05e5d8165b59bc7095a52ad3a6124e90c657db79a389",
+   "source": "h02-t16-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 2,
+   "t": 18,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "25f40d7bc51349dbccb176cde6bd113e6358856bdb6f993aecabaaaaef154f7f",
+   "source": "h02-t18-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 12,
+   "t": 9,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "3770f7476f657aecfd23aff9f120ae3c1556992f7a7a18bceaee21b3576e58d3",
+   "source": "h02-t18-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 3,
+   "t": 2,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "e2618ad1d8e58c5fa36d9a9024a1ceb07bf91f189f85848bf51157ab84a15b37",
+   "source": "h03-t02-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 8,
+   "t": 12,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "984ae67d81c57e5999fc152415bcdebf60004dffd69a4443c1280d645ce20a94",
+   "source": "h03-t02-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 3,
+   "t": 3,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "208ccdcb03f8241ba812ad0a63fc3ae957c8d90484f544c0e74bca89c4b4b915",
+   "source": "h03-t03-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 8,
+   "t": 8,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "688230639deb0dfe6957767eb857079ac5f9f1807708b2ac8141b036952595d1",
+   "source": "h03-t03-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 3,
+   "t": 4,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "ec36a2c64a28d82d47a0a4de3e21de033b954041ecee4979706db2fb20dcf319",
+   "source": "h03-t04-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 8,
+   "t": 6,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "98c80f8a9185d35a707f0eed6d312c9ee74102ca6366c464587c4e0dcc47dedd",
+   "source": "h03-t04-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 3,
+   "t": 6,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "339572bf6d65e8ebecafd8c6358793f597fa5ab2873eb3a879d7cd72e56482a7",
+   "source": "h03-t06-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 8,
+   "t": 4,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "97fd05d8e82e1bb5b15a8b50351e8753533cb1001e455604a940f4198a623d48",
+   "source": "h03-t06-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 3,
+   "t": 8,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "bc9aee29e7ccce27d64e9b95774f57cd4dd3fa98cfcc99eb5a7283d78fef5604",
+   "source": "h03-t08-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 8,
+   "t": 3,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "efc5600f9bae86f73da4565fd24afa0e46d1cf6754faf053d682056351dd2002",
+   "source": "h03-t08-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 3,
+   "t": 9,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "7e62c120080a9b54d58bd862375ed5a2ab50dd90559cf8c157b9e21eeb2147a7",
+   "source": "h03-t09-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 8,
+   "t": 18,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "ddd1667b1db6922381bb618e4de3dac92de179b34a87b3abbafb181dd11ab970",
+   "source": "h03-t09-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 3,
+   "t": 12,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "0806451ac0c0aca14257d712d6753170dfa111959a7bc004a6a6b638be32f3fa",
+   "source": "h03-t12-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 8,
+   "t": 2,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "25841c84aa9d617710421d225ee346fbe29e0028337a0ed385514bf3e77f930f",
+   "source": "h03-t12-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 3,
+   "t": 13,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "330b00e8c3b5811a2aa13144b4aa8c9451dffc3fd6f47d870829f34cfe786d2a",
+   "source": "h03-t13-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 8,
+   "t": 16,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "c8809a50841d4986525d7194cb944761b6899013a52bc1ba235c80ab05338cc9",
+   "source": "h03-t13-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 3,
+   "t": 16,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "60f1fa43567b26a44f4a4e22de89e0b51589f34abdeaf98a68a826a8a9ebdc23",
+   "source": "h03-t16-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 8,
+   "t": 13,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "d2afa851816b4e50efd4b821c813d609bf220003609f8bf9ab4a5c5449d0b17a",
+   "source": "h03-t16-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 3,
+   "t": 18,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "6cc29105d52ca77beb37c0a6947fef166d2aef07031d1ff5fc7539b027dbfcee",
+   "source": "h03-t18-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 8,
+   "t": 9,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "d19a9b38d2b89cfb56a0e5db75ab5b3e585e36ab019fea099ca26cedfed80099",
+   "source": "h03-t18-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 4,
+   "t": 2,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "d087fcc333504ee9dce20e9c60a1495d41f94e3faf9d11375f28801012a3658e",
+   "source": "h04-t02-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 6,
+   "t": 12,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "2941722cf39972f090b3a882bf579c6eeb993f5f9a48b64988d4fdefba7557c3",
+   "source": "h04-t02-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 4,
+   "t": 3,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "18c1d920038237238667ed47e9c306ce2a8418c43c3a8205ad330e7c1c624cc4",
+   "source": "h04-t03-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 6,
+   "t": 8,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "d3bfea0729db0789ce2b9341ca8a3c66d8307f0aad58cd59c4492a99e8b4d820",
+   "source": "h04-t03-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 4,
+   "t": 4,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "e26ea3664ba7eb7a921a2a70ee146cdc24fe5ff4ad28a589457588a381315bd6",
+   "source": "h04-t04-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 6,
+   "t": 6,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "d8b62044b8135069112faa1788e398587c77b993e79fff5384637e79229bd24b",
+   "source": "h04-t04-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 4,
+   "t": 6,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "1615992598c98ffaa8cb11c7b778da1bc4530a468ad8c4e5ea44cb8b567d3a2f",
+   "source": "h04-t06-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 6,
+   "t": 4,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "7ede5157a576d423f60545771476cf18851c6fcdc71c6940c481bc59b2a38137",
+   "source": "h04-t06-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 4,
+   "t": 8,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "f63123da15f04b0ca8f285b5d2fedbd4704cc8d73befb2ab59d17d55c884170d",
+   "source": "h04-t08-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 6,
+   "t": 3,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "aab57a5f981f505f7437dfff26f0975709f72d5d5bb217fddc8276dd0a27ad81",
+   "source": "h04-t08-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 4,
+   "t": 9,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "041ac94553800c04bb03782e0532732da5b680f8f4ce7987d74b1f4329236337",
+   "source": "h04-t09-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 6,
+   "t": 18,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "544a6b0ea74b2d58c5b75c22ea51f5a769f1d288c42aff99e5d343ab9bcd6006",
+   "source": "h04-t09-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 4,
+   "t": 12,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "637e79cce8c24b3cea5ddd72833454a6425fce94e9c9ddf0c18044f71dc4e0d0",
+   "source": "h04-t12-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 6,
+   "t": 2,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "b6c9e0cbe9d37386c2f17fdb9013fc29dca27326b98d861a6f8f332cc7a78fa5",
+   "source": "h04-t12-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 4,
+   "t": 13,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "27a7e896d277bc1df460bfdb058128e87c44287b925f609235b442bb9db65b4a",
+   "source": "h04-t13-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 6,
+   "t": 16,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "cd1037ca0d8fc9004c1b003d2a2dbea1306d3a99cab24087fc878948310833b8",
+   "source": "h04-t13-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 4,
+   "t": 16,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "9b79b7d12dad85443653d25f803d35e2eeada93ea75bbf4b47b89c660b27c568",
+   "source": "h04-t16-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 6,
+   "t": 13,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "9c69c434f3d152c98d0fdffa0a8b1cd50d23c8585356a61ce4045c757850046d",
+   "source": "h04-t16-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 4,
+   "t": 18,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "31bf05d3e543febae4d39256d7b27d59e831f7204307496ccba4a25892586e8e",
+   "source": "h04-t18-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 6,
+   "t": 9,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "044ac8f15bbf73037b919f321283b0bfbc5f140e3cdd94adff3de08277216f01",
+   "source": "h04-t18-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 9,
+   "t": 2,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "924db253d5134756c3a2d08d34c19f4c016ce31a9674ca6a7f93c0a985cac586",
+   "source": "h09-t02-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 18,
+   "t": 12,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "02cbf6226cabd65d3f0de3cdfe9efbbf330064bb535bff545ae507be5fc37a33",
+   "source": "h09-t02-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 9,
+   "t": 3,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "30d4f7f1c894491f7c048a3aface1209b884a146c0c1d68d9d1b0c5d3215551d",
+   "source": "h09-t03-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 18,
+   "t": 8,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "88c617af6676f74866437e32e59bf01599ec40d56a7d262da221cbe10e0208c3",
+   "source": "h09-t03-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 9,
+   "t": 4,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "d9336e4b5f33180faaf7ba8cfd95f4cb548df3bb3cc8e793dc10290ec06e3bbf",
+   "source": "h09-t04-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 18,
+   "t": 6,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "6a7181e40435a6c5c931661c628a878f92ffb5fd9f934030dbb9ec2eeee415b0",
+   "source": "h09-t04-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 9,
+   "t": 6,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "fe06c02ac6dc30f07b17034aec8ead4b404e699b2336ec3087bf83f33f0c8e63",
+   "source": "h09-t06-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 18,
+   "t": 4,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "f3976b778b0ad609bd8953d3b6965c81250ea0022533ea84114a17deee0de40f",
+   "source": "h09-t06-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 9,
+   "t": 8,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "f530243d4ae02e2a68aeba2455b11ddb1ceb35d5deb459743f64aae5276c86ce",
+   "source": "h09-t08-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 18,
+   "t": 3,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "a97713c26e5b25648c1d612275cb982594d3af4e28ddc59afb7cbd9fd85e6e3b",
+   "source": "h09-t08-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 9,
+   "t": 9,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "af499f5adf6805d3d5a0ff4fddf6d47273a03bb7f375f90813f9c855d9299eac",
+   "source": "h09-t09-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 18,
+   "t": 18,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "c69fbc5abbbab78a30b4fd56342f69db8b0d240539fb7dd7e66cc66ac4edf465",
+   "source": "h09-t09-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 9,
+   "t": 12,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "0c522bc127d8c11c570f091a30fbfcc3162867b3ee722b13c1aeba39e70a61b8",
+   "source": "h09-t12-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 18,
+   "t": 2,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "0d0b39587baa86855a47173e355c7c1d1b058d94b8eefd6611675ad51309b0c4",
+   "source": "h09-t12-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 9,
+   "t": 13,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "ad45d8b7bd4798d7b5dc3bec84e61395faa1cabb531b1ed3c31a032a1de57c15",
+   "source": "h09-t13-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 18,
+   "t": 16,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "d55295991387ab58928c11a314d29ab6c087a8de0c805a78f5716a1893ba8076",
+   "source": "h09-t13-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 9,
+   "t": 16,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "504a751b40e4481e2a9867a6f782749c060f06f42b4383963f1f7675cf3094d6",
+   "source": "h09-t16-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 18,
+   "t": 13,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "12d759042aa40ece5d06f4d6beeb44f6ede619193da4b8f31d583e50732091c5",
+   "source": "h09-t16-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 9,
+   "t": 18,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "a9ed5984c113f7a7979a8f6f3213123cccc4e61b07430206cfa2ce35f107b6e2",
+   "source": "h09-t18-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 18,
+   "t": 9,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "8874019b56f6a57a60bade1a410fc7c9f5149dc5cf88fa64113af27e90bab4ba",
+   "source": "h09-t18-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 13,
+   "t": 2,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "d5f024551cfc599c89581de224ecc4dadbbc2e478105bfd727c77576e02e796e",
+   "source": "h13-t02-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 16,
+   "t": 12,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "b0c30b2b5c0958496a24431e2a830f79e93f42b5379b02af5105f28a29b2972c",
+   "source": "h13-t02-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 13,
+   "t": 3,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "950ba3de1ff22914f82912132d8552c415fc7fddfcdc7a436eaaa8d928fe79fa",
+   "source": "h13-t03-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 16,
+   "t": 8,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "723d4483fbabeadfaf95c12d1096627ec359414c20e9250269f8a4cb1b504009",
+   "source": "h13-t03-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 13,
+   "t": 4,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "686aa562f954bce9bd6bafbfe4709ac9fbac0b2daf2e2e712720df3106ba0d66",
+   "source": "h13-t04-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 16,
+   "t": 6,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "b4f79b1ac9db117d825e976e18fb997999bfbf0c29cc6d3bf249a752801016dc",
+   "source": "h13-t04-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 13,
+   "t": 6,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "1ec7429ec35dc36a9e1d8e8264377fc416752a057ede7c4fe33cf26b2935a560",
+   "source": "h13-t06-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 16,
+   "t": 4,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "8e9d7fe0161b0f402b4e8999a31f9afe9911cafb8e486e5fb7b3d1c79caed522",
+   "source": "h13-t06-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 13,
+   "t": 8,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "e9862f7128b0f03d92cab2461522cf92960bed3f1e10c18c69f9470458aefac8",
+   "source": "h13-t08-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 16,
+   "t": 3,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "7c152cae68d31415647b9cca3d5688b7d61efa4676b9c2d7ebfd9d5d861887c1",
+   "source": "h13-t08-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 13,
+   "t": 9,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "d05675171f3f071c85498f374a7af458999d4fe8403faa712331d3ae3a0cd460",
+   "source": "h13-t09-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 16,
+   "t": 18,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "35e2eccd44f0face09a9c224c808526a45206f1388a4c7d5b52df7aaac67bdc9",
+   "source": "h13-t09-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 13,
+   "t": 12,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "06f5a8d7d84d7d13894e7456a89ceb4a694430cb34e764f4259c5499108f1441",
+   "source": "h13-t12-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 16,
+   "t": 2,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "9f14038509233d20a86c88998a999106e3df02ef7d6b0f3a4d1b27fb1d55e43b",
+   "source": "h13-t12-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 13,
+   "t": 13,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "a08f3bf8b1af330ae2346de0b0da3c8adf2d324009e695a4736ece1597ffaa54",
+   "source": "h13-t13-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 16,
+   "t": 16,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "7f99f8b9896e304f486dc08df9df1452a0cc1f72b79c46c2b05bef8c6e5cdd67",
+   "source": "h13-t13-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 13,
+   "t": 16,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "0c5e0eb487bbc24eac11ec8118237baf0e0fb97503a933cad589f118c56a983c",
+   "source": "h13-t16-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 16,
+   "t": 13,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "f394e4ed795ba401aded0f65912b688ec102911e44138b68ea17260495796b1c",
+   "source": "h13-t16-l00-u00.json",
+   "inverse": true
+  },
+  {
+   "q": 23,
+   "h": 13,
+   "t": 18,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "a0fd25dc3b1168cf886690a0a6f1226594eaa046cbbce58fd4458599596dcdd0",
+   "source": "h13-t18-l00-u00.json",
+   "inverse": false
+  },
+  {
+   "q": 23,
+   "h": 16,
+   "t": 9,
+   "distinct": [
+    279841,
+    279841,
+    279841
+   ],
+   "equations_per_column": 3078251,
+   "unit": 44,
+   "bad": 66,
+   "crossing": 286,
+   "opposite": 286,
+   "F_sha256": "3f79e65817939f4d9c1a9f56426379350383d90c570f66bfbd6ad4e145c11d8b",
+   "source": "h13-t18-l00-u00.json",
+   "inverse": true
+  }
+ ]
+}

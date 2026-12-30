@@ -1,0 +1,115 @@
+{
+ "q": 7,
+ "profiles": 6,
+ "quadratics": [],
+ "tables": [
+  {
+   "q": 7,
+   "h": 1,
+   "t": 2,
+   "distinct": [
+    2401,
+    2401,
+    2401
+   ],
+   "equations_per_column": 7203,
+   "unit": 12,
+   "bad": 18,
+   "crossing": 30,
+   "opposite": 30,
+   "F_sha256": "8bc2f1a4632985760e2d02c395931125603714414e5b8ee50d48df6fdc84bc98",
+   "source": "h01-t02-l02-u02.json",
+   "inverse": false
+  },
+  {
+   "q": 7,
+   "h": 1,
+   "t": 4,
+   "distinct": [
+    2401,
+    2401,
+    2401
+   ],
+   "equations_per_column": 7203,
+   "unit": 12,
+   "bad": 18,
+   "crossing": 30,
+   "opposite": 30,
+   "F_sha256": "66152cd3b6df7bfc3792fdee2657857011e74f3fca2e1278b6797c234e975a56",
+   "source": "h01-t02-l02-u02.json",
+   "inverse": true
+  },
+  {
+   "q": 7,
+   "h": 2,
+   "t": 2,
+   "distinct": [
+    2401,
+    2401,
+    2401
+   ],
+   "equations_per_column": 7203,
+   "unit": 12,
+   "bad": 18,
+   "crossing": 30,
+   "opposite": 30,
+   "F_sha256": "35ab434433639d0c44e85f44dbf202e88ceeb582e929bfb92efb6bfdddb4e6e6",
+   "source": "h02-t02-l01-u04.json",
+   "inverse": false
+  },
+  {
+   "q": 7,
+   "h": 4,
+   "t": 4,
+   "distinct": [
+    2401,
+    2401,
+    2401
+   ],
+   "equations_per_column": 7203,
+   "unit": 12,
+   "bad": 18,
+   "crossing": 30,
+   "opposite": 30,
+   "F_sha256": "b1ef39bb675169e64579f52ea4135af6b0c5dee89a1699710de7ec2a39e801fd",
+   "source": "h02-t02-l01-u04.json",
+   "inverse": true
+  },
+  {
+   "q": 7,
+   "h": 2,
+   "t": 4,
+   "distinct": [
+    2401,
+    2401,
+    2401
+   ],
+   "equations_per_column": 7203,
+   "unit": 12,
+   "bad": 18,
+   "crossing": 30,
+   "opposite": 30,
+   "F_sha256": "b7322b4a53c26b98fba9e76de35cbc4c14c26346fde6f998a6f7b7f273df9d59",
+   "source": "h02-t04-l01-u04.json",
+   "inverse": false
+  },
+  {
+   "q": 7,
+   "h": 4,
+   "t": 2,
+   "distinct": [
+    2401,
+    2401,
+    2401
+   ],
+   "equations_per_column": 7203,
+   "unit": 12,
+   "bad": 18,
+   "crossing": 30,
+   "opposite": 30,
+   "F_sha256": "89e0735be198222f6b96075d66eedb2cd2c959b61b6c74d741c0b5d16d52f561",
+   "source": "h02-t04-l01-u04.json",
+   "inverse": true
+  }
+ ]
+}

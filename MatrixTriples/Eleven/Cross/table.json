@@ -1,0 +1,20 @@
+{
+ "cardinalities": [
+  14641,
+  14641,
+  14641
+ ],
+ "homogeneous": 73205,
+ "reverse_product": 9191,
+ "cross": 60,
+ "unit": 20,
+ "rank1": 10,
+ "total": 30,
+ "cycles": {
+  "1": 11,
+  "2": 7300,
+  "10": 1,
+  "20": 1
+ },
+ "function_sha256": "330b0652086da9adea7ff19d8881ed417bad2e576cc08f97cbcbeb07157d1bfa"
+}

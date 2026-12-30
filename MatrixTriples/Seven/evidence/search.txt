@@ -1,0 +1,28 @@
+irregular component 14 8 8 choices 45
+
+unit covers in the selected support 5
+
+irregular component 52 26 26 choices 411
+
+singular covers in the selected support 1
+
+free groups [242, 121, 121] choices 188438
+
+nonempty tail states 146
+
+remaining resources 792 396 396
+
+candidate rows 673213 singular priorities 189
+
+seed, status, max nonempty depth, nonempty calls 1 0 383 60001
+
+seed, status, max nonempty depth, nonempty calls 2 1 395 12016
+
+all exceptions 18
+
+PASS recheck {'F': 2401, 'X+F': 2401, 'XF': 2401}
+PASS tight_check {'F': 2401, 'X+F': 2401, 'XF': 2401}
+PASS boundary 
+PASS family 6
+PASS both seed searches
+PASS archived kernel replay 404 321 ['Classical.choice', 'Quot.sound', 'propext']

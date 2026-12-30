@@ -1,0 +1,317 @@
+{
+ "inputs": {
+  "Lean/Original.lean": "e4804256349a72cc74cc1ffc2d46954d2dfd79e55588a2a4ddfaf2b1f7b72a96",
+  "Lean/Labels.lean": "d5aaca6a3d0c2fe14772f09fcb9820401ecfd8ea32c4e8157c7c7f389c24b0f2",
+  "Lean/Ordinary.lean": "2e7a5fcc327ce2038e6001e74e3955467e9d0ac97f29681fe6b61bb0f6264091",
+  "Lean/Trades.lean": "fdd8cfcf04e03a6cb4dfb20b9dd965cf8f38f943355ab07a2686cbe7a72ab3ca",
+  "Lean/Lifting.lean": "d633a8f6a47522bf38d29e211189665c67fb86cf2be2c6b36581f6d43f2ac632",
+  "Lean/Criterion.lean": "785b85153b96348bf1d7224db1f582cfaaf92918dd16573e33bb00bb0576b9fa",
+  "Lean/Quadratic.lean": "d84f6ea9d3085013af0366a3b74625b382d85f18bf7884f0a40a9872fcaa874f",
+  "Lean/MatrixResult.lean": "c090dac0c61d8075f2a2740534fc93997e4a2543310e6e6b96492b89c6438aa4",
+  "Lean/Boundary.lean": "671ef7106b3edce1d5a5de2e757708b631ab6b041b2caebf3344629842834d22",
+  "Lean/Accepted.lean": "75a6b5ff3d36f1cbc9bdc62d296eff11687d41f471cbe037d3cd2061b6dd5f61",
+  "Replay.lean": "4d8b24c934d5d4033a1fd763c4bbbae72479427d7873309cc9a6b3d7cbb1293d",
+  "lock.json": "16cba72b554a1d5ce74734f66ac6fff9d6d3ad69670bc1d11e89b31cb397226d",
+  "verify.py": "0df4498297f1879eb6544a26830d53ad3070655ebc2d238e41d6712415b67f49"
+ },
+ "tool": {
+  "bin/lean.exe": "f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c",
+  "bin/libc++.dll": "6515f9b35dae3d99946f3a4a0f4bb929064febdf900658c786ae572577fd8e4b",
+  "bin/libclang-cpp.dll": "8996bae6da403884769f774ea6ddc6981dfc748c1904e584cea87aebc3ed3a1a",
+  "bin/libInit_shared.dll": "ec66d1db0d9e0b355c7fb0a2f935c11387f299c3ff24d1cd2b5e35c7cfc22d54",
+  "bin/libLake_shared.dll": "34c35b363925564391d32b33df6565cb6f5231cdfe02d08a12d5e55e4ca22462",
+  "bin/libleanshared.dll": "be79037cb5e0b477f0014d6d19d147676137e17258236b2400876f06acbcfa88",
+  "bin/libleanshared_1.dll": "77db54d1d915b8edcbff31b05223bc138a901ba7fb16c7a2ba85576834748d67",
+  "bin/libLLVM-15.dll": "fc469182948cfa0af89009c8e2d2ac9d5b3e02aa6bdd6274414812b7d373f524",
+  "bin/zlib1.dll": "260997c016819f60cef902f3e7c0267804785d7b70c87cf541d0e40e6b693c75",
+  "lib/lean/Lean/Replay.olean": "b99332f1e48cab089d45ecc5b6fadb71f95adb915b95ac7d5f513b8866b65d4e",
+  "lib/lean/Lean/Util/CollectAxioms.olean": "9dd674224d00ea6e9044e05e9022d0997ed842b0eceee5157da199ea523614d3"
+ },
+ "objects": {
+  "Original": "60d4af29ebd794fb1861127f21d85b45258b402f38f5db5c8209e04ca166bebd",
+  "Labels": "1bb2ed8dd00f84121117b0d1433335731ffe072414a2bc50a4b9b02e5e94a12a",
+  "Ordinary": "14e636c67e6b878fc3bc4d8c92c1fff5375c2340e8a891193a361809d9b2e893",
+  "Trades": "f336371e53eed55aedc5117269132d2cb71642d4de206c46a973e6da4dd349b7",
+  "Lifting": "d648f7ed31065993b38e70b06a7101f42213b374a7079ea656e31c5e1235f7c2",
+  "Criterion": "31d3ceb9fe0ed06207515b14591c6b5f01eb2fad172c56a92100ef6dca6e9c2c",
+  "Quadratic": "d8fb8fa6e07fb3200bca96aa916706c2e4df26349fa9667874e449e83afe2c27",
+  "MatrixResult": "a1985742ca69ed0050143a4225106a94984e83ba7afa1efe1e4217326983adbd",
+  "Boundary": "551b6b16e6a0598301007114be3fcb07d137888f07081b18742a457b50d56354",
+  "Accepted": "09590ef523ba7bd8218ecdb25c571f3693368831f64fe2d5f497dcfa7e94f9e7"
+ },
+ "calls": [
+  {
+   "tag": "version",
+   "cmd": [
+    "--version"
+   ],
+   "exit": 0,
+   "stdout": "ac45440c370c2409c4fda2e1693aa1f1354989a0bcf1563ee3133bb006806400",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 0.36,
+   "minFreeMiB": 16417
+  },
+  {
+   "tag": "Original",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Original.olean",
+    "Original.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 3.16,
+   "minFreeMiB": 16231
+  },
+  {
+   "tag": "Labels",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Labels.olean",
+    "Labels.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 7.38,
+   "minFreeMiB": 16048
+  },
+  {
+   "tag": "Ordinary",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Ordinary.olean",
+    "Ordinary.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 8.06,
+   "minFreeMiB": 15928
+  },
+  {
+   "tag": "Trades",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Trades.olean",
+    "Trades.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 8.42,
+   "minFreeMiB": 15351
+  },
+  {
+   "tag": "Lifting",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Lifting.olean",
+    "Lifting.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 8.06,
+   "minFreeMiB": 15474
+  },
+  {
+   "tag": "Criterion",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Criterion.olean",
+    "Criterion.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 7.02,
+   "minFreeMiB": 16141
+  },
+  {
+   "tag": "Quadratic",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Quadratic.olean",
+    "Quadratic.lean"
+   ],
+   "exit": 0,
+   "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 8.42,
+   "minFreeMiB": 16019
+  },
+  {
+   "tag": "MatrixResult",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "MatrixResult.olean",
+    "MatrixResult.lean"
+   ],
+   "exit": 0,
+   "stdout": "266a22389951438671dbcefaf05c8d9ae7a04bfd0564717eede70017769e0113",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 10.88,
+   "minFreeMiB": 16039
+  },
+  {
+   "tag": "Boundary",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Boundary.olean",
+    "Boundary.lean"
+   ],
+   "exit": 0,
+   "stdout": "2a235e859afe273d6be123d1afaf5572ae960a4448b8ce49f36605f2e0d0de76",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 67.64,
+   "minFreeMiB": 14348
+  },
+  {
+   "tag": "Accepted",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "-o",
+    "Accepted.olean",
+    "Accepted.lean"
+   ],
+   "exit": 0,
+   "stdout": "20f0e0483b954df3c48279b24d2c879f6358777895afef274372e824a15cf5e1",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 7.38,
+   "minFreeMiB": 15195
+  },
+  {
+   "tag": "Audit",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "Audit.lean"
+   ],
+   "exit": 0,
+   "stdout": "cc30c90bf44c3d53af36430cbf9cd70d498800d7b7b07262354745d3d1121d2b",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 12.28,
+   "minFreeMiB": 14702
+  },
+  {
+   "tag": "Replay",
+   "cmd": [
+    "-j1",
+    "-s131072",
+    "-DwarningAsError=true",
+    "-DElab.async=false",
+    "--run",
+    "Replay.lean"
+   ],
+   "exit": 0,
+   "stdout": "e69cee6948ead7cc0142201b1a23cc7834d08764d63dcbb06e922fb2ed76b8df",
+   "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 26.33,
+   "minFreeMiB": 12493
+  }
+ ],
+ "version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+ "modules": {
+  "Original": 1,
+  "Labels": 64,
+  "Ordinary": 11,
+  "Trades": 28,
+  "Lifting": 35,
+  "Criterion": 7,
+  "Quadratic": 93,
+  "MatrixResult": 28,
+  "Boundary": 23,
+  "Accepted": 2
+ },
+ "declarations": 292,
+ "theorems": 213,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "visited": 7525,
+ "external": 2400,
+ "probes": [
+  "Singer.exact_statement",
+  "Singer.homogeneous_classification",
+  "Singer.joint",
+  "Singer.simultaneous",
+  "Singer.even_iff",
+  "Singer.scalar_iff",
+  "Singer.Endpoint.no_two",
+  "Singer.Endpoint.tables",
+  "Singer.Quad.three",
+  "Singer.Quad.homogeneous",
+  "Singer.Quad.field_rule",
+  "Singer.Quad.conjugate",
+  "Singer.Quad.mat_mul",
+  "Singer.Quad.mat_add",
+  "Singer.Quad.mat_inj",
+  "Singer.Quad.mat_unmat",
+  "Singer.Quad.norm_ne",
+  "Singer.exists_suitable",
+  "Singer.Frame.criterion",
+  "Singer.Frame.column_test",
+  "Singer.Frame.natural",
+  "Singer.Frame.mul_rule",
+  "Singer.Frame.add_rule",
+  "Singer.Frame.rad_inj",
+  "Singer.Frame.column_bij",
+  "Singer.Frame.valid",
+  "Singer.Frame.ordinary",
+  "Singer.Frame.one_row",
+  "Singer.Frame.zero_row",
+  "Singer.Frame.u_row",
+  "Singer.Frame.w_row",
+  "Singer.Frame.base_trace",
+  "Singer.Frame.base_inj",
+  "Singer.Frame.y_inj",
+  "Singer.Frame.sum_inj",
+  "Singer.Frame.prod_inj"
+ ],
+ "passed": true
+}

@@ -1,0 +1,18 @@
+{
+ "counts": {
+  "projective_anti_pairs": 336,
+  "projective_reps": 4,
+  "anti_pairs": 12096,
+  "reps": 36,
+  "four_size_4": 864,
+  "four_size_5": 20736,
+  "four_size_6": 311040,
+  "mixed": 3,
+  "opposite": 1,
+  "mixed_test": 12096,
+  "triangles_test": 12096,
+  "triangles_area_pass": 210,
+  "right_factors_tested": 70560
+ },
+ "passed": true
+}

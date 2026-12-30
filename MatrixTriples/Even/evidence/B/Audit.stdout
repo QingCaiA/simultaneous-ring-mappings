@@ -1,0 +1,231 @@
+Singer.exact_statement.{u_1} (K : Type u_1) [Field K] [Fintype K] [CharP K 2] :
+  Simultaneous.HasBoth (Matrix (Fin 2) (Fin 2) K) ↔ 2 < Fintype.card K
+'Singer.exact_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.homogeneous_classification.{u_1} (K : Type u_1) [Field K] [Fintype K] :
+  (∃ F,
+      (∀ (r : K) (X : Matrix (Fin 2) (Fin 2) K), F (r • X) = r • F X) ∧
+        Bijective F ∧ (Bijective fun X => X + F X) ∧ Bijective fun X => X * F X) ↔
+    CharP K 2 ∧ 2 < Fintype.card K
+'Singer.homogeneous_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.joint.{u_2} (K : Type u_2) [Field K] [CharP K 2] [Fintype K] (big : 2 < Fintype.card K) :
+  ∃ d,
+    Singer.Suitable d ∧
+      ∃ F,
+        (Bijective F ∧ (Bijective fun X => X + F X) ∧ Bijective fun X => X * F X) ∧
+          (∀ (k : K) (X : Singer.M K), F (k • X) = k • F X) ∧
+            (∀ (a b c e : K),
+                Singer.elt d a b * Singer.elt d c e = 1 →
+                  ∀ (X : Singer.M K),
+                    F (Singer.elt d a b * X * Singer.elt d c e) = Singer.elt d a b * F X * Singer.elt d c e) ∧
+              ∀ (a b : K), F (Singer.elt d a b) = d⁻¹ • Singer.elt d a b
+'Singer.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.simultaneous.{u_2} (K : Type u_2) [Field K] [CharP K 2] [Fintype K] (big : 2 < Fintype.card K) :
+  ∃ F, Bijective F ∧ (Bijective fun X => X + F X) ∧ Bijective fun X => X * F X
+'Singer.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.even_iff.{u_2} (K : Type u_2) [Field K] [Fintype K] [CharP K 2] :
+  (∃ F, Bijective F ∧ (Bijective fun X => X + F X) ∧ Bijective fun X => X * F X) ↔ 2 < Fintype.card K
+'Singer.even_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.scalar_iff.{u_2} (K : Type u_2) [Field K] [Fintype K] :
+  (∃ F,
+      (∀ (k : K) (X : Singer.M K), F (k • X) = k • F X) ∧
+        Bijective F ∧ (Bijective fun X => X + F X) ∧ Bijective fun X => X * F X) ↔
+    CharP K 2 ∧ 2 < Fintype.card K
+'Singer.scalar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Endpoint.no_two.{u_1} {K : Type u_1} [Field K] [CharP K 2] [Fintype K] (small : Fintype.card K ≤ 2)
+  (F : Singer.M K → Singer.M K) (hf : Bijective F) (hp : Bijective fun X => X * F X) : False
+'Singer.Endpoint.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Endpoint.tables :
+  (∀ (x y : Singer.Endpoint.V),
+      Singer.Endpoint.det (Singer.Endpoint.prod x y) = (Singer.Endpoint.det x && Singer.Endpoint.det y) ∧
+        (Singer.Endpoint.det x = Singer.Endpoint.det y →
+          Singer.Endpoint.oddSign (Singer.Endpoint.prod x y) =
+            (Singer.Endpoint.oddSign x + Singer.Endpoint.oddSign y) % 2)) ∧
+    ∑ x, Singer.Endpoint.oddSign x = 3
+'Singer.Endpoint.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Quad.three.{u_1} {K : Type u_1} [Field K] [CharP K 2] [Finite K] (d : K) [Fact (Singer.Suitable d)] :
+  Bijective (Singer.Quad.solution d) ∧
+    (Bijective fun X => X + Singer.Quad.solution d X) ∧ Bijective fun X => X * Singer.Quad.solution d X
+'Singer.Quad.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Quad.homogeneous.{u_1} {K : Type u_1} [Field K] [CharP K 2] {d : K} [ok : Fact (Singer.Suitable d)] [Finite K]
+  (k : K) (X : Singer.M K) : Singer.Quad.solution d (k • X) = k • Singer.Quad.solution d X
+'Singer.Quad.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Quad.field_rule.{u_1} {K : Type u_1} [Field K] [CharP K 2] {d : K} [ok : Fact (Singer.Suitable d)] [Finite K]
+  (a b : K) : Singer.Quad.solution d (Singer.elt d a b) = d⁻¹ • Singer.elt d a b
+'Singer.Quad.field_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Quad.conjugate.{u_1} {K : Type u_1} [Field K] [CharP K 2] {d : K} [ok : Fact (Singer.Suitable d)] [Finite K]
+  (a b c e : K) (h : Singer.elt d a b * Singer.elt d c e = 1) (X : Singer.M K) :
+  Singer.Quad.solution d (Singer.elt d a b * X * Singer.elt d c e) =
+    Singer.elt d a b * Singer.Quad.solution d X * Singer.elt d c e
+'Singer.Quad.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Quad.mat_mul.{u_1} {K : Type u_1} [Field K] [CharP K 2] {d : K} [ok : Fact (Singer.Suitable d)]
+  (X Y : Singer.Quad.Pair d) :
+  Singer.Quad.mat ((Singer.Quad.frame d).mulPair X Y) = Singer.Quad.mat X * Singer.Quad.mat Y
+'Singer.Quad.mat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Quad.mat_add.{u_1} {K : Type u_1} [Field K] [CharP K 2] {d : K} [ok : Fact (Singer.Suitable d)]
+  (X Y : Singer.Quad.Pair d) : Singer.Quad.mat (Singer.Frame.addPair X Y) = Singer.Quad.mat X + Singer.Quad.mat Y
+'Singer.Quad.mat_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Quad.mat_inj.{u_1} {K : Type u_1} [Field K] [CharP K 2] {d : K} [ok : Fact (Singer.Suitable d)] :
+  Injective Singer.Quad.mat
+'Singer.Quad.mat_inj' depends on axioms: [propext, Quot.sound]
+Singer.Quad.mat_unmat.{u_1} {K : Type u_1} [Field K] [CharP K 2] (d : K) (X : Singer.M K) :
+  Singer.Quad.mat (Singer.Quad.unmat d X) = X
+'Singer.Quad.mat_unmat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Quad.norm_ne.{u_1} {K : Type u_1} [Field K] [CharP K 2] {d : K} [ok : Fact (Singer.Suitable d)]
+  {x : Singer.Quad d} (h : x ≠ 0) : x.norm ≠ 0
+'Singer.Quad.norm_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.exists_suitable.{u_1} {K : Type u_1} [Field K] [CharP K 2] [Fintype K] (big : 2 < Fintype.card K) :
+  ∃ d, Singer.Suitable d
+'Singer.exists_suitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.criterion.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) [Finite L] {G : L × L → L × L}
+  (h : D.Compatible G) :
+  (Bijective G ∧ (Bijective fun X => Singer.Frame.addPair X (G X)) ∧ Bijective fun X => D.mulPair X (G X)) ↔
+    D.Tests G ∧ (D.Tests fun X => Singer.Frame.addPair X (G X)) ∧ D.Tests fun X => D.mulPair X (G X)
+'Singer.Frame.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.column_test.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) [Finite L] (f : L → L)
+  (p : Bool) (g : L → L × L) :
+  Bijective (D.column f p g) ↔ Bijective f ∧ (∀ (z : L), (g z).2 ≠ 0) ∧ Bijective fun z => D.tag (g z)
+'Singer.Frame.column_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.natural.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) [Finite L] {h k : L}
+  (eq : h * D.s h = k ^ 2) (X : L × L) : D.F (Singer.Frame.twist k h X) = Singer.Frame.twist k h (D.F X)
+'Singer.Frame.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.mul_rule.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) [Finite L] :
+  (fun X => D.mulPair X (D.F X)) = D.column (fun a => D.t * a ^ 2) true D.timesRow
+'Singer.Frame.mul_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.add_rule.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) [Finite L] :
+  (fun X => Singer.Frame.addPair X (D.F X)) = D.column (fun x => (1 + D.t) * x) false D.plusRow
+'Singer.Frame.add_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.rad_inj.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) [Finite L] (p : Bool) {b d : L}
+  (n : b ≠ 0) (h : D.rad p b = D.rad p d) : b = d
+'Singer.Frame.rad_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.column_bij.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) [Finite L] {f : L → L}
+  (hf : Injective f) (p : Bool) (g : L → L × L) {l : L → L} (hl : Injective l)
+  (hg : ∀ (z : L), D.Hit (g z).1 (g z).2 (l z)) : Bijective (D.column f p g)
+'Singer.Frame.column_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.valid.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) (z : L) :
+  D.Valid z (D.row z).1 (D.row z).2
+'Singer.Frame.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.ordinary.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) {z : L} (h0 : z ≠ 0) (h1 : z ≠ 1)
+  (hu : z ≠ D.u) (hw : z ≠ D.w) : D.Valid z (D.k * D.y z) (D.k * 1)
+'Singer.Frame.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.one_row.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) :
+  D.Valid 1 (D.c * D.y 1) (D.c * D.s (D.u ^ 2))
+'Singer.Frame.one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.zero_row.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) :
+  D.Valid 0 (1 * D.y 0) (1 * D.s ((D.u ^ 2) ^ 2))
+'Singer.Frame.zero_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.u_row.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) :
+  D.Valid D.u (D.c * D.y D.u) (D.c * D.u ^ 2)
+'Singer.Frame.u_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.w_row.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) :
+  D.Valid D.w (D.c * D.y D.w) (D.c * D.s ((D.u ^ 2) ^ 2))
+'Singer.Frame.w_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.base_trace.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) (z : L) :
+  D.tr (D.base z) = D.tr z
+'Singer.Frame.base_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.base_inj.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) : Injective D.base
+'Singer.Frame.base_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.y_inj.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) : Injective D.y
+'Singer.Frame.y_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.sum_inj.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) : Injective D.sumLabel
+'Singer.Frame.sum_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singer.Frame.prod_inj.{u_1} {L : Type u_1} [Field L] [CharP L 2] (D : Singer.Frame L) : Injective D.prodLabel
+'Singer.Frame.prod_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Simultaneous.HasBoth.{u_1} : (R : Type u_1) → [inst : Add R] → [inst : Mul R] → Prop :=
+fun R [Add R] [Mul R] => ∃ f, Bijective f ∧ (Bijective fun x => x + f x) ∧ Bijective fun x => x * f x
+@[reducible] def Singer.M.{u_2} : Type u_2 → Type u_2 :=
+fun K => Matrix (Fin 2) (Fin 2) K
+def Singer.Suitable.{u_1} : {K : Type u_1} → [inst : Field K] → K → Prop :=
+fun {K} [Field K] d => d ≠ 0 ∧ d ≠ 1 ∧ ∀ (x : K), x ^ 2 + x ≠ d
+def Singer.elt.{u_1} : {K : Type u_1} → [inst : Field K] → K → K → K → Singer.M K :=
+fun {K} [Field K] d r s => Matrix.of fun i j => if i = 0 then if j = 0 then r else d * s else if j = 0 then s else r + s
+def Singer.Quad.mat.{u_1} : {K : Type u_1} → [inst : Field K] → {d : K} → Singer.Quad.Pair d → Singer.M K :=
+fun {K} [Field K] {d} X =>
+  Matrix.of fun i j =>
+    if i = 0 then if j = 0 then X.1.a + X.2.a else d * (X.1.b + X.2.b) + X.2.a
+    else if j = 0 then X.1.b + X.2.b else X.1.a + X.2.a + X.1.b
+def Singer.Quad.coord.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : CharP K 2] → (d : K) → [inst : Fact (Singer.Suitable d)] → Singer.Quad.Pair d ≃ Singer.M K :=
+fun {K} [Field K] [CharP K 2] d [Fact (Singer.Suitable d)] =>
+  { toFun := Singer.Quad.mat, invFun := Singer.Quad.unmat d, left_inv := ⋯, right_inv := ⋯ }
+def Singer.Quad.solution.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : CharP K 2] →
+      [inst_2 : Finite K] → (d : K) → [inst : Fact (Singer.Suitable d)] → Singer.M K → Singer.M K :=
+fun {K} [Field K] [CharP K 2] [Finite K] d [Fact (Singer.Suitable d)] =>
+  ⇑(Singer.Quad.coord d) ∘ (Singer.Quad.frame d).F ∘ ⇑(Singer.Quad.coord d).symm
+def Singer.Quad.frame.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst_1 : CharP K 2] → (d : K) → [i : Fact (Singer.Suitable d)] → Singer.Frame (Singer.Quad d) :=
+fun {K} [Field K] [CharP K 2] d [Fact (Singer.Suitable d)] =>
+  { s := Singer.Quad.bar, ss := ⋯, u := { a := 1 + d⁻¹, b := d⁻¹ }, un := ⋯, t := Singer.Quad.incl d⁻¹, trace := ⋯,
+    t0 := ⋯, t1 := ⋯ }
+def Singer.Quad.bar.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : CharP K 2] → {d : K} → [ok : Fact (Singer.Suitable d)] → Singer.Quad d →+* Singer.Quad d :=
+fun {K} [Field K] [CharP K 2] {d} [Fact (Singer.Suitable d)] =>
+  { toFun := fun x => { a := x.a + x.b, b := x.b }, map_one' := ⋯, map_mul' := ⋯, map_zero' := ⋯, map_add' := ⋯ }
+def Singer.Frame.mulPair.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L × L → L × L → L × L :=
+fun {L} [Field L] D X Y => (X.1 * Y.1 + X.2 * D.s Y.2, X.1 * Y.2 + X.2 * D.s Y.1)
+def Singer.Frame.addPair.{u_1} : {L : Type u_1} → [inst : Field L] → L × L → L × L → L × L :=
+fun {L} [Field L] X Y => (X.1 + Y.1, X.2 + Y.2)
+def Singer.Frame.Compatible.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → (L × L → L × L) → Prop :=
+fun {L} [Field L] D G =>
+  ∀ (k h : L), h * D.s h = k ^ 2 → h ≠ 0 → ∀ (X : L × L), G (Singer.Frame.twist k h X) = Singer.Frame.twist k h (G X)
+def Singer.Frame.Tests.{u_1} : {L : Type u_1} →
+  [inst : Field L] → [inst_1 : CharP L 2] → Singer.Frame L → [inst : Finite L] → (L × L → L × L) → Prop :=
+fun {L} [Field L] [CharP L 2] D [Finite L] W =>
+  (Bijective fun a => (W (a, 0)).1) ∧ (∀ (z : L), (W (z, 1)).2 ≠ 0) ∧ Bijective fun z => D.tag (W (z, 1))
+def Singer.Frame.tag.{u_1} : {L : Type u_1} →
+  [inst : Field L] → [inst_1 : CharP L 2] → Singer.Frame L → [inst : Finite L] → L × L → L :=
+fun {L} [Field L] [CharP L 2] D [Finite L] X => X.1 / D.mag X.2
+def Singer.Frame.mag.{u_1} : {L : Type u_1} →
+  [inst : Field L] → [inst_1 : CharP L 2] → Singer.Frame L → [inst : Finite L] → L → L :=
+fun {L} [Field L] [CharP L 2] D [Finite L] b => Classical.choose ⋯
+def Singer.Frame.rad.{u_1} : {L : Type u_1} →
+  [inst : Field L] → [inst_1 : CharP L 2] → Singer.Frame L → [inst : Finite L] → Bool → L → L :=
+fun {L} [Field L] [CharP L 2] D [Finite L] extra b => if extra = true then b * D.mag b else b
+def Singer.Frame.column.{u_1} : {L : Type u_1} →
+  [inst : Field L] →
+    [inst_1 : CharP L 2] → Singer.Frame L → [inst : Finite L] → (L → L) → Bool → (L → L × L) → L × L → L × L :=
+fun {L} [Field L] [CharP L 2] D [Finite L] f p g X =>
+  if X.2 = 0 then (f X.1, 0)
+  else
+    let b := D.rad p X.2;
+    let W := g (D.tag X);
+    (D.mag b * W.1, b * W.2)
+def Singer.Frame.F.{u_1} : {L : Type u_1} →
+  [inst : Field L] → [inst_1 : CharP L 2] → Singer.Frame L → [inst : Finite L] → L × L → L × L :=
+fun {L} [Field L] [CharP L 2] D [Finite L] => D.column (fun x => D.t * x) false D.row
+def Singer.Frame.Valid.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L → L → L → Prop :=
+fun {L} [Field L] D z a b =>
+  D.Hit a b (D.y z) ∧ D.Hit (z + a) (1 + b) (D.sumLabel z) ∧ D.Hit (z * a + D.s b) (z * b + D.s a) (D.prodLabel z)
+def Singer.Frame.Hit.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L → L → L → Prop :=
+fun {L} [Field L] D a b z => ∃ r, r ≠ 0 ∧ b * D.s b = r ^ 2 ∧ a = r * z
+def Singer.Frame.row.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L → L × L :=
+fun {L} [Field L] D z =>
+  if z = 0 then (1 * D.y 0, 1 * D.s ((D.u ^ 2) ^ 2))
+  else
+    if z = 1 then (D.c * D.y 1, D.c * D.s (D.u ^ 2))
+    else
+      if z = D.u then (D.c * D.y D.u, D.c * D.u ^ 2)
+      else if z = D.w then (D.c * D.y D.w, D.c * D.s ((D.u ^ 2) ^ 2)) else (D.k * D.y z, D.k * 1)
+def Singer.Frame.prodLabel.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L → L :=
+fun {L} [Field L] D z => D.base ((Equiv.swap 0 D.w) ((Equiv.swap 1 D.u) z))
+def Singer.Frame.sumLabel.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L → L :=
+fun {L} [Field L] D z => D.mix (1 + D.t) ((Equiv.swap 0 1) ((Equiv.swap D.u D.w) z))
+def Singer.Frame.y.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L → L :=
+fun {L} [Field L] D => D.mix D.c
+def Singer.Frame.base.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L → L :=
+fun {L} [Field L] D z => if D.s z = z then Singer.Frame.line D.j z else (z ^ 2 + 1) / (z + D.s z)
+def Singer.Frame.mix.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L → L → L :=
+fun {L} [Field L] D a z => if D.s z = z then Singer.Frame.line a z else z
+def Singer.Frame.line.{u_1} : {L : Type u_1} → [inst : Field L] → L → L → L :=
+fun {L} [Field L] a z => 1 + a * (1 + z)
+def Singer.Frame.k.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L :=
+fun {L} [Field L] D => (1 + D.t)⁻¹
+def Singer.Frame.c.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L :=
+fun {L} [Field L] D => 1 + D.t ^ 2
+def Singer.Frame.w.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L :=
+fun {L} [Field L] D => D.t * D.u
+def Singer.Frame.j.{u_1} : {L : Type u_1} → [inst : Field L] → Singer.Frame L → L :=
+fun {L} [Field L] D => D.c / D.t ^ 2

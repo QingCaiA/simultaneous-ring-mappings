@@ -1,0 +1,87 @@
+def Simultaneous.HasBoth.{u_1} : (R : Type u_1) → [inst : Add R] → [inst : Mul R] → Prop :=
+fun R [Add R] [Mul R] => ∃ f, Bijective f ∧ (Bijective fun x => x + f x) ∧ Bijective fun x => x * f x
+def R10.sigma.{u_1} : {K : Type u_1} → [inst : Field K] → (R10.M K → R10.M K) → R10.M K → Matrix (Fin 2) (Fin 2) K :=
+fun {K} [Field K] f x => adjugate (f x)
+def R10.gl.{u_2} : (K : Type u_2) → [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → Finset (R10.M K) :=
+fun K [Field K] [Fintype K] [DecidableEq K] => {x | det x ≠ 0}
+def R10.bad.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst : Fintype K] → [inst : DecidableEq K] → (R10.M K → R10.M K) → Finset (R10.M K) :=
+fun {K} [Field K] [Fintype K] [DecidableEq K] s => {x ∈ R10.gl K | s (s x) ≠ x}
+def Nineteen.H : Finset Nineteen.K :=
+{1, 4, 5, 6, 7, 9, 11, 16, 17}
+def Nineteen.fn : Nineteen.Table → Nineteen.M → Nineteen.M :=
+fun tab X => Nineteen.mat (Nineteen.read tab (Nineteen.en X))
+def Nineteen.read : Nineteen.Table → Nineteen.T → Nineteen.T :=
+fun tab x =>
+  let b := Nineteen.lead x;
+  Nineteen.k b • Nineteen.vec (Nineteen.rd tab (Nineteen.slot (Nineteen.l b • x)))
+def Sharp.F : Nineteen.M → Nineteen.M :=
+Nineteen.fn Sharp.tab
+def Sharp.ok : ℕ → Bool :=
+fun i =>
+  let x := Nineteen.unpack i;
+  if Nineteen.Canon x = true then
+    let a := Nineteen.vec (Nineteen.rd Sharp.backF i);
+    let b := Nineteen.vec (Nineteen.rd Sharp.backP i);
+    let c := Nineteen.vec (Nineteen.rd Sharp.backS i);
+    Sharp.value a == x && Nineteen.mulT b (Sharp.value b) == x && c + Sharp.value c == x &&
+        (Sharp.twice x == x || Sharp.E.contains i && (Nineteen.detT x == 0 || Sharp.G.contains i)) &&
+      (!Nineteen.detT x == 0 || Nineteen.detT (x + Sharp.value x) == 0 || Sharp.W.contains i)
+  else true
+def Projective.legal : ℕ → Projective.Row → Bool :=
+fun n r =>
+  let i := r.1;
+  let j := r.2.1;
+  let k := r.2.2.1;
+  let l := r.2.2.2.1;
+  let h := r.2.2.2.2.1;
+  let a := r.2.2.2.2.2.1;
+  let b := r.2.2.2.2.2.2.1;
+  let c := r.2.2.2.2.2.2.2;
+  let e := Projective.d n;
+  Projective.pair n i j && Projective.pair n k l &&
+    if (i == j && k == l) = true then i != k
+    else
+      Projective.pair n j h &&
+        if (i == j) = true then k == i && l != i && h != i && h != l && a == (b + 1 + e h l + e h i + e i l) % 2
+        else
+          k == j && l != j &&
+            if (i == l) = true then h == i
+            else
+              if (h == j) = true then a != b
+              else
+                h != i && h != l && a == (c + e h l + e j i + e i l + e j h) % 2 &&
+                  b == (c + e i h + e j l + e i l + e j h) % 2
+def Projective.good : ℕ → List ℕ → Bool :=
+fun n rows =>
+  let rs := List.map Projective.decode rows;
+  let X := Projective.reservedX n ++ List.flatMap Projective.xs rs;
+  let P := Projective.reservedP n ++ List.map Projective.ps rs;
+  let S := Projective.reservedS n ++ List.flatMap Projective.ss rs;
+  ((rs.all (Projective.legal n) && X.length == if n < 52 then 32 else 16) && P.length == if n < 52 then 16 else 8) &&
+        decide X.Nodup &&
+      decide P.Nodup &&
+    decide S.Nodup
+Sharp.joint :
+  ScalarOrbit.Homog Nineteen.H Sharp.F ∧
+    Bijective Sharp.F ∧
+      (Bijective fun x => x * Sharp.F x) ∧
+        (Bijective fun x => x + Sharp.F x) ∧
+          #(R10.bad (R10.sigma Sharp.F)) = 36 ∧ #Sharp.allBad = 54 ∧ #(Crossing.crossings Sharp.F) = 180
+Nineteen.required {g : Nineteen.M → Nineteen.M} (e : ScalarOrbit.Homog Nineteen.H g) (h : Bijective g)
+  (p : Bijective fun x => x * g x) : 36 ≤ #(R10.other (R10.sigma g)) ∧ 36 ≤ #(R10.bad (R10.sigma g))
+Sharp.crossing_lower (f : Nineteen.M → Nineteen.M) (hf : Bijective f) (hp : Bijective fun x => x * f x) :
+  180 ≤ #(Crossing.crossings f)
+Projective.templates (n : ℕ) (h : n < 116) : ∃ rows, Projective.good n rows = true
+Prescribed.inject.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] (S : R10.M K) (t : K)
+  (d : det (S - t • 1) ≠ 0) (r : trace S ≠ t + t) : Set.InjOn (fun X => X * (S - X)) {X | trace X = t}
+Prescribed.avoid.{u_1} {K : Type u_1} [Field K] [Fintype K] [DecidableEq K] (S : R10.M K) (t : K)
+  (d : det (S - t • 1) ≠ 0) (r : trace S ≠ t + t) (A B T P : Finset (R10.M K)) (h : ∀ X ∈ A, trace X = t)
+  (room : #B + #T + #P < #A) : ∃ X ∈ A, X ∉ B ∧ adjugate (S - X) ∉ T ∧ X * (S - X) ∉ P
+'Sharp.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nineteen.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.crossing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.templates' depends on axioms: [propext, Quot.sound]
+'Prescribed.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prescribed.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]

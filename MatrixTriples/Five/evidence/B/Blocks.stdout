@@ -1,0 +1,3 @@
+'Blocks.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullFive.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shear.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
