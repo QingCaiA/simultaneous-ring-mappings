@@ -1,3 +1,19 @@
+# Simultaneous permutations on finite rings
+
+[中文](README.zh-CN.md)
+
+The three maps F(X), XF(X) and X + F(X) must permute the entire ring, including singular matrices in the matrix case. A separate study of adjugate defects imposes only the first two permutation conditions.
+
+| Study | Result and scope |
+| --- | --- |
+| [Classification and reduction](#base-results) | Classification for finite commutative rings and reduction to minimal nonzero two-sided ideals for finite associative rings. |
+| [Two-by-two matrices](MatrixTriples/README.md) | For full two-by-two matrix rings over finite fields of order q, in characteristic two the three permutations exist exactly for q > 2. Constructions also cover odd field orders 5, 7, 11, 19 and 23 without full scalar homogeneity. The general odd case remains open. Some arguments and table checks are outside Lean. |
+| [Two permutation conditions](ProductPairs/README.md) | For two-by-two matrices over fields of orders 3, 5 and 7, the minimum numbers of failures of s(s(X)) = X with s(X) = adj(F(X)) are 4, 0 and 4 respectively. |
+| [Two finite constructions](MatrixRings/README.md) | Three simultaneous permutations on two-by-two matrices over the field of order 3 and three-by-three matrices over the binary field. In the former case, the minimum adjugate defect count under all three conditions is 8. |
+
+<details>
+<summary>Study notes, verification scope and version history</summary>
+
 ## [Simultaneous permutations under addition and multiplication on full two-by-two matrix rings](MatrixTriples/README.md)
 
 二阶全矩阵环三列同时双射的偶特征分类与五个奇阶域构造
@@ -14,7 +30,7 @@ Research software and technical report. The verification notes specify the scope
 
 二阶矩阵环上 F 与 X ↦ XF(X) 同时双射时伴随复合迭代两次的最小例外数
 
-On M₂(F_q) require F and X ↦ XF(X) to be permutations. Put s(X) = adj(F(X)). For q = 3, 5 and 7 the minimum counts of inputs with s(s(X)) ≠ X are 4, 0 and 4, respectively. A separate example for q = 5 satisfies both permutation conditions and s(s(X)) = X everywhere, with 597 distinct sums X + F(X). Lean proofs establish the minima and the example. We do not claim 597 is maximal. Whether F, X ↦ XF(X) and X ↦ X + F(X) can all be permutations for q = 5 remains open here.
+On M₂(F_q) require F and X ↦ XF(X) to be permutations. Put s(X) = adj(F(X)). For q = 3, 5 and 7 the minimum counts of inputs with s(s(X)) ≠ X are 4, 0 and 4, respectively. A separate example for q = 5 satisfies both permutation conditions and s(s(X)) = X everywhere, with 597 distinct sums X + F(X). Lean proofs establish the minima and the example. We do not claim 597 is maximal. The later [three-permutation construction](MatrixTriples/README.md) establishes existence for all three permutations at q = 5 without imposing the involution condition.
 
 OpenAI Codex generated mathematical arguments, Lean code and documentation. Gemini Helium assisted with literature searches and static review of drafts. This software release includes a technical report. It has not undergone human peer review and makes no claim of priority.
 
@@ -32,9 +48,11 @@ This software supplement contains Lean 4.19.0 sources, Chinese mathematical note
 
 [数学报告](MatrixRings/研究结论.md) · [Verification](MatrixRings/复现说明.md) · [Previous snapshot](https://github.com/QingCaiA/simultaneous-ring-mappings/tree/90a9bd31eb1a37ba94a8bca073b19db37d994769)
 
----
+</details>
 
-# Simultaneous complete mappings of finite rings
+## Base results
+
+**Simultaneous complete mappings of finite rings**
 
 [中文说明](README.zh-CN.md) · [Proof guide](NOTE.md) · [Claim index](CLAIMS.md) · [Priority review](PRIORITY.md) · [Lean transcript](verification/check.txt)
 
