@@ -1,0 +1,83 @@
+{
+  "bulk43": {
+    "q": 43,
+    "blocks": 76,
+    "expanded_pairs": 68628,
+    "upper": 43,
+    "boundary": 10790,
+    "rank": 1935,
+    "singular_debt": 22,
+    "wrap": [
+      1,
+      4
+    ],
+    "input_minus": 76,
+    "product_minus": 38,
+    "distinct": [
+      3418801,
+      3418801,
+      3418801
+    ],
+    "generator": 9,
+    "exceptions": [
+      84,
+      126
+    ],
+    "cross": 966,
+    "F_sha256": "1b62c066788c07eca2a6558ff5d5dbc71eaf6feebd281f8f89fd5d1c53eb654b"
+  },
+  "sharp43": {
+    "q": 43,
+    "blocks": 76,
+    "expanded_pairs": 68628,
+    "upper": 43,
+    "boundary": 10790,
+    "rank": 1935,
+    "singular_debt": 22,
+    "wrap": [
+      4,
+      10
+    ],
+    "input_minus": 76,
+    "product_minus": 38,
+    "distinct": [
+      3418801,
+      3418801,
+      3418801
+    ],
+    "generator": 9,
+    "exceptions": [
+      84,
+      126
+    ],
+    "cross": 924,
+    "F_sha256": "68a6081aafb1855b1c50d3b1fcc90432a40cdab589c2055fcd6e6c2f558d10d2"
+  },
+  "sharp47": {
+    "q": 47,
+    "blocks": 82,
+    "expanded_pairs": 88642,
+    "upper": 47,
+    "boundary": 15084,
+    "rank": 2303,
+    "singular_debt": 24,
+    "wrap": [
+      2,
+      17
+    ],
+    "input_minus": 82,
+    "product_minus": 40,
+    "distinct": [
+      4879681,
+      4879681,
+      4879681
+    ],
+    "generator": 2,
+    "exceptions": [
+      92,
+      138
+    ],
+    "cross": 1104,
+    "F_sha256": "b1234ff5c7b2fd02a162b2c1d3d3282e4022c554123020b8bff316b7c682d9ff"
+  }
+}

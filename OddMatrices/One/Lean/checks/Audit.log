@@ -1,0 +1,4487 @@
+BEGIN TYPES
+def Simultaneous.HasBoth.{u_1} : (R : Type u_1) → [inst : Add R] → [inst : Mul R] → Prop :=
+fun (R : Type u_1) [Add R] [Mul R] =>
+  ∃ (f : R → R),
+    Function.Bijective f ∧ (Function.Bijective fun (x : R) => x + f x) ∧ Function.Bijective fun (x : R) => x * f x
+structure Joint.Expansion.{u_1, u_2} {I : Type u_1} {D : Type u_2} [Fintype I] [Fintype D] [DecidableEq D]
+  (m : I → Finset D) (a b : ℕ) : Prop
+number of parameters: 8
+fields:
+  Joint.Expansion.size : Fintype.card I = Fintype.card D
+  Joint.Expansion.left : ∀ (t : Finset I), t.card ≤ a → t.card ≤ (t.biUnion m).card
+  Joint.Expansion.right : ∀ (w : Finset D), w.card ≤ b → w.card ≤ (Joint.touch m w).card
+  Joint.Expansion.middle : ∀ (t : Finset I) (w : Finset D), a < t.card → b < w.card → ∃ i ∈ t, ∃ d ∈ w, d ∈ m i
+constructor:
+  Joint.Expansion.mk.{u_1, u_2} {I : Type u_1} {D : Type u_2} [Fintype I] [Fintype D] [DecidableEq D] {m : I → Finset D}
+    {a b : ℕ} (size : Fintype.card I = Fintype.card D)
+    (left : ∀ (t : Finset I), t.card ≤ a → t.card ≤ (t.biUnion m).card)
+    (right : ∀ (w : Finset D), w.card ≤ b → w.card ≤ (Joint.touch m w).card)
+    (middle : ∀ (t : Finset I) (w : Finset D), a < t.card → b < w.card → ∃ i ∈ t, ∃ d ∈ w, d ∈ m i) :
+    Joint.Expansion m a b
+def Joint.touch.{u_1, u_2} : {I : Type u_1} →
+  {D : Type u_2} → [inst : Fintype I] → [inst : DecidableEq D] → (I → Finset D) → Finset D → Finset I :=
+fun {I : Type u_1} {D : Type u_2} [Fintype I] [DecidableEq D] (m : I → Finset D) (w : Finset D) =>
+  {i : I | (m i ∩ w).Nonempty}
+structure Joint.Odd.{u_1} {K : Type u_1} [Field K] (H : Set K) : Prop
+number of parameters: 3
+fields:
+  Joint.Odd.one : 1 ∈ H
+  Joint.Odd.nz : ∀ h ∈ H, h ≠ 0
+  Joint.Odd.times : ∀ a ∈ H, ∀ b ∈ H, a * b ∈ H
+  Joint.Odd.inj : ∀ a ∈ H, ∀ b ∈ H, a ^ 2 = b ^ 2 → a = b
+  Joint.Odd.onto : ∀ h ∈ H, ∃ a ∈ H, a ^ 2 = h
+constructor:
+  Joint.Odd.mk.{u_1} {K : Type u_1} [Field K] {H : Set K} (one : 1 ∈ H) (nz : ∀ h ∈ H, h ≠ 0)
+    (times : ∀ a ∈ H, ∀ b ∈ H, a * b ∈ H) (inj : ∀ a ∈ H, ∀ b ∈ H, a ^ 2 = b ^ 2 → a = b)
+    (onto : ∀ h ∈ H, ∃ a ∈ H, a ^ 2 = h) : Joint.Odd H
+def Joint.pt.{u_1, u_2} : {K : Type u_1} →
+  [inst : Field K] → {I : Type u_2} → (I × Bool → Joint.M K) → I × Bool → K → Joint.M K :=
+fun {K : Type u_1} [Field K] {I : Type u_2} (X : I × Bool → Joint.M K) (p : I × Bool) (r : K) =>
+  (if p.2 = true then r else 1) • X p
+def Joint.both.{u_1, u_2} : {K : Type u_1} →
+  [inst : Field K] →
+    {I : Type u_2} → Set K → (I × Bool → Joint.M K) → I → K → (Joint.M K → Joint.M K → Joint.M K) → Joint.M K → Prop :=
+fun {K : Type u_1} [Field K] {I : Type u_2} (H : Set K) (X : I × Bool → Joint.M K) (i : I) (r : K)
+    (col : Joint.M K → Joint.M K → Joint.M K) (y : Joint.M K) =>
+  ∃ (b : Bool), ∃ h ∈ H, h • col (Joint.pt X (i, b) r) (Joint.pt X (i, !b) r) = y
+structure Joint.DataOK.{u_1, u_2, u_3} {K : Type u_1} [Field K] {I : Type u_2} {D : Type u_3} (H : Set K)
+  (X : I × Bool → Joint.M K) (E : Joint.M K → Joint.M K → Prop) (m : I → Finset D) (S : D → Joint.M K → Prop) : Prop
+number of parameters: 9
+fields:
+  Joint.DataOK.functional : ∀ (x y z : Joint.M K), E x y → E x z → y = z
+  Joint.DataOK.closed : ∀ (x z : Joint.M K), E x z → ∃ (y : Joint.M K), E y x
+  Joint.DataOK.equivariant : ∀ (x z : Joint.M K), E x z → ∀ h ∈ H, E (h • x) (h • z)
+  Joint.DataOK.apart : ∀ (x z : Joint.M K), E x z → ∀ (p : I × Bool), ∀ h ∈ H, h • X p ≠ x
+  Joint.DataOK.free : ∀ (p q : I × Bool) (h k : K), h ∈ H → k ∈ H → h • X p = k • X q → p = q ∧ h = k
+  Joint.DataOK.inputs : ∀ (x : Joint.M K), (∃ (z : Joint.M K), E x z) ∨ ∃ (p : I × Bool), ∃ h ∈ H, h • X p = x
+  Joint.DataOK.products : ∀ (y : Matrix (Fin 2) (Fin 2) K),
+      (∃ (x : Joint.M K) (z : Joint.M K), E x z ∧ Joint.prodC x z = y) ∨
+        ∃ (i : I), ∀ r ∈ H, Joint.both H X i r Joint.prodC y
+  Joint.DataOK.sums : ∀ (y : Joint.M K),
+      (∃ (x : Joint.M K) (z : Joint.M K), E x z ∧ Joint.sumC x z = y) ∨ ∃ (d : D), S d y
+  Joint.DataOK.real : ∀ (i : I), ∀ d ∈ m i, ∃ r ∈ H, ∀ (y : Joint.M K), S d y → Joint.both H X i r Joint.sumC y
+constructor:
+  Joint.DataOK.mk.{u_1, u_2, u_3} {K : Type u_1} [Field K] {I : Type u_2} {D : Type u_3} {H : Set K}
+    {X : I × Bool → Joint.M K} {E : Joint.M K → Joint.M K → Prop} {m : I → Finset D} {S : D → Joint.M K → Prop}
+    (functional : ∀ (x y z : Joint.M K), E x y → E x z → y = z)
+    (closed : ∀ (x z : Joint.M K), E x z → ∃ (y : Joint.M K), E y x)
+    (equivariant : ∀ (x z : Joint.M K), E x z → ∀ h ∈ H, E (h • x) (h • z))
+    (apart : ∀ (x z : Joint.M K), E x z → ∀ (p : I × Bool), ∀ h ∈ H, h • X p ≠ x)
+    (free : ∀ (p q : I × Bool) (h k : K), h ∈ H → k ∈ H → h • X p = k • X q → p = q ∧ h = k)
+    (inputs : ∀ (x : Joint.M K), (∃ (z : Joint.M K), E x z) ∨ ∃ (p : I × Bool), ∃ h ∈ H, h • X p = x)
+    (products :
+      ∀ (y : Matrix (Fin 2) (Fin 2) K),
+        (∃ (x : Joint.M K) (z : Joint.M K), E x z ∧ Joint.prodC x z = y) ∨
+          ∃ (i : I), ∀ r ∈ H, Joint.both H X i r Joint.prodC y)
+    (sums : ∀ (y : Joint.M K), (∃ (x : Joint.M K) (z : Joint.M K), E x z ∧ Joint.sumC x z = y) ∨ ∃ (d : D), S d y)
+    (real : ∀ (i : I), ∀ d ∈ m i, ∃ r ∈ H, ∀ (y : Joint.M K), S d y → Joint.both H X i r Joint.sumC y) :
+    Joint.DataOK H X E m S
+def Joint.solves.{u_1} : {K : Type u_1} → [inst : Field K] → Set K → (Joint.M K → Joint.M K) → Prop :=
+fun {K : Type u_1} [Field K] (H : Set K) (F : Joint.M K → Joint.M K) =>
+  (∀ h ∈ H, ∀ (x : Joint.M K), F (h • x) = h • F x) ∧
+    Function.Bijective F ∧
+      (Function.Bijective fun (x : Joint.M K) => x * F x) ∧ Function.Bijective fun (x : Joint.M K) => x + F x
+def Joint.edges.{u_1, u_2} : {K : Type u_1} →
+  [inst : Field K] →
+    {I : Type u_2} →
+      Set K → (I × Bool → Joint.M K) → (Joint.M K → Joint.M K → Prop) → (I → K) → Joint.M K → Joint.M K → Prop :=
+fun {K : Type u_1} [Field K] {I : Type u_2} (H : Set K) (X : I × Bool → Joint.M K) (E : Joint.M K → Joint.M K → Prop)
+    (r : I → K) (x z : Joint.M K) =>
+  E x z ∨ ∃ (p : I × Bool), ∃ h ∈ H, h • Joint.pt X p (r p.1) = x ∧ h • Joint.pt X (Joint.flipSide p) (r p.1) = z
+structure Reserve.Tests.{u_1, u_2, u_4} {I : Type u_1} {D : Type u_2} {V : Type u_4} [Fintype I] [DecidableEq I]
+  [DecidableEq D] [DecidableEq V] (R : Finset I) (B : Finset V) (loc : I → Finset V) (mark : I → V)
+  (zone : ℕ → Finset (Finset V)) (raw : I → Finset D) (a p y : ℕ) (supply : ℕ → ℕ) : Prop
+number of parameters: 17
+fields:
+  Reserve.Tests.anchor : ∀ i ∉ R, mark i ∈ B ∩ loc i
+  Reserve.Tests.unique : Set.InjOn mark ↑Rᶜ
+  Reserve.Tests.cover : ∀ (t : ℕ),
+      p ≤ t → t ≤ a → ∀ (W : Finset D), W.card < t → ∃ S ∈ zone t, ∀ (i : I), p ≤ (raw i ∩ W).card → loc i ⊆ S
+  Reserve.Tests.spread : ∀ (t : ℕ), p ≤ t → t ≤ a → ∀ S ∈ zone t, (Reserve.innerRows R loc S).card + (B ∩ S).card < t
+  Reserve.Tests.sample : ∀ (W : Finset D), W.card ≤ y → supply W.card ≤ (R ∩ Joint.touch raw W).card
+constructor:
+  Reserve.Tests.mk.{u_1, u_2, u_4} {I : Type u_1} {D : Type u_2} {V : Type u_4} [Fintype I] [DecidableEq I]
+    [DecidableEq D] [DecidableEq V] {R : Finset I} {B : Finset V} {loc : I → Finset V} {mark : I → V}
+    {zone : ℕ → Finset (Finset V)} {raw : I → Finset D} {a p y : ℕ} {supply : ℕ → ℕ}
+    (anchor : ∀ i ∉ R, mark i ∈ B ∩ loc i) (unique : Set.InjOn mark ↑Rᶜ)
+    (cover :
+      ∀ (t : ℕ),
+        p ≤ t → t ≤ a → ∀ (W : Finset D), W.card < t → ∃ S ∈ zone t, ∀ (i : I), p ≤ (raw i ∩ W).card → loc i ⊆ S)
+    (spread : ∀ (t : ℕ), p ≤ t → t ≤ a → ∀ S ∈ zone t, (Reserve.innerRows R loc S).card + (B ∩ S).card < t)
+    (sample : ∀ (W : Finset D), W.card ≤ y → supply W.card ≤ (R ∩ Joint.touch raw W).card) :
+    Reserve.Tests R B loc mark zone raw a p y supply
+structure Reserve.Budget.{u_1, u_2, u_3} {I : Type u_1} {D : Type u_2} {T : Type u_3} [Fintype I] [DecidableEq D]
+  [Fintype T] (π : T → D) (raw v : I → Finset D) (a p y b loss : ℕ) (supply : ℕ → ℕ) : Prop
+number of parameters: 15
+fields:
+  Reserve.Budget.size : Fintype.card I = Fintype.card T
+  Reserve.Budget.sub : ∀ (i : I), v i ⊆ raw i
+  Reserve.Budget.active : ∀ (i : I), p ≤ (v i).card ∧ ∀ d ∈ v i, ∃ (t : T), π t = d
+  Reserve.Budget.lossCap : ∀ (d : D), (Reserve.damaged raw v d).card ≤ loss
+  Reserve.Budget.pay : ∀ (W : Finset D),
+      W.card ≤ y → (Reserve.copies π W).card + W.card * loss ≤ supply W.card ∧ (Reserve.copies π W).card ≤ b
+  Reserve.Budget.endCap : Fintype.card I + y * loss ≤ supply y + a
+  Reserve.Budget.gap : b + a ≤ Fintype.card I
+constructor:
+  Reserve.Budget.mk.{u_1, u_2, u_3} {I : Type u_1} {D : Type u_2} {T : Type u_3} [Fintype I] [DecidableEq D] [Fintype T]
+    {π : T → D} {raw v : I → Finset D} {a p y b loss : ℕ} {supply : ℕ → ℕ} (size : Fintype.card I = Fintype.card T)
+    (sub : ∀ (i : I), v i ⊆ raw i) (active : ∀ (i : I), p ≤ (v i).card ∧ ∀ d ∈ v i, ∃ (t : T), π t = d)
+    (lossCap : ∀ (d : D), (Reserve.damaged raw v d).card ≤ loss)
+    (pay :
+      ∀ (W : Finset D),
+        W.card ≤ y → (Reserve.copies π W).card + W.card * loss ≤ supply W.card ∧ (Reserve.copies π W).card ≤ b)
+    (endCap : Fintype.card I + y * loss ≤ supply y + a) (gap : b + a ≤ Fintype.card I) :
+    Reserve.Budget π raw v a p y b loss supply
+structure Reserve.Outer.{u_1, u_2, u_3} {K : Type u_1} [Field K] {I : Type u_2} {D : Type u_3} (H : Set K)
+  (X : I × Bool → Joint.M K) (E : Joint.M K → Joint.M K → Prop) (v : I → Finset D) (label : D → Joint.M K) : Prop
+number of parameters: 9
+fields:
+  Reserve.Outer.functional : ∀ (x y z : Joint.M K), E x y → E x z → y = z
+  Reserve.Outer.closed : ∀ (x z : Joint.M K), E x z → ∃ (y : Joint.M K), E y x
+  Reserve.Outer.equivariant : ∀ (x z : Joint.M K), E x z → ∀ h ∈ H, E (h • x) (h • z)
+  Reserve.Outer.apart : ∀ (x z : Joint.M K), E x z → ∀ (p : I × Bool), ∀ h ∈ H, h • X p ≠ x
+  Reserve.Outer.free : ∀ (p q : I × Bool) (h k : K), h ∈ H → k ∈ H → h • X p = k • X q → p = q ∧ h = k
+  Reserve.Outer.inputs : ∀ (x : Joint.M K), (∃ (z : Joint.M K), E x z) ∨ ∃ (p : I × Bool), ∃ h ∈ H, h • X p = x
+  Reserve.Outer.products : ∀ (y : Matrix (Fin 2) (Fin 2) K),
+      (∃ (x : Joint.M K) (z : Joint.M K), E x z ∧ Joint.prodC x z = y) ∨
+        ∃ (i : I), Reserve.fibre H (X (i, false) * Matrix.adjugate (X (i, true))) y
+  Reserve.Outer.sums : ∀ (y : Joint.M K),
+      (∃ (x : Joint.M K) (z : Joint.M K), E x z ∧ Joint.sumC x z = y) ∨ ∃ (d : D), Reserve.fibre H (label d) y
+  Reserve.Outer.oneSum : ∀ (i : I),
+      ∀ d ∈ v i, ∃ r ∈ H, Reserve.fibre H (X (i, false) + r • Matrix.adjugate (X (i, true))) (label d)
+constructor:
+  Reserve.Outer.mk.{u_1, u_2, u_3} {K : Type u_1} [Field K] {I : Type u_2} {D : Type u_3} {H : Set K}
+    {X : I × Bool → Joint.M K} {E : Joint.M K → Joint.M K → Prop} {v : I → Finset D} {label : D → Joint.M K}
+    (functional : ∀ (x y z : Joint.M K), E x y → E x z → y = z)
+    (closed : ∀ (x z : Joint.M K), E x z → ∃ (y : Joint.M K), E y x)
+    (equivariant : ∀ (x z : Joint.M K), E x z → ∀ h ∈ H, E (h • x) (h • z))
+    (apart : ∀ (x z : Joint.M K), E x z → ∀ (p : I × Bool), ∀ h ∈ H, h • X p ≠ x)
+    (free : ∀ (p q : I × Bool) (h k : K), h ∈ H → k ∈ H → h • X p = k • X q → p = q ∧ h = k)
+    (inputs : ∀ (x : Joint.M K), (∃ (z : Joint.M K), E x z) ∨ ∃ (p : I × Bool), ∃ h ∈ H, h • X p = x)
+    (products :
+      ∀ (y : Matrix (Fin 2) (Fin 2) K),
+        (∃ (x : Joint.M K) (z : Joint.M K), E x z ∧ Joint.prodC x z = y) ∨
+          ∃ (i : I), Reserve.fibre H (X (i, false) * Matrix.adjugate (X (i, true))) y)
+    (sums :
+      ∀ (y : Joint.M K),
+        (∃ (x : Joint.M K) (z : Joint.M K), E x z ∧ Joint.sumC x z = y) ∨ ∃ (d : D), Reserve.fibre H (label d) y)
+    (oneSum :
+      ∀ (i : I), ∀ d ∈ v i, ∃ r ∈ H, Reserve.fibre H (X (i, false) + r • Matrix.adjugate (X (i, true))) (label d)) :
+    Reserve.Outer H X E v label
+def Reserve.fibre.{u_1} : {K : Type u_1} → [inst : Field K] → Set K → Joint.M K → Joint.M K → Prop :=
+fun {K : Type u_1} [Field K] (H : Set K) (u y : Joint.M K) => ∃ h ∈ H, h • u = y ∨ h • Matrix.adjugate u = y
+def OddPart.roots.{u_2} : (K : Type u_2) → [inst : Field K] → ℕ → Set K :=
+fun (K : Type u_2) [Field K] (t : ℕ) => {x : K | x ^ (2 * t + 1) = 1}
+def OddPart.paired.{u_1} : {K : Type u_1} → [inst : Field K] → (Joint.M K → Joint.M K) → Prop :=
+fun {K : Type u_1} [Field K] (F : Joint.M K → Joint.M K) =>
+  Function.Involutive fun (x : Joint.M K) => Matrix.adjugate (F x)
+def Adjust.margin : {d : ℕ} → [inst : NeZero d] → (ZMod d × ZMod d → ZMod d) → ZMod d → Adjust.Table d →+ ℤ :=
+fun {d : ℕ} [NeZero d] (f : ZMod d × ZMod d → ZMod d) (k : ZMod d) =>
+  AddMonoidHom.mk' (fun (M : Adjust.Table d) => ∑ p : ZMod d × ZMod d, if f p = k then M p else 0) ⋯
+def Adjust.cell : {d : ℕ} → ZMod d → ZMod d → Adjust.Table d :=
+fun {d : ℕ} (a b : ZMod d) (p : ZMod d × ZMod d) => if p = (a, b) then 1 else 0
+def Adjust.build : {d : ℕ} → [inst : NeZero d] → (ZMod d → ℤ) → (ZMod d → ℤ) → (ZMod d → ℤ) → ℤ → Adjust.Table d :=
+fun {d : ℕ} [NeZero d] (r s t : ZMod d → ℤ) (L : ℤ) =>
+  ∑ a : ZMod d, r a • Adjust.cell a 0 + ∑ b : ZMod d, s b • Adjust.cell 0 b - (∑ a : ZMod d, r a) • Adjust.cell 0 0 +
+    Adjust.correction (fun (k : ZMod d) => t k - r k - s k) L
+def Return.lineMat.{u_1} : {K : Type u_1} → [inst : Field K] → Return.V K → Return.V K → Joint.M K :=
+fun {K : Type u_1} [Field K] (v w : Return.V K) => !![-v 0 * w 1, v 0 * w 0; -v 1 * w 1, v 1 * w 0]
+def Return.wedge.{u_1} : {K : Type u_1} → [inst : Field K] → Return.V K → Return.V K → K :=
+fun {K : Type u_1} [Field K] (v w : Return.V K) => v 0 * w 1 - v 1 * w 0
+Return.question.{u_1} {K : Type u_1} [Field K] :
+  Simultaneous.HasBoth (Matrix (Fin 2) (Fin 2) K) ↔
+    ∃ (F : Joint.M K → Joint.M K),
+      Function.Bijective F ∧
+        (Function.Bijective fun (X : Joint.M K) => X * F X) ∧ Function.Bijective fun (X : Joint.M K) => X + F X
+'Return.question' depends on axioms: [propext, Classical.choice, Quot.sound]
+Return.noNeg.{u_1} {K : Type u_1} [Field K] [NeZero 2] (F : Joint.M K → Joint.M K)
+  (inj : Function.Injective fun (X : Joint.M K) => X * F X) : F (-1) ≠ -F 1
+'Return.noNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Return.adjLine.{u_1} {K : Type u_1} [Field K] (v w : Return.V K) :
+  Matrix.adjugate (Return.lineMat v w) = -Return.lineMat w v
+'Return.adjLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Return.rankProduct.{u_1} {K : Type u_1} [Field K] (i j k l : Return.V K) (a b : K) :
+  Joint.prodC (a • Return.lineMat i j) (b • Return.lineMat k l) = (-a * b * Return.wedge j l) • Return.lineMat i k
+'Return.rankProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Return.rankSum.{u_1} {K : Type u_1} [Field K] (i j k l : Return.V K) (a b : K) :
+  Matrix.det (Joint.sumC (a • Return.lineMat i j) (b • Return.lineMat k l)) =
+    -a * b * Return.wedge i l * Return.wedge j k
+'Return.rankSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Return.rankDirections.{u_1} {K : Type u_1} [Field K] (i j k l : Return.V K) (a b : K) :
+  let S := Joint.sumC (a • Return.lineMat i j) (b • Return.lineMat k l);
+  Matrix.mulVec S k = (a * Return.wedge j k) • i ∧ Matrix.mulVec S j = (b * Return.wedge j k) • l
+'Return.rankDirections' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddPart.rootsOdd.{u_1} {K : Type u_1} [Field K] (t : ℕ) : Joint.Odd (OddPart.roots K t)
+'OddPart.rootsOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddPart.companion.{u_1} {K : Type u_1} [Field K] (t : K) :
+  let x := !![0, 1; -t, t];
+  Joint.prodC x x = t • 1 ∧ Joint.sumC x x = t • 1
+'OddPart.companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddPart.symmetricEdges.{u_1, u_2} {K : Type u_1} [Field K] {I : Type u_2} {H : Set K} {X : I × Bool → Joint.M K}
+  {E : Joint.M K → Joint.M K → Prop} {r : I → K} (sym : ∀ (x z : Joint.M K), E x z → E z x) {x z : Joint.M K}
+  (e : Joint.edges H X E r x z) : Joint.edges H X E r z x
+'OddPart.symmetricEdges' depends on axioms: [propext]
+OddPart.fixedProduct.{u_1} {K : Type u_1} [Field K] {F : Joint.M K → Joint.M K} (pair : OddPart.paired F)
+  (inj : Function.Injective fun (x : Joint.M K) => x * F x) (x : Joint.M K) :
+  (x * F x).adjugate = x * F x ↔ Matrix.adjugate (F x) = x
+'OddPart.fixedProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddPart.fixedSum.{u_1} {K : Type u_1} [Field K] {F : Joint.M K → Joint.M K} (pair : OddPart.paired F)
+  (inj : Function.Injective fun (x : Joint.M K) => x + F x) (x : Joint.M K) :
+  Matrix.adjugate (x + F x) = x + F x ↔ Matrix.adjugate (F x) = x
+'OddPart.fixedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddPart.extend.{u_1, u_2, u_3, u_4} {K : Type u_1} [Field K] {I : Type u_2} {D : Type u_3} {V : Type u_4} [Fintype K]
+  [Fintype I] [DecidableEq I] [DecidableEq V] [Fintype D] [DecidableEq D] {X : I × Bool → Joint.M K}
+  {E : Joint.M K → Joint.M K → Prop} {v raw : I → Finset D} {label : D → Joint.M K} {R : Finset I} {B : Finset V}
+  {loc : I → Finset V} {mark : I → V} {zone : ℕ → Finset (Finset V)} {t a p y b loss : ℕ} {supply : ℕ → ℕ}
+  (d : Reserve.Outer (OddPart.roots K t) X E v label) (sym : ∀ (x z : Joint.M K), E x z → E z x)
+  (h : Reserve.Tests R B loc mark zone raw a p y supply) (k : Reserve.Budget id raw v a p y b loss supply) :
+  ∃ (f : I → D) (r : I → K) (F : Joint.M K → Joint.M K),
+    Function.Bijective f ∧
+      (∀ (i : I),
+          f i ∈ v i ∧
+            r i ∈ OddPart.roots K t ∧
+              ∀ (z : Joint.M K),
+                Reserve.fibre (OddPart.roots K t) (label (f i)) z →
+                  Joint.both (OddPart.roots K t) X i (r i) Joint.sumC z) ∧
+        Joint.solves (OddPart.roots K t) F ∧
+          OddPart.paired F ∧ ∀ (x z : Joint.M K), Joint.edges (OddPart.roots K t) X E r x z → F x = Matrix.adjugate z
+'OddPart.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddPart.original.{u_1, u_2, u_3, u_4} {K : Type u_1} [Field K] {I : Type u_2} {D : Type u_3} {V : Type u_4} [Fintype K]
+  [Fintype I] [DecidableEq I] [DecidableEq V] [Fintype D] [DecidableEq D] {X : I × Bool → Joint.M K}
+  {E : Joint.M K → Joint.M K → Prop} {v raw : I → Finset D} {label : D → Joint.M K} {R : Finset I} {B : Finset V}
+  {loc : I → Finset V} {mark : I → V} {zone : ℕ → Finset (Finset V)} {t a p y b loss : ℕ} {supply : ℕ → ℕ}
+  (d : Reserve.Outer (OddPart.roots K t) X E v label) (sym : ∀ (x z : Joint.M K), E x z → E z x)
+  (h : Reserve.Tests R B loc mark zone raw a p y supply) (k : Reserve.Budget id raw v a p y b loss supply) :
+  Simultaneous.HasBoth (Joint.M K)
+'OddPart.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adjust.margin_cell {d : ℕ} [NeZero d] (f : ZMod d × ZMod d → ZMod d) (k a b : ZMod d) :
+  (Adjust.margin f k) (Adjust.cell a b) = if f (a, b) = k then 1 else 0
+'Adjust.margin_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adjust.path_value {d : ℕ} [NeZero d] (F : Adjust.Table d →+ ℤ) (u v E : ZMod d → ℤ)
+  (h : ∀ (a b : ZMod d), F (Adjust.cell a b) = u a + v b + E (a + b)) (n : ℕ) :
+  F (Adjust.path d n) = E ↑n - E 0 - ↑n * (E 1 - E 0)
+'Adjust.path_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adjust.correction_value {d : ℕ} [NeZero d] (F : Adjust.Table d →+ ℤ) (u v E : ZMod d → ℤ)
+  (h : ∀ (a b : ZMod d), F (Adjust.cell a b) = u a + v b + E (a + b)) (w : ZMod d → ℤ) (L : ℤ)
+  (hm : ∑ k : ZMod d, w k * ↑k.val = ↑d * L) : F (Adjust.correction w L) = ∑ k : ZMod d, w k * (E k - E 0)
+'Adjust.correction_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adjust.build_value {d : ℕ} [NeZero d] (F : Adjust.Table d →+ ℤ) (u v E : ZMod d → ℤ)
+  (h : ∀ (a b : ZMod d), F (Adjust.cell a b) = u a + v b + E (a + b)) (r s t : ZMod d → ℤ) (L : ℤ)
+  (hs : ∑ k : ZMod d, s k = ∑ k : ZMod d, r k) (ht : ∑ k : ZMod d, t k = ∑ k : ZMod d, r k)
+  (hm : ∑ k : ZMod d, (t k - r k - s k) * ↑k.val = ↑d * L) :
+  F (Adjust.build r s t L) = ∑ k : ZMod d, r k * u k + ∑ k : ZMod d, s k * v k + ∑ k : ZMod d, t k * E k
+'Adjust.build_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adjust.realize {d : ℕ} [NeZero d] (r s t : ZMod d → ℤ) (hs : ∑ k : ZMod d, s k = ∑ k : ZMod d, r k)
+  (ht : ∑ k : ZMod d, t k = ∑ k : ZMod d, r k) (hm : ↑d ∣ ∑ k : ZMod d, (t k - r k - s k) * ↑k.val) :
+  ∃ (M : Adjust.Table d),
+    (∀ (j : ZMod d), (Adjust.margin Prod.fst j) M = r j) ∧
+      (∀ (j : ZMod d), (Adjust.margin Prod.snd j) M = s j) ∧
+        ∀ (j : ZMod d), (Adjust.margin (fun (p : ZMod d × ZMod d) => p.1 + p.2) j) M = t j
+'Adjust.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adjust.realize_classes {d : ℕ} [NeZero d] (r s t : ZMod d → ℤ) (hs : ∑ k : ZMod d, s k = ∑ k : ZMod d, r k)
+  (ht : ∑ k : ZMod d, t k = ∑ k : ZMod d, r k)
+  (hm : ∑ k : ZMod d, ↑(r k) * k + ∑ k : ZMod d, ↑(s k) * k = ∑ k : ZMod d, ↑(t k) * k) :
+  ∃ (M : Adjust.Table d),
+    (∀ (j : ZMod d), (Adjust.margin Prod.fst j) M = r j) ∧
+      (∀ (j : ZMod d), (Adjust.margin Prod.snd j) M = s j) ∧
+        ∀ (j : ZMod d), (Adjust.margin (fun (p : ZMod d × ZMod d) => p.1 + p.2) j) M = t j
+'Adjust.realize_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.cycle.{u_1} {G : Type u_1} [Group G] (a c u t r : G) (e : c * t = u * t * u⁻¹ * a) :
+  let v := u * t;
+  let l := v * a⁻¹ * r;
+  let k := u * t * u⁻¹ * r;
+  let x := r⁻¹ * a;
+  let y := r⁻¹ * a * t⁻¹;
+  let z := r⁻¹ * u;
+  r * x = a ∧ l * y = u ∧ k * z = v ∧ l * x = v ∧ k * y = c ∧ r * z = u
+'Joint.cycle' depends on axioms: [propext]
+Joint.transversal.{u_1, u_2} {I : Type u_1} {D : Type u_2} [Fintype I] [Fintype D] [DecidableEq I] [DecidableEq D]
+  {m : I → Finset D} {a b : ℕ} (p : Joint.Expansion m a b) : ∃ (f : I → D), Function.Bijective f ∧ ∀ (i : I), f i ∈ m i
+'Joint.transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.complete.{u_1, u_2, u_3} {K : Type u_1} [Field K] {I : Type u_2} {D : Type u_3} {H : Set K}
+  {X : I × Bool → Joint.M K} {E : Joint.M K → Joint.M K → Prop} {m : I → Finset D} {S : D → Joint.M K → Prop}
+  {r : I → K} [Fintype K] (o : Joint.Odd H) (d : Joint.DataOK H X E m S) (hr : ∀ (i : I), r i ∈ H)
+  (hit : ∀ (a : D), ∃ (i : I), ∀ (y : Joint.M K), S a y → Joint.both H X i (r i) Joint.sumC y) :
+  ∃ (F : Joint.M K → Joint.M K),
+    Joint.solves H F ∧ ∀ (x z : Joint.M K), Joint.edges H X E r x z → F x = Matrix.adjugate z
+'Joint.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reserve.prodFibre.{u_1, u_2} {K : Type u_1} [Field K] {H : Set K} {I : Type u_2} {X : I × Bool → Joint.M K} {i : I}
+  {r : K} [Fintype K] (o : Joint.Odd H) (hr : r ∈ H) {y : Joint.M K}
+  (hy : Reserve.fibre H (X (i, false) * Matrix.adjugate (X (i, true))) y) : Joint.both H X i r Joint.prodC y
+'Reserve.prodFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reserve.sumFibre.{u_1, u_2} {K : Type u_1} [Field K] {H : Set K} {I : Type u_2} {X : I × Bool → Joint.M K} {i : I}
+  {r : K} {y : Joint.M K} (hy : Reserve.fibre H (X (i, false) + r • Matrix.adjugate (X (i, true))) y) :
+  Joint.both H X i r Joint.sumC y
+'Reserve.sumFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reserve.localBound.{u_1, u_2, u_3, u_4} {I : Type u_1} {D : Type u_2} {T : Type u_3} {V : Type u_4} [Fintype I]
+  [DecidableEq I] [DecidableEq D] [Fintype T] [DecidableEq T] [DecidableEq V] {R : Finset I} {B : Finset V}
+  {loc : I → Finset V} {mark : I → V} {zone : ℕ → Finset (Finset V)} {raw v : I → Finset D} {π : T → D}
+  {a p y b loss : ℕ} {supply : ℕ → ℕ} (h : Reserve.Tests R B loc mark zone raw a p y supply)
+  (k : Reserve.Budget π raw v a p y b loss supply) (A : Finset I) (hA : A.card ≤ a) :
+  A.card ≤ (A.biUnion fun (i : I) => Reserve.copies π (v i)).card
+'Reserve.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reserve.survive.{u_1, u_2, u_3, u_4} {I : Type u_1} {D : Type u_2} {T : Type u_3} {V : Type u_4} [Fintype I]
+  [DecidableEq I] [DecidableEq D] [Fintype T] [DecidableEq T] [DecidableEq V] {R : Finset I} {B : Finset V}
+  {loc : I → Finset V} {mark : I → V} {zone : ℕ → Finset (Finset V)} {raw v : I → Finset D} {π : T → D}
+  {a p y b loss : ℕ} {supply : ℕ → ℕ} (h : Reserve.Tests R B loc mark zone raw a p y supply)
+  (k : Reserve.Budget π raw v a p y b loss supply) (W : Finset D) (U : Finset T) (hw : W.card ≤ y)
+  (hu : W ⊆ Finset.image π U) :
+  supply W.card ≤ (Joint.touch (fun (i : I) => Reserve.copies π (v i)) U).card + W.card * loss
+'Reserve.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reserve.thresholds.{u_1, u_2, u_3, u_4} {I : Type u_1} {D : Type u_2} {T : Type u_3} {V : Type u_4} [Fintype I]
+  [DecidableEq I] [DecidableEq D] [Fintype T] [DecidableEq T] [DecidableEq V] {R : Finset I} {B : Finset V}
+  {loc : I → Finset V} {mark : I → V} {zone : ℕ → Finset (Finset V)} {raw v : I → Finset D} {π : T → D}
+  {a p y b loss : ℕ} {supply : ℕ → ℕ} (h : Reserve.Tests R B loc mark zone raw a p y supply)
+  (k : Reserve.Budget π raw v a p y b loss supply) : Joint.Expansion (fun (i : I) => Reserve.copies π (v i)) a b
+'Reserve.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reserve.dataFrom.{u_1, u_2, u_3} {K : Type u_1} [Field K] {H : Set K} {I : Type u_2} {D : Type u_3}
+  {X : I × Bool → Joint.M K} [Fintype K] [Fintype D] [DecidableEq D] {E : Joint.M K → Joint.M K → Prop}
+  {v : I → Finset D} {label : D → Joint.M K} (o : Joint.Odd H) (d : Reserve.Outer H X E v label) :
+  Joint.DataOK H X E (fun (i : I) => Reserve.copies id (v i)) fun (a : D) => Reserve.fibre H (label a)
+'Reserve.dataFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+END TYPES
+PASS transitive axiom audit for 207 declarations, union [propext, Quot.sound, Classical.choice]
+DRIVER Init.Prelude
+DRIVER Init.Coe
+DRIVER Init.Notation
+DRIVER Init.Tactics
+DRIVER Init.SizeOf
+DRIVER Init.Core
+DRIVER Init.BinderNameHint
+DRIVER Init.Control.Basic
+DRIVER Init.Control.Id
+DRIVER Init.Control.Except
+DRIVER Init.Control.State
+DRIVER Init.Data.Cast
+DRIVER Init.SimpLemmas
+DRIVER Init.Data.Zero
+DRIVER Init.Data.NeZero
+DRIVER Init.Data.Nat.Basic
+DRIVER Init.WF
+DRIVER Init.MetaTypes
+DRIVER Init.WFTactics
+DRIVER Init.Data.Nat.Div.Basic
+DRIVER Init.Data.Int.Basic
+DRIVER Init.Data.List.Notation
+DRIVER Init.Data.List.Basic
+DRIVER Init.Data.Nat.Bitwise.Basic
+DRIVER Init.Data.Fin.Basic
+DRIVER Init.Data.BitVec.BasicAux
+DRIVER Init.Data.UInt.BasicAux
+DRIVER Init.Data.Char.Basic
+DRIVER Init.Data.String.Basic
+DRIVER Init.Data.Format.Basic
+DRIVER Init.Data.Repr
+DRIVER Init.Data.Option.Basic
+DRIVER Init.Data.ToString.Basic
+DRIVER Init.Util
+DRIVER Init.GetElem
+DRIVER Init.Data.List.ToArrayImpl
+DRIVER Init.Data.Array.Set
+DRIVER Init.Data.Array.Basic
+DRIVER Init.Data.Array.Subarray
+DRIVER Init.Syntax
+DRIVER Init.Data.Array.GetLit
+DRIVER Init.Data.Option.BasicAux
+DRIVER Init.Meta
+DRIVER Init.Conv
+DRIVER Init.While
+DRIVER Init.NotationExtra
+DRIVER Init.TacticsExtra
+DRIVER Init.PropLemmas
+DRIVER Init.Classical
+DRIVER Init.ByCases
+DRIVER Init.RCases
+DRIVER Init.Control.EState
+DRIVER Init.Control.Reader
+DRIVER Init.System.ST
+DRIVER Init.Control.StateRef
+DRIVER Init.Control.Option
+DRIVER Init.Control.Lawful.Basic
+DRIVER Init.Data.ToString.Macro
+DRIVER Init.Ext
+DRIVER Init.Control.Lawful.Instances
+DRIVER Init.Control.Lawful.Lemmas
+DRIVER Init.Control.Lawful
+DRIVER Init.Control.StateCps
+DRIVER Init.Control.ExceptCps
+DRIVER Init.Control
+DRIVER Init.Data.Bool
+DRIVER Init.Data.Int.Lemmas
+DRIVER Init.Data.Nat.MinMax
+DRIVER Init.Data.Prod
+DRIVER Init.Data.RArray
+DRIVER Init.Data.Nat.Linear
+DRIVER Init.Data.Nat.Log2
+DRIVER Init.Data.Nat.Power2
+DRIVER Init.Data.Int.DivMod.Basic
+DRIVER Init.Data.Int.Order
+DRIVER Init.Data.Nat.Dvd
+DRIVER Init.Data.Int.DivMod.Bootstrap
+DRIVER Init.Omega.Int
+DRIVER Init.Data.Option.Instances
+DRIVER Init.Data.BEq
+DRIVER Init.Data.Option.Lemmas
+DRIVER Init.Data.List.BasicAux
+DRIVER Init.Data.List.Control
+DRIVER Init.BinderPredicates
+DRIVER Init.Data.List.Lemmas
+DRIVER Init.Data.List.TakeDrop
+DRIVER Init.Data.Function
+DRIVER Init.Data.List.Zip
+DRIVER Init.Data.Nat.Gcd
+DRIVER Init.Omega.IntList
+DRIVER Init.Omega.Coeffs
+DRIVER Init.Omega.LinearCombo
+DRIVER Init.Omega.Constraint
+DRIVER Init.Omega.Logic
+DRIVER Init.Omega
+DRIVER Init.Data.Nat.Lemmas
+DRIVER Init.Data.Int.Pow
+DRIVER Init.Data.Nat.Simproc
+DRIVER Init.Data.Nat.Bitwise.Lemmas
+DRIVER Init.Data.Int.Bitwise.Basic
+DRIVER Init.Data.Nat.Div.Lemmas
+DRIVER Init.Data.Int.DivMod.Lemmas
+DRIVER Init.Data.Int.Bitwise.Lemmas
+DRIVER Init.Data.Int.Bitwise
+DRIVER Init.Data.BitVec.Basic
+DRIVER Init.Data.UInt.Basic
+DRIVER Init.Data.Fin.Log2
+DRIVER Init.Data.UInt.Log2
+DRIVER Init.Data.Fin.Lemmas
+DRIVER Init.Data.Nat.Bitwise
+DRIVER Init.Data.Fin.Bitwise
+DRIVER Init.Data.Nat.Mod
+DRIVER Init.Data.Int.LemmasAux
+DRIVER Init.Data.BitVec.Lemmas
+DRIVER Init.Data.Fin.Iterate
+DRIVER Init.Data.BitVec.Folds
+DRIVER Init.Data.BitVec.Bitblast
+DRIVER Init.System.Platform
+DRIVER Init.Data.UInt.Lemmas
+DRIVER Init.Data.UInt.Bitwise
+DRIVER Init.Data.UInt
+DRIVER Init.Data.ByteArray.Basic
+DRIVER Init.Data.ByteArray
+DRIVER Init.Data.String.Extra
+DRIVER Init.Data.Basic
+DRIVER Init.Data.Nat.Control
+DRIVER Init.Data.Nat.SOM
+DRIVER Init.Data.Nat.Lcm
+DRIVER Init.Data.Char.Lemmas
+DRIVER Init.Data.List.Sublist
+DRIVER Init.Data.List.Count
+DRIVER Init.Data.Subtype
+DRIVER Init.Data.List.Attach
+DRIVER Init.Data.List.Pairwise
+DRIVER Init.Data.List.Range
+DRIVER Init.Data.List.Find
+DRIVER Init.Data.List.Nat.TakeDrop
+DRIVER Init.Data.List.Lex
+DRIVER Init.Data.String.Lemmas
+DRIVER Init.Data.String
+DRIVER Init.Data.SInt.Basic
+DRIVER Init.Data.List.Erase
+DRIVER Init.Data.List.Nat.Erase
+DRIVER Init.Data.List.Nat.Modify
+DRIVER Init.Data.List.MinMax
+DRIVER Init.Data.List.Nat.Basic
+DRIVER Init.Data.List.Monadic
+DRIVER Init.Data.Fin.Fold
+DRIVER Init.Data.List.OfFn
+DRIVER Init.Data.Array.Mem
+DRIVER Init.Data.List.Nat.BEq
+DRIVER Init.Data.Array.DecidableEq
+DRIVER Init.Data.Range.Basic
+DRIVER Init.Data.Range.Lemmas
+DRIVER Init.Data.Range
+DRIVER Init.Data.Array.Lex.Basic
+DRIVER Init.Data.Array.Bootstrap
+DRIVER Init.Data.List.Impl
+DRIVER Init.Data.List.Nat.InsertIdx
+DRIVER Init.Data.List.ToArray
+DRIVER Init.Data.Array.Lemmas
+DRIVER Init.Data.List.Nat.Count
+DRIVER Init.Data.Array.Count
+DRIVER Init.Data.Array.Attach
+DRIVER Init.Data.Array.OfFn
+DRIVER Init.Data.List.Nat.Range
+DRIVER Init.Data.Option.List
+DRIVER Init.Data.Option.Attach
+DRIVER Init.Data.List.MapIdx
+DRIVER Init.Data.Array.MapIdx
+DRIVER Init.Data.Array.InsertIdx
+DRIVER Init.Data.Array.TakeDrop
+DRIVER Init.Data.Array.Zip
+DRIVER Init.Data.Array.Range
+DRIVER Init.Data.Stream
+DRIVER Init.Data.Vector.Basic
+DRIVER Init.Data.List.Nat.Find
+DRIVER Init.Data.Array.Find
+DRIVER Init.Data.Vector.Lemmas
+DRIVER Init.Data.Array.Lex.Lemmas
+DRIVER Init.Data.Vector.Lex
+DRIVER Init.Data.Vector.Attach
+DRIVER Init.Data.Vector.MapIdx
+DRIVER Init.Data.Vector.Count
+DRIVER Init.Data.Vector.DecidableEq
+DRIVER Init.Data.Vector.Zip
+DRIVER Init.Data.Vector.OfFn
+DRIVER Init.Data.Vector.Range
+DRIVER Init.Data.Array.Erase
+DRIVER Init.Data.Vector.Erase
+DRIVER Init.Data.Array.Monadic
+DRIVER Init.Data.Vector.Monadic
+DRIVER Init.Data.Vector.InsertIdx
+DRIVER Init.Data.List.FinRange
+DRIVER Init.Data.Array.FinRange
+DRIVER Init.Data.Vector.FinRange
+DRIVER Init.Data.Array.Extract
+DRIVER Init.Data.Vector.Extract
+DRIVER Init.Data.Vector
+DRIVER Init.Data.Ord
+DRIVER Init.Data.Nat.Compare
+DRIVER Init.Data.Nat.Fold
+DRIVER Init.Data.Nat
+DRIVER Init.Data.BitVec
+DRIVER Init.Data.Char
+DRIVER Init.Data.List.Nat.Pairwise
+DRIVER Init.Data.List.Nat.Sublist
+DRIVER Init.Data.List.Perm
+DRIVER Init.Data.List.Nat.Perm
+DRIVER Init.Data.List.Nat
+DRIVER Init.Data.List.Sort.Basic
+DRIVER Init.Data.List.Sort.Lemmas
+DRIVER Init.Data.List.Sort.Impl
+DRIVER Init.Data.List.Sort
+DRIVER Init.Data.List
+DRIVER Init.Data.Int.DivMod
+DRIVER Init.Data.Int.Gcd
+DRIVER Init.Data.Int.Cooper
+DRIVER Init.Data.AC
+DRIVER Init.Data.Int.Linear
+DRIVER Init.Data.Int.OfNat
+DRIVER Init.Data.Int
+DRIVER Init.Data.Array.QSort
+DRIVER Init.Data.Array.BinSearch
+DRIVER Init.Data.Array.InsertionSort
+DRIVER Init.Data.Array.BasicAux
+DRIVER Init.Data.Array.Perm
+DRIVER Init.Data.Array.Lex
+DRIVER Init.Data.Array
+DRIVER Init.Data.Array.Subarray.Split
+DRIVER Init.Data.Float
+DRIVER Init.Data.FloatArray.Basic
+DRIVER Init.Data.FloatArray
+DRIVER Init.Data.Fin
+DRIVER Init.Data.SInt.Float
+DRIVER Init.Data.Float32
+DRIVER Init.Data.SInt.Float32
+DRIVER Init.Data.SInt.Lemmas
+DRIVER Init.Data.SInt.Bitwise
+DRIVER Init.Data.SInt
+DRIVER Init.Data.Option.Monadic
+DRIVER Init.Data.Option
+DRIVER Init.System.IOError
+DRIVER Init.System.FilePath
+DRIVER Init.System.IO
+DRIVER Init.Data.Random
+DRIVER Init.Data.ToString
+DRIVER Init.Data.Hashable
+DRIVER Init.Data.OfScientific
+DRIVER Init.Data.Format.Macro
+DRIVER Init.Data.Format.Instances
+DRIVER Init.Data.Format.Syntax
+DRIVER Init.Data.Format
+DRIVER Init.Data.Queue
+DRIVER Init.System.Promise
+DRIVER Init.System.Mutex
+DRIVER Init.Data.Channel
+DRIVER Init.Data.Sum.Basic
+DRIVER Init.Data.Sum.Lemmas
+DRIVER Init.Data.Sum
+DRIVER Init.Data.ULift
+DRIVER Init.Data.PLift
+DRIVER Init.Data
+DRIVER Init.System.Uri
+DRIVER Init.System
+DRIVER Init.Dynamic
+DRIVER Init.ShareCommon
+DRIVER Init.Hints
+DRIVER Init.Guard
+DRIVER Init.Simproc
+DRIVER Init.SizeOfLemmas
+DRIVER Init.MacroTrace
+DRIVER Init.Grind.Norm
+DRIVER Init.Grind.Tactics
+DRIVER Init.Grind.Util
+DRIVER Init.Grind.Lemmas
+DRIVER Init.Grind.Cases
+DRIVER Init.Grind.Propagator
+DRIVER Init.Grind.Offset
+DRIVER Init.Grind.PP
+DRIVER Init.Grind
+DRIVER Init.Internal.Order.Basic
+DRIVER Init.Internal.Order.Lemmas
+DRIVER Init.Internal.Order.Tactic
+DRIVER Init.Internal.Order
+DRIVER Init.Internal
+DRIVER Init.Try
+DRIVER Init.Task
+DRIVER Init
+DRIVER Lean.ImportingFlag
+DRIVER Lean.Data.KVMap
+DRIVER Std.Data.DHashMap.Internal.AssocList.Basic
+DRIVER Std.Data.DHashMap.RawDef
+DRIVER Std.Data.Internal.List.Defs
+DRIVER Std.Data.DHashMap.Internal.Index
+DRIVER Std.Data.DHashMap.Internal.Defs
+DRIVER Std.Data.DHashMap.Raw
+DRIVER Std.Data.DHashMap.Basic
+DRIVER Std.Data.HashMap.Basic
+DRIVER Std.Data.HashSet.Basic
+DRIVER Lean.Data.RBMap
+DRIVER Lean.Data.RBTree
+DRIVER Lean.Data.PersistentHashMap
+DRIVER Lean.Data.SMap
+DRIVER Lean.Data.SSet
+DRIVER Lean.Data.Name
+DRIVER Lean.Data.NameMap
+DRIVER Lean.Data.Options
+DRIVER Lean.PrettyPrinter.Delaborator.Options
+DRIVER Lean.Data.LOption
+DRIVER Lean.Data.PrefixTree
+DRIVER Lean.Data.NameTrie
+DRIVER Lean.Data.PersistentHashSet
+DRIVER Lean.Data.Format
+DRIVER Lean.Hygiene
+DRIVER Lean.Level
+DRIVER Lean.Expr
+DRIVER Lean.Declaration
+DRIVER Lean.Data.PersistentArray
+DRIVER Lean.LocalContext
+DRIVER Lean.Util.Path
+DRIVER Lean.Util.FindExpr
+DRIVER Lean.Util.Profile
+DRIVER Lean.Util.PtrSet
+DRIVER Lean.Util.ReplaceExpr
+DRIVER Lean.Util.InstantiateLevelParams
+DRIVER Lean.Util.FoldConsts
+DRIVER Lean.PrivateName
+DRIVER Lean.LoadDynlib
+DRIVER Lean.Environment
+DRIVER Lean.Util.RecDepth
+DRIVER Lean.InternalExceptionId
+DRIVER Lean.Data.Json.Basic
+DRIVER Std.Internal.Parsec.Basic
+DRIVER Std.Internal.Parsec.String
+DRIVER Std.Internal.Parsec.ByteArray
+DRIVER Std.Internal.Parsec
+DRIVER Lean.Data.Json.Parser
+DRIVER Lean.Data.Json.Printer
+DRIVER Lean.Data.Json.FromToJson
+DRIVER Lean.Data.Json.Stream
+DRIVER Lean.Syntax
+DRIVER Lean.Data.Json.Elab
+DRIVER Lean.Data.Json
+DRIVER Lean.ToLevel
+DRIVER Lean.ToExpr
+DRIVER Lean.Data.Position
+DRIVER Lean.Data.OpenDecl
+DRIVER Lean.Util.MonadCache
+DRIVER Lean.MetavarContext
+DRIVER Lean.Data.DeclarationRange
+DRIVER Lean.Server.Rpc.Basic
+DRIVER Lean.Widget.Types
+DRIVER Lean.Elab.InfoTree.Types
+DRIVER Lean.Util.PPExt
+DRIVER Lean.Util.Sorry
+DRIVER Lean.Message
+DRIVER Lean.Exception
+DRIVER Lean.Elab.Exception
+DRIVER Lean.Log
+DRIVER Lean.Util.Trace
+DRIVER Lean.Modifiers
+DRIVER Lean.Namespace
+DRIVER Lean.ResolveName
+DRIVER Lean.AuxRecursor
+DRIVER Lean.Compiler.Old
+DRIVER Lean.MonadEnv
+DRIVER Lean.Data.Trie
+DRIVER Lean.DeclarationRange
+DRIVER Lean.DocString.Links
+DRIVER Lean.DocString.Extension
+DRIVER Lean.Parser.Types
+DRIVER Lean.Language.Basic
+DRIVER Lean.CoreM
+DRIVER Lean.Attributes
+DRIVER Lean.Class
+DRIVER Lean.ScopedEnvExtension
+DRIVER Lean.ReducibilityAttrs
+DRIVER Lean.Util.MonadBacktrack
+DRIVER Lean.Compiler.InlineAttrs
+DRIVER Lean.Meta.TransparencyMode
+DRIVER Lean.Meta.Basic
+DRIVER Lean.SubExpr
+DRIVER Lean.PrettyPrinter.Delaborator.SubExpr
+DRIVER Lean.Meta.GlobalInstances
+DRIVER Lean.ProjFns
+DRIVER Lean.Structure
+DRIVER Lean.Util.Recognizers
+DRIVER Lean.Util.SafeExponentiation
+DRIVER Lean.Meta.GetUnfoldableConst
+DRIVER Lean.Data.LBool
+DRIVER Lean.Meta.InferType
+DRIVER Lean.Meta.FunInfo
+DRIVER Lean.Meta.NatInstTesters
+DRIVER Lean.Meta.Offset
+DRIVER Lean.Meta.LitValues
+DRIVER Lean.Meta.CtorRecognizer
+DRIVER Lean.Meta.Match.MatcherInfo
+DRIVER Lean.Meta.Match.MatchPatternAttr
+DRIVER Lean.Meta.Transform
+DRIVER Lean.Meta.WHNF
+DRIVER Lean.Meta.DiscrTreeTypes
+DRIVER Lean.Meta.DiscrTree
+DRIVER Lean.Util.CollectMVars
+DRIVER Lean.Meta.CollectMVars
+DRIVER Lean.Meta.Instances
+DRIVER Lean.Meta.AbstractMVars
+DRIVER Lean.Data.Lsp.Basic
+DRIVER Lean.Data.Lsp.Utf16
+DRIVER Lean.Meta.Sorry
+DRIVER Lean.Meta.Check
+DRIVER Lean.Meta.SynthInstance
+DRIVER Lean.Util.FindMVar
+DRIVER Lean.Util.FindLevelMVar
+DRIVER Lean.Util.CollectLevelParams
+DRIVER Lean.Util.ReplaceLevel
+DRIVER Lean.PrettyPrinter.Delaborator.Attributes
+DRIVER Lean.PrettyPrinter.Delaborator.FieldNotation
+DRIVER Lean.Elab.Config
+DRIVER Lean.PrettyPrinter.Delaborator.TopDownAnalyze
+DRIVER Lean.ReservedNameAction
+DRIVER Lean.Meta.DecLevel
+DRIVER Lean.Meta.AppBuilder
+DRIVER Lean.Meta.Coe
+DRIVER Lean.Util.CollectLevelMVars
+DRIVER Lean.Linter.Basic
+DRIVER Lean.Meta.PPGoal
+DRIVER Lean.Elab.InfoTree.Main
+DRIVER Lean.Linter.Deprecated
+DRIVER Lean.Parser.Basic
+DRIVER Lean.AddDecl
+DRIVER Lean.Compiler.InitAttr
+DRIVER Lean.BuiltinDocAttr
+DRIVER Lean.Parser.Extension
+DRIVER Lean.Parser.StrInterpolation
+DRIVER Lean.ParserCompiler.Attribute
+DRIVER Lean.Compiler.ExternAttr
+DRIVER Lean.Compiler.IR.Basic
+DRIVER Lean.Compiler.IR.Format
+DRIVER Lean.Compiler.IR.CompilerM
+DRIVER Lean.KeyedDeclsAttribute
+DRIVER Lean.PrettyPrinter.Basic
+DRIVER Lean.PrettyPrinter.Parenthesizer
+DRIVER Lean.PrettyPrinter.Formatter
+DRIVER Lean.Parser.Extra
+DRIVER Lean.Parser.Level
+DRIVER Lean.Elab.AutoBound
+DRIVER Lean.Elab.Level
+DRIVER Lean.Parser.Attr
+DRIVER Lean.Parser.Term.Doc
+DRIVER Lean.Parser.Term
+DRIVER Lean.Parser.Do
+DRIVER Lean.Parser.Command
+DRIVER Lean.Elab.Util
+DRIVER Lean.Elab.Attributes
+DRIVER Lean.DocString.Add
+DRIVER Lean.Elab.DeclModifiers
+DRIVER Lean.Elab.PreDefinition.TerminationHint
+DRIVER Lean.Elab.DeclarationRange
+DRIVER Lean.Elab.InfoTree.InlayHints
+DRIVER Lean.Elab.Term
+DRIVER Lean.PrettyPrinter.Delaborator.Basic
+DRIVER Lean.Meta.CoeAttr
+DRIVER Lean.Meta.Structure
+DRIVER Lean.PrettyPrinter.Delaborator.Builtins
+DRIVER Lean.PrettyPrinter.Delaborator
+DRIVER Lean.Parser.Module
+DRIVER Lean.Meta.ReduceEval
+DRIVER Lean.ParserCompiler
+DRIVER Lean.Util.NumObjs
+DRIVER Lean.Util.ShareCommon
+DRIVER Lean.PrettyPrinter
+DRIVER Lean.Meta.Diagnostics
+DRIVER Lean.Elab.Quotation.Util
+DRIVER Lean.Elab.Quotation.Precheck
+DRIVER Lean.Elab.BindersUtil
+DRIVER Lean.Util.ForEachExprWhere
+DRIVER Lean.Meta.Tactic.Util
+DRIVER Lean.Util.ForEachExpr
+DRIVER Lean.Util.OccursCheck
+DRIVER Lean.Elab.Tactic.Basic
+DRIVER Lean.Elab.SyntheticMVars
+DRIVER Lean.Elab.Binders
+DRIVER Lean.Elab.InfoTree
+DRIVER Lean.Elab.SetOption
+DRIVER Lean.Elab.Command
+DRIVER Lean.Elab.ParseImportsFast
+DRIVER Mathlib.Tactic.Linter.DirectoryDependency
+DRIVER Mathlib.Tactic.Linter.Header
+DRIVER Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
+DRIVER Mathlib.Tactic.Linter.DocPrime
+DRIVER Mathlib.Tactic.Linter.DocString
+DRIVER Mathlib.Tactic.Linter.GlobalAttributeIn
+DRIVER Mathlib.Tactic.Linter.HashCommandLinter
+DRIVER Mathlib.Tactic.Linter.FlexibleLinter
+DRIVER Lean.Meta.ForEachExpr
+DRIVER Lean.Parser.Tactic.Doc
+DRIVER Lean.DocString
+DRIVER Batteries.Tactic.Lint.Basic
+DRIVER Batteries.Tactic.Lint.Misc
+DRIVER Lean.Meta.MatchUtil
+DRIVER Lean.Meta.Tactic.Clear
+DRIVER Lean.Meta.Tactic.Revert
+DRIVER Lean.Meta.Tactic.Intro
+DRIVER Lean.Data.AssocList
+DRIVER Lean.Meta.Tactic.FVarSubst
+DRIVER Lean.Meta.Tactic.Assert
+DRIVER Lean.Meta.Tactic.Replace
+DRIVER Lean.Meta.Tactic.Subst
+DRIVER Lean.Meta.Tactic.Injection
+DRIVER Lean.Meta.Tactic.UnifyEq
+DRIVER Lean.Meta.ACLt
+DRIVER Lean.Meta.Match.MatchEqsExt
+DRIVER Lean.Meta.CongrTheorems
+DRIVER Lean.Meta.Eqns
+DRIVER Lean.Meta.Tactic.AuxLemma
+DRIVER Lean.Meta.Tactic.Simp.SimpTheorems
+DRIVER Lean.Meta.Tactic.Simp.SimpCongrTheorems
+DRIVER Lean.Meta.Tactic.Simp.Types
+DRIVER Lean.Util.SortExprs
+DRIVER Lean.HeadIndex
+DRIVER Lean.Meta.KExprMap
+DRIVER Lean.Data.RArray
+DRIVER Lean.Meta.Tactic.Simp.Arith.Nat.Basic
+DRIVER Lean.Meta.Tactic.Simp.Arith.Util
+DRIVER Lean.Meta.Tactic.Simp.Arith.Nat.Simp
+DRIVER Lean.Meta.Tactic.Simp.Arith.Nat
+DRIVER Lean.Meta.IntInstTesters
+DRIVER Lean.Meta.Tactic.Simp.Arith.Int.Basic
+DRIVER Lean.Meta.Tactic.Simp.Arith.Int.Simp
+DRIVER Lean.Meta.Tactic.Simp.Arith.Int
+DRIVER Lean.Meta.Tactic.Simp.Arith
+DRIVER Lean.Meta.Tactic.Simp.Simproc
+DRIVER Lean.Meta.Tactic.Simp.Attr
+DRIVER Lean.Meta.BinderNameHint
+DRIVER Lean.Meta.Tactic.Simp.Rewrite
+DRIVER Lean.Meta.Tactic.Simp.Diagnostics
+DRIVER Lean.Meta.Match.Value
+DRIVER Lean.Meta.Tactic.Simp.Main
+DRIVER Batteries.Tactic.OpenPrivate
+DRIVER Batteries.Util.LibraryNote
+DRIVER Batteries.Tactic.Lint.Simp
+DRIVER Batteries.Tactic.Lint.TypeClass
+DRIVER Lean.Util.Paths
+DRIVER Batteries.Tactic.Lint.Frontend
+DRIVER Batteries.Tactic.Lint
+DRIVER Mathlib.Tactic.DeclarationNames
+DRIVER Mathlib.Tactic.Linter.Lint
+DRIVER Mathlib.Tactic.Linter.Multigoal
+DRIVER Mathlib.Tactic.Linter.OldObtain
+DRIVER Mathlib.Tactic.Linter.UnusedTacticExtension
+DRIVER Lean.Parser.Syntax
+DRIVER Batteries.Tactic.Unreachable
+DRIVER Mathlib.Tactic.Linter.UnusedTactic
+DRIVER Mathlib.Tactic.Linter.Style
+DRIVER Mathlib.Init
+DRIVER Mathlib.Tactic.Lemma
+DRIVER Mathlib.Tactic.TypeStar
+DRIVER Mathlib.Data.Nat.Notation
+DRIVER Mathlib.Data.String.Defs
+DRIVER Mathlib.Data.Array.Defs
+DRIVER Mathlib.Util.MemoFix
+DRIVER Mathlib.Lean.Expr.ReplaceRec
+DRIVER Mathlib.Lean.EnvExtension
+DRIVER Lean.Meta.Tactic.Simp.SimpAll
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.Core
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.Util
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.Nat
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.Fin
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.UInt
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.SInt
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.Char
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.BitVec
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.List
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs.Array
+DRIVER Lean.Meta.Tactic.Simp.BuiltinSimprocs
+DRIVER Lean.Meta.Tactic.Simp.RegisterCommand
+DRIVER Lean.Meta.Tactic.Simp
+DRIVER Lean.Compiler.BorrowedAnnotation
+DRIVER Lean.Meta.KAbstract
+DRIVER Lean.Meta.Closure
+DRIVER Lean.Compiler.ImplementedByAttr
+DRIVER Lean.Meta.Eval
+DRIVER Lean.Elab.Eval
+DRIVER Lean.Elab.BuiltinNotation
+DRIVER Lean.Meta.Tactic.Apply
+DRIVER Lean.Meta.Tactic.Constructor
+DRIVER Lean.Util.CollectFVars
+DRIVER Lean.Meta.CollectFVars
+DRIVER Lean.Meta.Tactic.Cleanup
+DRIVER Lean.Meta.Tactic.Rename
+DRIVER Lean.Server.InfoUtils
+DRIVER Lean.Linter.Util
+DRIVER Lean.Linter.MissingDocs
+DRIVER Lean.Elab.Tactic.Config
+DRIVER Lean.Elab.Tactic.ElabTerm
+DRIVER Lean.Elab.Tactic.Location
+DRIVER Lean.Elab.Tactic.Simp
+DRIVER Mathlib.Lean.Meta.Simp
+DRIVER Lean.Meta.Tactic.Delta
+DRIVER Mathlib.Lean.Name
+DRIVER Lean.Meta.Tactic.Ext
+DRIVER Lean.Meta.RecursorInfo
+DRIVER Lean.Meta.Tactic.ElimInfo
+DRIVER Lean.Meta.Tactic.FunIndInfo
+DRIVER Lean.Meta.Tactic.Induction
+DRIVER Lean.Meta.Tactic.Acyclic
+DRIVER Lean.Meta.Tactic.Cases
+DRIVER Lean.Meta.Tactic.FunIndCollect
+DRIVER Lean.Meta.GeneralizeVars
+DRIVER Lean.Elab.Arg
+DRIVER Lean.Elab.RecAppSyntax
+DRIVER Lean.Elab.App
+DRIVER Lean.Meta.Tactic.Generalize
+DRIVER Lean.Elab.Tactic.Generalize
+DRIVER Lean.Elab.Tactic.Induction
+DRIVER Lean.Elab.Tactic.RCases
+DRIVER Lean.Meta.Tactic.Repeat
+DRIVER Lean.Elab.Tactic.Repeat
+DRIVER Lean.Meta.Tactic.Assumption
+DRIVER Lean.Meta.Tactic.Contradiction
+DRIVER Lean.Meta.Reduce
+DRIVER Lean.Meta.Tactic.Refl
+DRIVER Lean.Elab.Open
+DRIVER Lean.Elab.MatchAltView
+DRIVER Lean.Elab.PatternVar
+DRIVER Lean.Elab.Do
+DRIVER Lean.Elab.Tactic.BuiltinTactic
+DRIVER Lean.Elab.Tactic.Ext
+DRIVER Lean.Meta.Tactic.Symm
+DRIVER Lean.Meta.Tactic.Rfl
+DRIVER Lean.Meta.AbstractNestedProofs
+DRIVER Batteries.Lean.NameMapAttribute
+DRIVER Lean.Compiler.NoncomputableAttr
+DRIVER Lean.Server.FileWorker.ExampleHover
+DRIVER Lean.Data.JsonRpc
+DRIVER Lean.Data.Lsp.Communication
+DRIVER Lean.Data.Lsp.Diagnostics
+DRIVER Lean.Data.Lsp.TextSync
+DRIVER Lean.Data.Lsp.Extra
+DRIVER Lean.Server.Utils
+DRIVER Lean.Server.GoTo
+DRIVER Lean.Data.Lsp.CancelParams
+DRIVER Lean.Data.Lsp.LanguageFeatures
+DRIVER Lean.Data.Lsp.CodeActions
+DRIVER Lean.Data.Lsp.Capabilities
+DRIVER Lean.Data.Lsp.Client
+DRIVER Lean.Data.Lsp.Workspace
+DRIVER Lean.Data.Lsp.InitShutdown
+DRIVER Std.Classes.Ord
+DRIVER Std.Data.DTreeMap.Internal.Def
+DRIVER Std.Data.DTreeMap.Internal.Balanced
+DRIVER Std.Data.DTreeMap.Internal.Balancing
+DRIVER Std.Data.Internal.Cut
+DRIVER Std.Data.DTreeMap.Internal.Ordered
+DRIVER Std.Data.DTreeMap.Internal.Queries
+DRIVER Std.Data.DTreeMap.Internal.Operations
+DRIVER Std.Data.DTreeMap.Internal.WF.Defs
+DRIVER Std.Data.DTreeMap.Basic
+DRIVER Std.Data.TreeMap.Basic
+DRIVER Std.Data.DTreeMap.Raw.Basic
+DRIVER Std.Data.TreeMap.Raw.Basic
+DRIVER Std.Data.Internal.List.Associative
+DRIVER Std.Data.DTreeMap.Internal.Cell
+DRIVER Std.Data.DTreeMap.Internal.Model
+DRIVER Std.Data.DTreeMap.Internal.WF.Lemmas
+DRIVER Std.Data.DTreeMap.AdditionalOperations
+DRIVER Std.Data.TreeMap.AdditionalOperations
+DRIVER Std.Data.TreeMap
+DRIVER Lean.Data.Lsp.Internal
+DRIVER Lean.Data.Lsp.Ipc
+DRIVER Lean.Data.Lsp.Window
+DRIVER Lean.Data.Lsp
+DRIVER Lean.Server.RequestCancellation
+DRIVER Lean.Server.ServerTask
+DRIVER Lean.Server.FileSource
+DRIVER Lean.Language.Lean.Types
+DRIVER Lean.Elab.Import
+DRIVER Lean.Linter.UnusedVariables
+DRIVER Lean.Widget.TaggedText
+DRIVER Lean.Widget.Basic
+DRIVER Lean.Widget.InteractiveCode
+DRIVER Lean.Widget.InteractiveGoal
+DRIVER Lean.Widget.InteractiveDiagnostic
+DRIVER Lean.Server.Snapshots
+DRIVER Lean.Server.AsyncList
+DRIVER Lean.Server.FileWorker.Utils
+DRIVER Std.Sync.Basic
+DRIVER Std.Sync.Mutex
+DRIVER Lean.Server.Requests
+DRIVER Lean.Server.FileWorker.InlayHints
+DRIVER Lean.Server.FileWorker.SemanticHighlighting
+DRIVER Lean.Data.FuzzyMatching
+DRIVER Lean.Elab.Tactic.Doc
+DRIVER Lean.Server.Completion.CompletionItemData
+DRIVER Lean.Server.Completion.CompletionUtils
+DRIVER Lean.Server.Completion.SyntheticCompletion
+DRIVER Lean.Server.Completion.CompletionInfoSelection
+DRIVER Lean.Server.Completion.CompletionResolution
+DRIVER Lean.Meta.CompletionName
+DRIVER Lean.Server.Completion.EligibleHeaderDecls
+DRIVER Lean.Server.Completion.CompletionCollectors
+DRIVER Std.Data.DHashMap.Internal.Raw
+DRIVER Std.Data.DHashMap.Internal.HashesTo
+DRIVER Std.Data.DHashMap.Internal.AssocList.Lemmas
+DRIVER Std.Data.DHashMap.Internal.Model
+DRIVER Std.Data.DHashMap.Internal.WF
+DRIVER Std.Data.DHashMap.Internal.RawLemmas
+DRIVER Std.Data.DHashMap.AdditionalOperations
+DRIVER Std.Data.DHashMap.Lemmas
+DRIVER Std.Data.HashMap.Raw
+DRIVER Std.Data.HashMap.AdditionalOperations
+DRIVER Std.Data.HashMap.Lemmas
+DRIVER Std.Data.HashMap
+DRIVER Lean.Server.Completion
+DRIVER Lean.Server.References
+DRIVER Lean.Widget.Diff
+DRIVER Lean.Server.FileWorker.RequestHandling
+DRIVER Lean.Server.CodeActions.Basic
+DRIVER Lean.Server.CodeActions.Attr
+DRIVER Lean.Elab.BuiltinTerm
+DRIVER Lean.Server.CodeActions.Provider
+DRIVER Lean.Server.CodeActions
+DRIVER Batteries.CodeAction.Attr
+DRIVER Batteries.CodeAction.Basic
+DRIVER Batteries.CodeAction.Deprecated
+DRIVER Batteries.Tactic.Alias
+DRIVER Batteries.Tactic.Trans
+DRIVER Mathlib.Tactic.Eqns
+DRIVER Mathlib.Tactic.Simps.NotationClass
+DRIVER Lean.Meta.Tactic.Rewrite
+DRIVER Mathlib.Lean.Expr.Basic
+DRIVER Mathlib.Tactic.Simps.Basic
+DRIVER Mathlib.Tactic.ToAdditive.Frontend
+DRIVER Mathlib.Tactic.ToAdditive
+DRIVER Mathlib.Util.AssertExistsExt
+DRIVER Mathlib.Util.AssertExists
+DRIVER Mathlib.Algebra.Notation.Defs
+DRIVER Mathlib.Data.Int.Notation
+DRIVER Mathlib.Data.Nat.BinaryRec
+DRIVER Lean.Server.Rpc.RequestHandling
+DRIVER Lean.Widget.UserWidget
+DRIVER Lean.Meta.Tactic.ExposeNames
+DRIVER Lean.Meta.Tactic.TryThis
+DRIVER Mathlib.Tactic.AdaptationNote
+DRIVER Lean.LabelAttribute
+DRIVER Mathlib.Tactic.Attr.Register
+DRIVER Batteries.Logic
+DRIVER Mathlib.Logic.Function.Defs
+DRIVER Mathlib.Tactic.OfNat
+DRIVER Mathlib.Algebra.Group.Defs
+DRIVER Mathlib.Logic.Nontrivial.Defs
+DRIVER Lean.Meta.Tactic.SplitIf
+DRIVER Lean.Util.NumApps
+DRIVER Lean.Elab.DeclNameGen
+DRIVER Lean.Elab.DeclUtil
+DRIVER Lean.Elab.DefView
+DRIVER Lean.Elab.PreDefinition.Basic
+DRIVER Mathlib.Tactic.Core
+DRIVER Mathlib.Tactic.SplitIfs
+DRIVER Lean.Data.Xml.Basic
+DRIVER Lean.Data.Xml.Parser
+DRIVER Lean.Data.Xml
+DRIVER Lean.Data
+DRIVER Lean.Compiler.Specialize
+DRIVER Lean.Compiler.ConstFolding
+DRIVER Lean.Compiler.ClosedTermCache
+DRIVER Lean.Compiler.NeverExtractAttr
+DRIVER Lean.Compiler.IR.FreeVars
+DRIVER Lean.Compiler.IR.NormIds
+DRIVER Lean.Compiler.IR.PushProj
+DRIVER Lean.Compiler.IR.ElimDeadVars
+DRIVER Lean.Compiler.IR.SimpCase
+DRIVER Lean.Compiler.IR.LiveVars
+DRIVER Lean.Compiler.IR.ResetReuse
+DRIVER Lean.Compiler.IR.Checker
+DRIVER Lean.Compiler.ExportAttr
+DRIVER Lean.Compiler.IR.Borrow
+DRIVER Lean.Runtime
+DRIVER Lean.Compiler.IR.Boxing
+DRIVER Lean.Compiler.IR.RC
+DRIVER Lean.Compiler.IR.ExpandResetReuse
+DRIVER Lean.Compiler.IR.UnboxResult
+DRIVER Lean.Compiler.IR.ElimDeadBranches
+DRIVER Lean.Compiler.NameMangling
+DRIVER Lean.Compiler.IR.EmitUtil
+DRIVER Lean.Compiler.IR.EmitC
+DRIVER Lean.Compiler.IR.CtorLayout
+DRIVER Lean.Compiler.IR.Sorry
+DRIVER Lean.Compiler.IR
+DRIVER Lean.Compiler.CSimpAttr
+DRIVER Lean.Compiler.FFI
+DRIVER Lean.Compiler.LCNF.Types
+DRIVER Lean.Compiler.LCNF.Basic
+DRIVER Lean.Compiler.LCNF.AlphaEqv
+DRIVER Lean.Compiler.LCNF.LCtx
+DRIVER Lean.Compiler.LCNF.ConfigOptions
+DRIVER Lean.Compiler.LCNF.CompilerM
+DRIVER Lean.Compiler.LCNF.PassManager
+DRIVER Lean.Compiler.LCNF.PhaseExt
+DRIVER Lean.Compiler.LCNF.BaseTypes
+DRIVER Lean.Compiler.LCNF.Util
+DRIVER Lean.Compiler.LCNF.MonoTypes
+DRIVER Lean.Compiler.LCNF.OtherDecl
+DRIVER Lean.Compiler.LCNF.InferType
+DRIVER Lean.Compiler.LCNF.Bind
+DRIVER Lean.Compiler.LCNF.Internalize
+DRIVER Lean.Compiler.LCNF.PrettyPrinter
+DRIVER Lean.Compiler.LCNF.CompatibleTypes
+DRIVER Lean.Compiler.LCNF.Check
+DRIVER Lean.Compiler.LCNF.ToExpr
+DRIVER Lean.Compiler.LCNF.CSE
+DRIVER Lean.Compiler.LCNF.DependsOn
+DRIVER Lean.Compiler.LCNF.ElimDead
+DRIVER Lean.Compiler.LCNF.FixedParams
+DRIVER Lean.Compiler.LCNF.PullFunDecls
+DRIVER Lean.Compiler.LCNF.FVarUtil
+DRIVER Lean.Compiler.LCNF.ScopeM
+DRIVER Lean.Compiler.LCNF.JoinPoints
+DRIVER Lean.Compiler.LCNF.Level
+DRIVER Lean.Compiler.Options
+DRIVER Lean.Compiler.LCNF.PullLetDecls
+DRIVER Lean.Compiler.LCNF.ReduceJpArity
+DRIVER Lean.Compiler.LCNF.Renaming
+DRIVER Lean.Compiler.LCNF.Simp.Basic
+DRIVER Lean.Compiler.LCNF.Simp.FunDeclInfo
+DRIVER Lean.Compiler.LCNF.Simp.DiscrM
+DRIVER Lean.Compiler.LCNF.Simp.JpCases
+DRIVER Lean.Compiler.LCNF.Simp.Config
+DRIVER Lean.Compiler.LCNF.Simp.SimpM
+DRIVER Lean.Compiler.LCNF.Simp.InlineCandidate
+DRIVER Lean.Compiler.LCNF.Simp.InlineProj
+DRIVER Lean.Compiler.LCNF.Simp.Used
+DRIVER Lean.Compiler.LCNF.Simp.DefaultAlt
+DRIVER Lean.Compiler.LCNF.Simp.SimpValue
+DRIVER Lean.Compiler.LCNF.Simp.ConstantFold
+DRIVER Lean.Compiler.LCNF.Simp.Main
+DRIVER Lean.Compiler.LCNF.Simp
+DRIVER Lean.Compiler.LCNF.SpecInfo
+DRIVER Lean.Compiler.LCNF.MonadScope
+DRIVER Lean.Compiler.LCNF.Closure
+DRIVER Lean.Compiler.LCNF.Specialize
+DRIVER Lean.Compiler.LCNF.ToMono
+DRIVER Lean.Compiler.LCNF.DeclHash
+DRIVER Lean.Compiler.LCNF.AuxDeclCache
+DRIVER Lean.Compiler.LCNF.LambdaLifting
+DRIVER Lean.Compiler.LCNF.FloatLetIn
+DRIVER Lean.Compiler.LCNF.ReduceArity
+DRIVER Lean.Compiler.LCNF.ElimDeadBranches
+DRIVER Lean.Compiler.LCNF.Passes
+DRIVER Lean.Compiler.LCNF.ToLCNF
+DRIVER Lean.Compiler.LCNF.ToDecl
+DRIVER Lean.Compiler.LCNF.Main
+DRIVER Lean.Compiler.LCNF.Testing
+DRIVER Lean.Compiler.LCNF
+DRIVER Lean.Compiler.Main
+DRIVER Lean.Compiler.AtMostOnce
+DRIVER Lean.Compiler
+DRIVER Lean.Parser.Tactic
+DRIVER Lean.Parser
+DRIVER Lean.Elab.Syntax
+DRIVER Lean.Elab.MacroArgUtil
+DRIVER Lean.Elab.BinderPredicates
+DRIVER Lean.Elab.LetRec
+DRIVER Lean.Language.Util
+DRIVER Lean.Language.Lean
+DRIVER Lean.Util.Profiler
+DRIVER Lean.Elab.Frontend
+DRIVER Lean.Meta.GeneralizeTelescope
+DRIVER Lean.Meta.Match.CaseValues
+DRIVER Lean.Meta.Match.CaseArraySizes
+DRIVER Lean.Meta.Match.Basic
+DRIVER Lean.Meta.Match.MatcherApp.Basic
+DRIVER Lean.Meta.Match.Match
+DRIVER Lean.Elab.Match
+DRIVER Lean.Elab.Deriving.Basic
+DRIVER Lean.Util.SCC
+DRIVER Lean.Elab.PreDefinition.TerminationMeasure
+DRIVER Lean.Elab.PreDefinition.Mutual
+DRIVER Lean.Elab.PreDefinition.Structural.Basic
+DRIVER Lean.Elab.PreDefinition.FixedParams
+DRIVER Lean.Elab.PreDefinition.Structural.IndGroupInfo
+DRIVER Lean.Elab.PreDefinition.Structural.RecArgInfo
+DRIVER Lean.Elab.PreDefinition.Structural.FindRecArg
+DRIVER Lean.Elab.PreDefinition.Structural.Preprocess
+DRIVER Lean.Util.HasConstCache
+DRIVER Lean.Meta.PProdN
+DRIVER Lean.Meta.Match.MatchEqs
+DRIVER Lean.Meta.Match
+DRIVER Lean.Meta.Tactic.Split
+DRIVER Lean.Meta.Match.MatcherApp.Transform
+DRIVER Lean.Elab.PreDefinition.Structural.BRecOn
+DRIVER Lean.Meta.Constructions.CasesOn
+DRIVER Lean.Meta.Iterator
+DRIVER Lean.Meta.Tactic.IndependentOf
+DRIVER Lean.Meta.Tactic.Backtrack
+DRIVER Lean.Meta.Tactic.SolveByElim
+DRIVER Lean.Meta.IndPredBelow
+DRIVER Lean.Elab.PreDefinition.Structural.IndPred
+DRIVER Lean.Elab.PreDefinition.Eqns
+DRIVER Lean.Elab.PreDefinition.Structural.Eqns
+DRIVER Lean.Elab.PreDefinition.Structural.SmartUnfolding
+DRIVER Lean.Elab.PreDefinition.Structural.Main
+DRIVER Lean.Elab.PreDefinition.Structural
+DRIVER Lean.Meta.ArgsPacker.Basic
+DRIVER Lean.Meta.ArgsPacker
+DRIVER Lean.Elab.PreDefinition.WF.Unfold
+DRIVER Lean.Elab.PreDefinition.WF.Eqns
+DRIVER Lean.Elab.PreDefinition.WF.PackMutual
+DRIVER Lean.Elab.PreDefinition.WF.FloatRecApp
+DRIVER Lean.Elab.PreDefinition.WF.Rel
+DRIVER Lean.Data.Array
+DRIVER Lean.Elab.PreDefinition.WF.Basic
+DRIVER Lean.Elab.PreDefinition.WF.Fix
+DRIVER Lean.Elab.PreDefinition.WF.Preprocess
+DRIVER Lean.Elab.Quotation
+DRIVER Lean.Elab.PreDefinition.WF.GuessLex
+DRIVER Lean.Elab.PreDefinition.WF.Main
+DRIVER Lean.Elab.PreDefinition.MkInhabitant
+DRIVER Lean.Elab.Tactic.Conv.Basic
+DRIVER Lean.Meta.Tactic.Congr
+DRIVER Lean.Elab.Tactic.Conv.Congr
+DRIVER Lean.Elab.Tactic.Rewrite
+DRIVER Lean.Elab.Tactic.Conv.Rewrite
+DRIVER Lean.Elab.Tactic.Change
+DRIVER Lean.Elab.Tactic.Conv.Change
+DRIVER Lean.Elab.Tactic.Split
+DRIVER Lean.Elab.AuxDef
+DRIVER Lean.Elab.ElabRules
+DRIVER Lean.Elab.Tactic.SimpTrace
+DRIVER Lean.Elab.Tactic.Conv.Simp
+DRIVER Lean.Elab.Tactic.Conv.Pattern
+DRIVER Lean.Elab.Tactic.Delta
+DRIVER Lean.Elab.Tactic.Conv.Delta
+DRIVER Lean.Meta.Tactic.Unfold
+DRIVER Lean.Elab.Tactic.Unfold
+DRIVER Lean.Elab.Tactic.Conv.Unfold
+DRIVER Lean.Elab.Tactic.Conv
+DRIVER Lean.Elab.PreDefinition.PartialFixpoint.Eqns
+DRIVER Lean.Elab.Tactic.Monotonicity
+DRIVER Lean.Elab.PreDefinition.PartialFixpoint.Main
+DRIVER Lean.Meta.Injective
+DRIVER Lean.Elab.PreDefinition.PartialFixpoint.Induction
+DRIVER Lean.Elab.PreDefinition.PartialFixpoint
+DRIVER Lean.Elab.PreDefinition.Main
+DRIVER Lean.Elab.MutualDef
+DRIVER Lean.Meta.Constructions.NoConfusion
+DRIVER Lean.Meta.Constructions.RecOn
+DRIVER Lean.Meta.Constructions.BRecOn
+DRIVER Lean.Meta.Constructions
+DRIVER Lean.Meta.SizeOf
+DRIVER Lean.Elab.ComputedFields
+DRIVER Lean.Elab.MutualInductive
+DRIVER Lean.Elab.Declaration
+DRIVER Lean.Elab.Tactic.Injection
+DRIVER Lean.Elab.Tactic.Match
+DRIVER Lean.Elab.Tactic.Simproc
+DRIVER Lean.Elab.Tactic.Meta
+DRIVER Lean.Elab.Calc
+DRIVER Lean.Elab.Tactic.Calc
+DRIVER Lean.Elab.Tactic.Congr
+DRIVER Lean.Elab.Tactic.Guard
+DRIVER Lean.Elab.Tactic.FalseOrByContra
+DRIVER Lean.Meta.Canonicalizer
+DRIVER Lean.Elab.Tactic.Omega.OmegaM
+DRIVER Lean.Elab.Tactic.Omega.MinNatAbs
+DRIVER Lean.Elab.Tactic.Omega.Core
+DRIVER Lean.Elab.Tactic.Omega.Frontend
+DRIVER Lean.Elab.Tactic.Omega
+DRIVER Lean.Elab.Tactic.Simpa
+DRIVER Lean.Meta.Tactic.NormCast
+DRIVER Lean.Elab.Tactic.NormCast
+DRIVER Lean.Elab.Tactic.Symm
+DRIVER Lean.Elab.Tactic.SolveByElim
+DRIVER Lean.Meta.LazyDiscrTree
+DRIVER Lean.Util.Heartbeats
+DRIVER Lean.Meta.Tactic.LibrarySearch
+DRIVER Lean.Elab.Tactic.LibrarySearch
+DRIVER Lean.Elab.Tactic.ShowTerm
+DRIVER Lean.Elab.Tactic.Rfl
+DRIVER Lean.Meta.Tactic.Rewrites
+DRIVER Lean.Elab.Tactic.Rewrites
+DRIVER Lean.Elab.Tactic.DiscrTreeKey
+DRIVER Std.Sat.CNF.Literal
+DRIVER Std.Sat.CNF.Basic
+DRIVER Std.Sat.CNF.Relabel
+DRIVER Std.Sat.CNF.RelabelFin
+DRIVER Std.Sat.CNF.Dimacs
+DRIVER Std.Sat.CNF
+DRIVER Std.Tactic.BVDecide.LRAT.Actions
+DRIVER Lean.Elab.Tactic.BVDecide.LRAT.Trim
+DRIVER Lean.Elab.Tactic.BVDecide.LRAT
+DRIVER Std.Tactic.BVDecide.LRAT.Parser
+DRIVER Lean.Elab.Tactic.BVDecide.External
+DRIVER Std.Tactic.BVDecide.Syntax
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Attr
+DRIVER Std.Data.HashSet.Lemmas
+DRIVER Std.Data.HashSet
+DRIVER Std.Sat.AIG.Basic
+DRIVER Std.Sat.AIG.LawfulOperator
+DRIVER Std.Sat.AIG.Lemmas
+DRIVER Std.Sat.AIG.CNF
+DRIVER Std.Sat.AIG.Relabel
+DRIVER Std.Sat.AIG.RelabelNat
+DRIVER Std.Tactic.BVDecide.Bitblast.BoolExpr.Basic
+DRIVER Std.Tactic.BVDecide.Bitblast.BoolExpr
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Basic
+DRIVER Std.Sat.AIG.Cached
+DRIVER Std.Sat.AIG.CachedLemmas
+DRIVER Std.Sat.AIG.CachedGates
+DRIVER Std.Sat.AIG.CachedGatesLemmas
+DRIVER Std.Sat.AIG.RefVec
+DRIVER Std.Sat.AIG.LawfulVecOperator
+DRIVER Std.Sat.AIG.RefVecOperator.Map
+DRIVER Std.Sat.AIG.RefVecOperator.Zip
+DRIVER Std.Sat.AIG.RefVecOperator.Fold
+DRIVER Std.Sat.AIG.RefVecOperator
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Eq
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Add
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Carry
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Not
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Ult
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.GetLsbD
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Var
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Const
+DRIVER Std.Sat.AIG.If
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.ShiftLeft
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.ShiftRight
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Append
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Replicate
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Extract
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.RotateLeft
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.RotateRight
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Mul
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Neg
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Sub
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.ZeroExtend
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Udiv
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Operations.Umod
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Expr
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Pred
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl.Substructure
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Basic
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Eq
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Add
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Carry
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Not
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Ult
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.GetLsbD
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Const
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Var
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.ShiftLeft
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.ShiftRight
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Append
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Replicate
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Extract
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.RotateLeft
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.RotateRight
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Mul
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Neg
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Sub
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.ZeroExtend
+DRIVER Std.Tactic.BVDecide.Normalize.Bool
+DRIVER Std.Tactic.BVDecide.Normalize.Canonicalize
+DRIVER Std.Tactic.BVDecide.Normalize.BitVec
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Udiv
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Operations.Umod
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Expr
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Pred
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit
+DRIVER Std.Tactic.BVDecide.Bitblast.BVExpr
+DRIVER Std.Tactic.BVDecide.Bitblast
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.BVDecide.Reflect
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Entails
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.PosFin
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Assignment
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Clause
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Formula.Class
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Formula.Implementation
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.CNF
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Formula.Lemmas
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Formula.RupAddResult
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Formula.RupAddSound
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Formula.RatAddResult
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Formula.RatAddSound
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Formula.Instance
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Formula
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Convert
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.LRATChecker
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.Actions
+DRIVER Std.Tactic.BVDecide.LRAT.Internal.LRATCheckerSound
+DRIVER Std.Tactic.BVDecide.LRAT.Checker
+DRIVER Std.Tactic.BVDecide.Reflect
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.BVDecide.ReifiedBVExpr
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.BVDecide.ReifiedBVPred
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.BVDecide.ReifiedBVLogical
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.BVDecide.ReifiedLemmas
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.BVDecide.Reify
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.BVDecide.SatAtBVLogical
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.Basic
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.ApplyControlFlow
+DRIVER Std.Tactic.BVDecide.Normalize.Equal
+DRIVER Std.Tactic.BVDecide.Normalize.Prop
+DRIVER Std.Tactic.BVDecide.Normalize
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.Simproc
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.Rewrite
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.AndFlatten
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.EmbeddedConstraint
+DRIVER Lean.Meta.Tactic.AC.Main
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.AC
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.Structures
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.IntToBitVec
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.TypeAnalysis
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.Enums
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize.ShortCircuit
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.Normalize
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.LRAT
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.BVDecide
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.BVCheck
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend.BVTrace
+DRIVER Lean.Elab.Tactic.BVDecide.Frontend
+DRIVER Lean.Elab.Tactic.BVDecide
+DRIVER Lean.Elab.Tactic.BoolToPropSimps
+DRIVER Lean.Elab.Tactic.Classical
+DRIVER Lean.Meta.Tactic.Grind.Util
+DRIVER Lean.Meta.Tactic.Grind.EMatchTheorem
+DRIVER Lean.Meta.Tactic.Grind.Cases
+DRIVER Lean.Meta.Tactic.Grind.Attr
+DRIVER Lean.Meta.Tactic.Grind.RevertAll
+DRIVER Std.Data.TreeSet.Basic
+DRIVER Std.Data.TreeSet.Raw.Basic
+DRIVER Std.Data.TreeSet.AdditionalOperations
+DRIVER Std.Data.DTreeMap.Internal.Lemmas
+DRIVER Std.Data.DTreeMap.Lemmas
+DRIVER Std.Data.TreeMap.Lemmas
+DRIVER Std.Data.TreeSet.Lemmas
+DRIVER Std.Data.TreeSet
+DRIVER Lean.Meta.Tactic.Grind.ENodeKey
+DRIVER Lean.Meta.Tactic.Grind.Arith.Util
+DRIVER Lean.Meta.Tactic.Grind.Arith.Offset.Util
+DRIVER Lean.Meta.Tactic.Grind.Arith.Offset.Types
+DRIVER Std.Internal.Rat
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.Types
+DRIVER Lean.Meta.Tactic.Grind.Arith.Types
+DRIVER Lean.Meta.Tactic.Grind.Types
+DRIVER Lean.Meta.Tactic.Grind.Injection
+DRIVER Lean.Meta.Tactic.Grind.Proof
+DRIVER Lean.Meta.Tactic.Grind.MatchDiscrOnly
+DRIVER Lean.Meta.Tactic.Grind.MarkNestedProofs
+DRIVER Lean.Util.FVarSubset
+DRIVER Lean.Meta.Tactic.Grind.Canon
+DRIVER Lean.Meta.Tactic.Grind.Simp
+DRIVER Lean.Meta.Tactic.Grind.ProveEq
+DRIVER Lean.Meta.Tactic.Grind.PropagatorAttr
+DRIVER Lean.Meta.Tactic.Grind.MatchCond
+DRIVER Lean.Meta.Tactic.Grind.Arith.Offset.Proof
+DRIVER Lean.Meta.Tactic.Grind.Arith.Offset.Main
+DRIVER Lean.Meta.Tactic.Grind.Arith.Offset
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.Util
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.Nat
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.Var
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.Inv
+DRIVER Lean.Meta.Tactic.Grind.Arith.Inv
+DRIVER Lean.Meta.Tactic.Grind.Inv
+DRIVER Lean.Meta.Tactic.Grind.Arith.Offset.Model
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.Model
+DRIVER Lean.Meta.Tactic.Grind.Arith.Model
+DRIVER Lean.Meta.Tactic.Grind.PP
+DRIVER Lean.Meta.Tactic.Grind.Ctor
+DRIVER Lean.Meta.Tactic.Grind.Beta
+DRIVER Lean.Meta.Tactic.Grind.Diseq
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.Proof
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.Norm
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.DvdCnstr
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.LeCnstr
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.EqCnstr
+DRIVER Lean.Meta.Tactic.Grind.Arith.Internalize
+DRIVER Lean.Meta.Tactic.Grind.Internalize
+DRIVER Lean.Meta.Tactic.Grind.Core
+DRIVER Lean.Meta.Tactic.Grind.Ext
+DRIVER Lean.Meta.Tactic.Grind.Propagate
+DRIVER Lean.Meta.Tactic.Grind.Parser
+DRIVER Lean.Meta.Match.MatcherApp
+DRIVER Lean.Meta.Tactic.Grind.CasesMatch
+DRIVER Lean.Meta.Tactic.Grind.Combinators
+DRIVER Lean.Meta.Tactic.Grind.Intro
+DRIVER Lean.Meta.Tactic.Grind.EMatch
+DRIVER Lean.Meta.Tactic.Grind.Proj
+DRIVER Lean.Meta.Tactic.Grind.EqResolution
+DRIVER Lean.Meta.Tactic.Grind.ForallProp
+DRIVER Lean.Meta.Tactic.Grind.Split
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.SearchM
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.Search
+DRIVER Lean.Meta.Tactic.Grind.Arith.Main
+DRIVER Lean.Meta.Tactic.Grind.MBTC
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat.MBTC
+DRIVER Lean.Meta.Tactic.Grind.Arith.Cutsat
+DRIVER Lean.Meta.Tactic.Grind.Arith
+DRIVER Lean.Meta.Tactic.Grind.Solve
+DRIVER Lean.Meta.Tactic.Grind.SimpUtil
+DRIVER Lean.Meta.Tactic.Grind.Main
+DRIVER Lean.Meta.Tactic.Grind
+DRIVER Lean.Elab.Tactic.Grind
+DRIVER Lean.Meta.Tactic.Try.Collect
+DRIVER Lean.Meta.Tactic.Try
+DRIVER Lean.Elab.Tactic.Try
+DRIVER Lean.Elab.Tactic.AsAuxLemma
+DRIVER Lean.Elab.Tactic.TreeTacAttr
+DRIVER Lean.Elab.Tactic.ExposeNames
+DRIVER Lean.Elab.Tactic.SimpArith
+DRIVER Lean.Elab.Tactic
+DRIVER Lean.Elab.StructInst
+DRIVER Lean.Elab.Inductive
+DRIVER Lean.Elab.Structure
+DRIVER Lean.Util.CollectAxioms
+DRIVER Lean.Elab.Print
+DRIVER Lean.Elab.PreDefinition.WF
+DRIVER Lean.Elab.PreDefinition.Nonrec.Eqns
+DRIVER Lean.Elab.PreDefinition.EqUnfold
+DRIVER Lean.Elab.PreDefinition
+DRIVER Lean.Elab.Deriving.Util
+DRIVER Lean.Elab.Deriving.Inhabited
+DRIVER Lean.Elab.Deriving.Nonempty
+DRIVER Lean.Elab.Deriving.TypeName
+DRIVER Lean.Elab.Deriving.BEq
+DRIVER Lean.Meta.Inductive
+DRIVER Lean.Elab.Deriving.DecEq
+DRIVER Lean.Elab.Deriving.Repr
+DRIVER Lean.Elab.Deriving.FromToJson
+DRIVER Lean.Elab.Deriving.SizeOf
+DRIVER Lean.Elab.Deriving.Hashable
+DRIVER Lean.Elab.Deriving.Ord
+DRIVER Lean.Elab.Deriving.ToExpr
+DRIVER Lean.Elab.Deriving
+DRIVER Lean.Elab.Extra
+DRIVER Lean.Elab.GenInjective
+DRIVER Lean.Elab.Macro
+DRIVER Lean.Elab.Notation
+DRIVER Lean.Elab.Mixfix
+DRIVER Lean.Elab.MacroRules
+DRIVER Lean.Elab.BuiltinCommand
+DRIVER Lean.Elab.BuiltinEvalCommand
+DRIVER Lean.Elab.InheritDoc
+DRIVER Lean.Util.Diff
+DRIVER Lean.Elab.GuardMsgs
+DRIVER Lean.Meta.CheckTactic
+DRIVER Lean.Elab.CheckTactic
+DRIVER Lean.Elab.MatchExpr
+DRIVER Lean.Elab.Time
+DRIVER Lean.Elab.RecommendedSpelling
+DRIVER Lean.Elab.InfoTrees
+DRIVER Lean.Elab
+DRIVER Lean.Meta.LevelDefEq
+DRIVER Lean.Meta.UnificationHint
+DRIVER Lean.Meta.ExprDefEq
+DRIVER Lean.Meta.Tactic.AC
+DRIVER Lean.Meta.Tactic.FunInd
+DRIVER Lean.Meta.Tactic
+DRIVER Lean.Meta.ExprLens
+DRIVER Lean.Meta.ExprTraverse
+DRIVER Lean.Meta
+DRIVER Lean.Util.TestExtern
+DRIVER Lean.Util.LeanOptions
+DRIVER Lean.Util.FileSetupInfo
+DRIVER Lean.Util.SearchPath
+DRIVER Lean.Util
+DRIVER Lean.Server.Watchdog
+DRIVER Std.Sync.Channel
+DRIVER Lean.Server.FileWorker.WidgetRequests
+DRIVER Lean.Util.LakePath
+DRIVER Lean.Server.FileWorker.SetupFile
+DRIVER Lean.Server.Completion.ImportCompletion
+DRIVER Lean.Server.FileWorker
+DRIVER Lean.Server.Rpc.Deriving
+DRIVER Lean.Server.Rpc
+DRIVER Lean.Server.Test.Cancel
+DRIVER Lean.Widget
+DRIVER Lean.Server.Test.Runner
+DRIVER Lean.Server.Test
+DRIVER Lean.Server
+DRIVER Lean.Linter.Builtin
+DRIVER Lean.Linter.ConstructorAsVariable
+DRIVER Lean.Linter.Omit
+DRIVER Lean.Linter.List
+DRIVER Lean.Linter
+DRIVER Lean.Replay
+DRIVER Lean.PremiseSelection
+DRIVER Lean
+DRIVER Mathlib.Tactic.PPWithUniv
+DRIVER Mathlib.Tactic.ExtendDoc
+DRIVER Mathlib.Tactic.Simproc.ExistsAndEq
+DRIVER Mathlib.Tactic.Basic
+DRIVER Mathlib.Logic.Basic
+DRIVER Mathlib.Algebra.GroupWithZero.Defs
+DRIVER Mathlib.Data.Nat.Cast.Defs
+DRIVER Mathlib.Data.Int.Cast.Defs
+DRIVER Mathlib.Tactic.Spread
+DRIVER Mathlib.Tactic.StacksAttribute
+DRIVER Mathlib.Algebra.Ring.Defs
+DRIVER Batteries.Util.ExtendedBinder
+DRIVER Mathlib.Data.Set.Defs
+DRIVER Mathlib.Logic.ExistsUnique
+DRIVER Mathlib.Logic.Nonempty
+DRIVER Batteries.Tactic.Init
+DRIVER Mathlib.Order.Defs.Unbundled
+DRIVER Mathlib.Logic.Function.Basic
+DRIVER Aesop.Check
+DRIVER Aesop.Options.Public
+DRIVER Aesop.Options.Internal
+DRIVER Aesop.Options
+DRIVER Aesop.Forward.PremiseIndex
+DRIVER Aesop.Forward.SlotIndex
+DRIVER Aesop.Forward.LevelIndex
+DRIVER Aesop.RPINF.Basic
+DRIVER Aesop.Index.DiscrTreeConfig
+DRIVER Aesop.Nanos
+DRIVER Batteries.Data.Array.Merge
+DRIVER Aesop.Util.UnorderedArraySet
+DRIVER Batteries.Lean.Expr
+DRIVER Batteries.Data.String.Basic
+DRIVER Aesop.Util.Basic
+DRIVER Aesop.Forward.Substitution
+DRIVER Aesop.Rule.Name
+DRIVER Batteries.Data.Array.Init.Lemmas
+DRIVER Batteries.Data.Array.Basic
+DRIVER Aesop.Tracing
+DRIVER Aesop.Stats.Basic
+DRIVER Aesop.RulePattern.Cache
+DRIVER Aesop.BaseM
+DRIVER Aesop.RPINF
+DRIVER Aesop.RulePattern
+DRIVER Aesop.Util.UnionFind
+DRIVER Aesop.Forward.RuleInfo
+DRIVER Aesop.Percent
+DRIVER Aesop.RuleTac.RuleTerm
+DRIVER Aesop.Rule.Forward
+DRIVER Aesop.Forward.Match.Types
+DRIVER Aesop.Index.Basic
+DRIVER Aesop.RuleTac.FVarIdSubst
+DRIVER Aesop.RuleTac.GoalDiff
+DRIVER Aesop.Script.CtorNames
+DRIVER Batteries.Lean.Meta.Basic
+DRIVER Aesop.Util.EqualUpToIds
+DRIVER Aesop.Script.Tactic
+DRIVER Aesop.Script.GoalWithMVars
+DRIVER Aesop.Script.TacticState
+DRIVER Batteries.Lean.MonadBacktrack
+DRIVER Batteries.Lean.Meta.SavedState
+DRIVER Aesop.Script.Util
+DRIVER Batteries.Data.List.Init.Lemmas
+DRIVER Batteries.Data.List.Basic
+DRIVER Batteries.Tactic.PermuteGoals
+DRIVER Aesop.Script.Step
+DRIVER Aesop.RuleTac.Basic
+DRIVER Aesop.RuleTac.Descr
+DRIVER Aesop.Rule.Basic
+DRIVER Aesop.Rule
+DRIVER Aesop.ElabM
+DRIVER Aesop.RuleTac.ElabRuleTerm
+DRIVER Aesop.RuleTac.Forward.Basic
+DRIVER Aesop.Util.Tactic
+DRIVER Aesop.Util.Tactic.Ext
+DRIVER Aesop.Util.Tactic.Unfold
+DRIVER Aesop.Script.ScriptM
+DRIVER Batteries.Lean.Meta.Inaccessible
+DRIVER Aesop.Script.SpecificTactics
+DRIVER Batteries.Lean.Meta.UnusedNames
+DRIVER Aesop.Forward.Match
+DRIVER Batteries.Lean.Meta.Expr
+DRIVER Batteries.Lean.PersistentHashMap
+DRIVER Batteries.Lean.Meta.DiscrTree
+DRIVER Aesop.Index.RulePattern
+DRIVER Batteries.Lean.Meta.InstantiateMVars
+DRIVER Batteries.Lean.PersistentHashSet
+DRIVER Aesop.Index
+DRIVER Aesop.Index.Forward
+DRIVER Aesop.RuleSet.Name
+DRIVER Aesop.RuleSet.Filter
+DRIVER Aesop.RuleSet.Member
+DRIVER Aesop.Tree.Data.ForwardRuleMatches
+DRIVER Aesop.RuleSet
+DRIVER Aesop.Script.UScript
+DRIVER Aesop.Script.Check
+DRIVER Aesop.Script.SScript
+DRIVER Aesop.Script.UScriptToSScript
+DRIVER Aesop.Script.StructureDynamic
+DRIVER Aesop.Script.StructureStatic
+DRIVER Aesop.Script.OptimizeSyntax
+DRIVER Aesop.Script.Main
+DRIVER Aesop.Forward.State
+DRIVER Aesop.Forward.State.ApplyGoalDiff
+DRIVER Aesop.RuleTac.Apply
+DRIVER Aesop.RuleTac.Cases
+DRIVER Aesop.RuleTac.Forward
+DRIVER Aesop.RuleTac.Preprocess
+DRIVER Aesop.RuleTac.Tactic
+DRIVER Aesop.RuleTac
+DRIVER Aesop.Search.Expansion.Basic
+DRIVER Aesop.Search.Expansion.Simp
+DRIVER Aesop.Constants
+DRIVER Aesop.Tree.UnsafeQueue
+DRIVER Aesop.Tree.Data
+DRIVER Aesop.Tree.RunMetaM
+DRIVER Aesop.Search.Queue.Class
+DRIVER Aesop.Forward.State.Initial
+DRIVER Aesop.Tree.TreeM
+DRIVER Aesop.Search.SearchM
+DRIVER Aesop.Search.RuleSelection
+DRIVER Aesop.Tree.Traversal
+DRIVER Aesop.Tree.State
+DRIVER Batteries.Lean.HashSet
+DRIVER Aesop.Search.Expansion.Norm
+DRIVER Aesop.Tree.AddRapp
+DRIVER Aesop.Search.Expansion
+DRIVER Aesop.Exception
+DRIVER Aesop.Search.ExpandSafePrefix
+DRIVER Aesop.Tree.Check
+DRIVER Aesop.Tree.ExtractProof
+DRIVER Aesop.Tree.ExtractScript
+DRIVER Aesop.Tree.Free
+DRIVER Aesop.Tree.Tracing
+DRIVER Aesop.Tree
+DRIVER Batteries.Tactic.SeqFocus
+DRIVER Batteries.Classes.Order
+DRIVER Batteries.Control.ForInStep.Basic
+DRIVER Batteries.Data.BinomialHeap.Basic
+DRIVER Aesop.Search.Queue
+DRIVER Aesop.Frontend.Extension.Init
+DRIVER Aesop.Frontend.Extension
+DRIVER Aesop.Search.Main
+DRIVER Aesop.Builder.Basic
+DRIVER Aesop.Builder.Cases
+DRIVER Aesop.Builder.Constructors
+DRIVER Aesop.Builder.NormSimp
+DRIVER Aesop.Builder.Tactic
+DRIVER Aesop.Builder.Apply
+DRIVER Aesop.Builder.Default
+DRIVER Aesop.Builder.Forward
+DRIVER Aesop.Builder.Unfold
+DRIVER Aesop.Frontend.RuleExpr
+DRIVER Batteries.Linter.UnreachableTactic
+DRIVER Aesop.Frontend.Tactic
+DRIVER Aesop.Stats.Extension
+DRIVER Aesop.Main
+DRIVER Aesop.Frontend.Basic
+DRIVER Aesop.Stats.Report
+DRIVER Aesop.Frontend.Command
+DRIVER Aesop.Saturate
+DRIVER Aesop.Frontend.Saturate
+DRIVER Aesop.Frontend.Attribute
+DRIVER Aesop.BuiltinRules.Assumption
+DRIVER Aesop.BuiltinRules.ApplyHyps
+DRIVER Aesop.BuiltinRules.DestructProducts
+DRIVER Aesop.BuiltinRules.Ext
+DRIVER Aesop.BuiltinRules.Intros
+DRIVER Aesop.BuiltinRules.Rfl
+DRIVER Aesop.BuiltinRules.Split
+DRIVER Aesop.BuiltinRules.Subst
+DRIVER Aesop.BuiltinRules
+DRIVER Aesop
+DRIVER Batteries.Control.ForInStep.Lemmas
+DRIVER Batteries.Data.List.Lemmas
+DRIVER Batteries.Data.List.Count
+DRIVER Batteries.Data.List.Pairwise
+DRIVER Batteries.Data.List.Perm
+DRIVER Mathlib.Control.Combinators
+DRIVER Mathlib.Tactic.CasesM
+DRIVER Mathlib.Tactic.Attr.Core
+DRIVER Mathlib.Control.Basic
+DRIVER Mathlib.Data.Nat.Init
+DRIVER Mathlib.Data.Ordering.Basic
+DRIVER Mathlib.Order.Defs.PartialOrder
+DRIVER Mathlib.Order.Defs.LinearOrder
+DRIVER Mathlib.Tactic.Conv
+DRIVER Mathlib.Tactic.Push
+DRIVER Mathlib.Tactic.Contrapose
+DRIVER Batteries.Lean.Except
+DRIVER Batteries.Tactic.Exact
+DRIVER Batteries.Lean.TagAttribute
+DRIVER Batteries.Lean.AttributeExtra
+DRIVER Batteries.Linter.UnnecessarySeqFocus
+DRIVER Batteries.Linter
+DRIVER Batteries.Util.ProofWanted
+DRIVER Batteries.Tactic.Basic
+DRIVER Mathlib.Tactic.GCongr.ForwardAttr
+DRIVER Mathlib.Tactic.GCongr.Core
+DRIVER Mathlib.Tactic.GCongr.CoreAttrs
+DRIVER Mathlib.Data.Nat.Basic
+DRIVER Mathlib.Data.Option.Defs
+DRIVER Mathlib.Logic.Relator
+DRIVER Mathlib.Logic.IsEmpty
+DRIVER Mathlib.Util.CompileInductive
+DRIVER Mathlib.Data.Option.Basic
+DRIVER Mathlib.Control.Functor
+DRIVER Mathlib.Util.WhatsNew
+DRIVER Mathlib.Tactic.ToExpr
+DRIVER Mathlib.Tactic.FBinop
+DRIVER Mathlib.Data.SProd
+DRIVER Mathlib.Data.List.Defs
+DRIVER Mathlib.Data.List.Monad
+DRIVER Mathlib.Logic.OpClass
+DRIVER Mathlib.Tactic.Inhabit
+DRIVER Mathlib.Logic.Unique
+DRIVER Mathlib.Data.Subtype
+DRIVER Qq.ForLean.ReduceEval
+DRIVER Qq.ForLean.ToExpr
+DRIVER Qq.Typ
+DRIVER Qq.Macro
+DRIVER Qq.Delab
+DRIVER Qq.MetaM
+DRIVER Qq.Simp
+DRIVER Qq.ForLean.Do
+DRIVER Qq.SortLocalDecls
+DRIVER Qq.Match
+DRIVER Qq.AssertInstancesCommute
+DRIVER Qq
+DRIVER Mathlib.Lean.PrettyPrinter.Delaborator
+DRIVER Mathlib.Order.Notation
+DRIVER Mathlib.Lean.Meta.CongrTheorems
+DRIVER Mathlib.Tactic.CongrExclamation
+DRIVER Mathlib.Tactic.Convert
+DRIVER Mathlib.Tactic.SimpRw
+DRIVER Mathlib.Order.Basic
+DRIVER Plausible.Random
+DRIVER Plausible.Gen
+DRIVER Plausible.Sampleable
+DRIVER Plausible.Testable
+DRIVER Plausible.Functions
+DRIVER Plausible.Attr
+DRIVER Plausible.Tactic
+DRIVER Plausible
+DRIVER Batteries.Data.NameSet
+DRIVER ImportGraph.RequiredModules
+DRIVER ImportGraph.Imports
+DRIVER Batteries.Tactic.HelpCmd
+DRIVER LeanSearchClient.Basic
+DRIVER LeanSearchClient.Syntax
+DRIVER LeanSearchClient.LoogleSyntax
+DRIVER LeanSearchClient
+DRIVER Mathlib.Tactic.ApplyCongr
+DRIVER Mathlib.Lean.Meta.Basic
+DRIVER Mathlib.Tactic.ApplyAt
+DRIVER Mathlib.Tactic.ApplyWith
+DRIVER Mathlib.Tactic.ByContra
+DRIVER Mathlib.Tactic.Cases
+DRIVER Mathlib.Tactic.Check
+DRIVER Mathlib.Util.Tactic
+DRIVER Mathlib.Tactic.Choose
+DRIVER Mathlib.Tactic.ClearExclamation
+DRIVER Mathlib.Tactic.ClearExcept
+DRIVER Mathlib.Tactic.Clear_
+DRIVER Mathlib.Tactic.Coe
+DRIVER Mathlib.Tactic.TermCongr
+DRIVER Mathlib.Tactic.WithoutCDot
+DRIVER Mathlib.Tactic.CongrM
+DRIVER Mathlib.Tactic.Constructor
+DRIVER Mathlib.Tactic.DefEqTransformations
+DRIVER Mathlib.Tactic.DeprecateTo
+DRIVER Mathlib.Tactic.ErwQuestion
+DRIVER Mathlib.Tactic.ExistsI
+DRIVER Mathlib.Tactic.ExtractGoal
+DRIVER Mathlib.Tactic.ExtractLets
+DRIVER Mathlib.Tactic.FailIfNoProgress
+DRIVER Batteries.Util.Cache
+DRIVER Mathlib.Tactic.Find
+DRIVER Mathlib.Tactic.GeneralizeProofs
+DRIVER Mathlib.Tactic.GuardGoalNums
+DRIVER Mathlib.Tactic.GuardHypNums
+DRIVER Mathlib.Tactic.HigherOrder
+DRIVER Batteries.Data.MLList.Basic
+DRIVER Batteries.Control.Nondet.Basic
+DRIVER Mathlib.Tactic.Hint
+DRIVER Mathlib.Tactic.InferParam
+DRIVER Mathlib.Util.TermReduce
+DRIVER Mathlib.Tactic.IrreducibleDef
+DRIVER Mathlib.Tactic.Lift
+DRIVER Std.Time.Internal.Bounded
+DRIVER Std.Time.Internal.UnitVal
+DRIVER Std.Time.Internal
+DRIVER Std.Time.Time.Unit.Nanosecond
+DRIVER Std.Time.Time.Unit.Second
+DRIVER Std.Time.Time.Unit.Minute
+DRIVER Std.Time.Time.Unit.Hour
+DRIVER Std.Time.Time.Unit.Millisecond
+DRIVER Std.Time.Time.Unit.Basic
+DRIVER Std.Time.Time.Basic
+DRIVER Std.Time.Time.HourMarker
+DRIVER Std.Time.Time.PlainTime
+DRIVER Std.Time.Time
+DRIVER Std.Time.Date.Unit.Day
+DRIVER Std.Time.Date.Unit.Month
+DRIVER Std.Time.Date.Unit.Year
+DRIVER Std.Time.Date.Unit.Weekday
+DRIVER Std.Time.Date.Unit.Week
+DRIVER Std.Time.Date.Unit.Basic
+DRIVER Std.Time.Date.ValidDate
+DRIVER Std.Time.Date.Basic
+DRIVER Std.Time.Date.PlainDate
+DRIVER Std.Time.Date
+DRIVER Std.Time.Duration
+DRIVER Std.Time.DateTime.Timestamp
+DRIVER Std.Time.DateTime.PlainDateTime
+DRIVER Std.Time.DateTime
+DRIVER Std.Time.Zoned.Offset
+DRIVER Std.Time.Zoned.TimeZone
+DRIVER Std.Time.Zoned.DateTime
+DRIVER Std.Time.Zoned.ZoneRules
+DRIVER Std.Time.Zoned.ZonedDateTime
+DRIVER Std.Time.Zoned.Database.TzIf
+DRIVER Std.Time.Zoned.Database.Basic
+DRIVER Std.Time.Zoned.Database.TZdb
+DRIVER Std.Time.Zoned.Database.Windows
+DRIVER Std.Time.Zoned.Database
+DRIVER Std.Time.Zoned
+DRIVER Std.Time.Format.Basic
+DRIVER Std.Time.Notation.Spec
+DRIVER Std.Time.Format
+DRIVER Mathlib.Tactic.Linter.DeprecatedModule
+DRIVER Mathlib.Tactic.Linter.HaveLetLinter
+DRIVER Mathlib.Tactic.MinImports
+DRIVER Mathlib.Tactic.Linter.MinImports
+DRIVER Mathlib.Tactic.Linter.PPRoundtrip
+DRIVER Mathlib.Tactic.Linter.UpstreamableDecl
+DRIVER Mathlib.Tactic.Linter
+DRIVER Batteries.Lean.Position
+DRIVER Batteries.CodeAction.Misc
+DRIVER Batteries.CodeAction
+DRIVER Mathlib.Lean.Meta
+DRIVER Mathlib.Tactic.MkIffOfInductiveProp
+DRIVER Mathlib.Tactic.NthRewrite
+DRIVER Mathlib.Tactic.Observe
+DRIVER Mathlib.Tactic.Propose
+DRIVER Mathlib.Tactic.RSuffices
+DRIVER Mathlib.Tactic.Recover
+DRIVER Mathlib.Tactic.Relation.Rfl
+DRIVER Mathlib.Tactic.Rename
+DRIVER Mathlib.Tactic.RenameBVar
+DRIVER Mathlib.Tactic.Says
+DRIVER Mathlib.Util.WithWeakNamespace
+DRIVER Mathlib.Tactic.ScopedNS
+DRIVER Mathlib.Tactic.Set
+DRIVER Mathlib.Tactic.SimpIntro
+DRIVER Mathlib.Tactic.Subsingleton
+DRIVER Mathlib.Tactic.Substs
+DRIVER Mathlib.Tactic.SuccessIfFailWithMsg
+DRIVER Mathlib.Tactic.SudoSetOption
+DRIVER Mathlib.Tactic.SwapVar
+DRIVER Mathlib.Lean.Elab.Tactic.Basic
+DRIVER Mathlib.Tactic.Tauto
+DRIVER Mathlib.Tactic.ToLevel
+DRIVER Mathlib.Tactic.Trace
+DRIVER Mathlib.Tactic.TypeCheck
+DRIVER Mathlib.Tactic.UnsetOption
+DRIVER Mathlib.Tactic.Use
+DRIVER Mathlib.Tactic.Variable
+DRIVER ProofWidgets.Compat
+DRIVER ProofWidgets.Component.Basic
+DRIVER ProofWidgets.Component.MakeEditLink
+DRIVER ProofWidgets.Util
+DRIVER ProofWidgets.Data.Html
+DRIVER ProofWidgets.Cancellable
+DRIVER ProofWidgets.Component.OfRpcMethod
+DRIVER Mathlib.Tactic.Widget.SelectInsertParamsClass
+DRIVER Mathlib.Tactic.Widget.SelectPanelUtils
+DRIVER Mathlib.Tactic.Widget.Calc
+DRIVER Mathlib.Tactic.Widget.CongrM
+DRIVER Mathlib.Tactic.Widget.Conv
+DRIVER Mathlib.Tactic.WLOG
+DRIVER Mathlib.Util.CountHeartbeats
+DRIVER Mathlib.Util.TransImports
+DRIVER Mathlib.Tactic.Common
+DRIVER Mathlib.Data.List.Basic
+DRIVER Mathlib.Data.List.Perm.Subperm
+DRIVER Mathlib.Logic.Relation
+DRIVER Mathlib.Lean.Elab.Term
+DRIVER Batteries.Lean.Syntax
+DRIVER Mathlib.Util.Notation3
+DRIVER Mathlib.Data.Quot
+DRIVER Mathlib.Logic.Function.Conjugate
+DRIVER Mathlib.Logic.Function.Iterate
+DRIVER Mathlib.Order.Monotone.Defs
+DRIVER Batteries.WF
+DRIVER Mathlib.Order.RelClasses
+DRIVER Mathlib.Tactic.Monotonicity.Attr
+DRIVER Mathlib.Data.Multiset.Defs
+DRIVER Batteries.Tactic.Congr
+DRIVER Mathlib.Data.Prod.Basic
+DRIVER Mathlib.Data.Set.CoeSort
+DRIVER Mathlib.Data.Set.Operations
+DRIVER Mathlib.Data.Bool.Basic
+DRIVER Mathlib.Data.FunLike.Basic
+DRIVER Mathlib.Data.FunLike.Embedding
+DRIVER Mathlib.Data.FunLike.Equiv
+DRIVER Mathlib.Logic.Equiv.Defs
+DRIVER Mathlib.Order.Synonym
+DRIVER Mathlib.Order.Max
+DRIVER Mathlib.Logic.Function.ULift
+DRIVER Mathlib.Order.ULift
+DRIVER Mathlib.Tactic.Finiteness.Attr
+DRIVER Mathlib.Order.BoundedOrder.Basic
+DRIVER Mathlib.Data.Int.Order.Basic
+DRIVER Mathlib.Order.Compare
+DRIVER Mathlib.Order.Monotone.Basic
+DRIVER Mathlib.Order.Lattice
+DRIVER Mathlib.Order.BoundedOrder.Lattice
+DRIVER Mathlib.Order.Disjoint
+DRIVER Mathlib.Order.PropInstances
+DRIVER Mathlib.Order.GaloisConnection.Defs
+DRIVER Mathlib.Order.Heyting.Basic
+DRIVER Mathlib.Order.BooleanAlgebra
+DRIVER Mathlib.Util.PPOptions
+DRIVER Mathlib.Util.Delaborators
+DRIVER Mathlib.Data.Set.Basic
+DRIVER Mathlib.Data.Set.Disjoint
+DRIVER Mathlib.Data.Set.Insert
+DRIVER Mathlib.Data.Set.Subsingleton
+DRIVER Mathlib.Data.Sum.Basic
+DRIVER Mathlib.Control.EquivFunctor
+DRIVER Mathlib.Logic.Equiv.Option
+DRIVER Mathlib.Data.Sigma.Basic
+DRIVER Mathlib.Logic.Equiv.Prod
+DRIVER Mathlib.Logic.Equiv.Sum
+DRIVER Mathlib.Tactic.CC.Datatypes
+DRIVER Mathlib.Tactic.CC.Lemmas
+DRIVER Mathlib.Tactic.Relation.Symm
+DRIVER Mathlib.Tactic.CC.MkProof
+DRIVER Mathlib.Tactic.CC.Addition
+DRIVER Mathlib.Tactic.CC
+DRIVER Mathlib.Logic.Equiv.Basic
+DRIVER Mathlib.Order.SymmDiff
+DRIVER Mathlib.Data.Set.SymmDiff
+DRIVER Mathlib.Data.Set.Inclusion
+DRIVER Mathlib.Data.Set.Image
+DRIVER Mathlib.Data.Set.Prod
+DRIVER Mathlib.Data.Set.Restrict
+DRIVER Mathlib.Data.Set.Function
+DRIVER Mathlib.Logic.Pairwise
+DRIVER Mathlib.Data.Set.Pairwise.Basic
+DRIVER Mathlib.Data.Prod.PProd
+DRIVER Mathlib.Logic.Embedding.Basic
+DRIVER Mathlib.Order.RelIso.Basic
+DRIVER Mathlib.Order.Hom.Basic
+DRIVER Mathlib.Data.Finset.Defs
+DRIVER Mathlib.Data.List.Forall2
+DRIVER Mathlib.Data.List.InsertIdx
+DRIVER Mathlib.Data.List.Perm.Basic
+DRIVER Mathlib.Data.List.Nodup
+DRIVER Mathlib.Data.Multiset.ZeroCons
+DRIVER Mathlib.Data.Multiset.Count
+DRIVER Mathlib.Data.List.Count
+DRIVER Mathlib.Data.Multiset.AddSub
+DRIVER Mathlib.Data.Multiset.Replicate
+DRIVER Mathlib.Data.Set.List
+DRIVER Mathlib.Data.Multiset.MapFold
+DRIVER Mathlib.Data.Finset.Attach
+DRIVER Mathlib.Data.Finset.Attr
+DRIVER Mathlib.Data.List.Lattice
+DRIVER Mathlib.Data.List.Dedup
+DRIVER Mathlib.Data.List.TakeDrop
+DRIVER Mathlib.Data.List.Perm.Lattice
+DRIVER Mathlib.Data.Multiset.Filter
+DRIVER Mathlib.Order.MinMax
+DRIVER Mathlib.Data.Multiset.UnionInter
+DRIVER Mathlib.Data.Multiset.Dedup
+DRIVER Mathlib.Data.Multiset.Basic
+DRIVER Mathlib.Data.Finset.Dedup
+DRIVER Mathlib.Data.Finset.Empty
+DRIVER Mathlib.Data.List.Induction
+DRIVER Mathlib.Data.List.Infix
+DRIVER Mathlib.Data.Multiset.FinsetOps
+DRIVER Mathlib.Data.Finset.Insert
+DRIVER Mathlib.Data.Finset.Disjoint
+DRIVER Mathlib.Data.Finset.Erase
+DRIVER Mathlib.Data.Finset.Filter
+DRIVER Mathlib.Data.Multiset.Range
+DRIVER Mathlib.Order.Interval.Set.Defs
+DRIVER Mathlib.Data.Finset.Range
+DRIVER Mathlib.Data.Finset.Lattice.Basic
+DRIVER Mathlib.Data.Finset.Lattice.Lemmas
+DRIVER Mathlib.Data.Finset.SDiff
+DRIVER Mathlib.Logic.Equiv.Set
+DRIVER Mathlib.Order.Directed
+DRIVER Mathlib.Data.Finset.Basic
+DRIVER Mathlib.Algebra.NeZero
+DRIVER Mathlib.Data.Finset.Image
+DRIVER Mathlib.Data.Finite.Defs
+DRIVER Mathlib.Data.Fintype.Defs
+DRIVER Mathlib.Data.Finset.BooleanAlgebra
+DRIVER Mathlib.Data.Finset.SymmDiff
+DRIVER Mathlib.Data.Fintype.OfMap
+DRIVER Mathlib.Data.Fintype.Sets
+DRIVER Mathlib.Algebra.Group.Semiconj.Defs
+DRIVER Mathlib.Algebra.Group.Commute.Defs
+DRIVER Mathlib.Data.Int.Init
+DRIVER Mathlib.Algebra.Group.Basic
+DRIVER Mathlib.Algebra.Group.Units.Defs
+DRIVER Mathlib.Logic.Nontrivial.Basic
+DRIVER Mathlib.Tactic.Nontriviality.Core
+DRIVER Mathlib.Tactic.Nontriviality
+DRIVER Mathlib.Algebra.Group.Units.Basic
+DRIVER Mathlib.Algebra.Group.Semiconj.Units
+DRIVER Mathlib.Algebra.Group.Commute.Units
+DRIVER Mathlib.Algebra.Group.Invertible.Defs
+DRIVER Mathlib.Algebra.Notation.Pi
+DRIVER Mathlib.Algebra.Group.Hom.Defs
+DRIVER Mathlib.Algebra.Group.Invertible.Basic
+DRIVER Mathlib.Algebra.GroupWithZero.NeZero
+DRIVER Mathlib.Algebra.GroupWithZero.Basic
+DRIVER Mathlib.Data.Int.Basic
+DRIVER Mathlib.Algebra.GroupWithZero.Units.Basic
+DRIVER Mathlib.Algebra.GroupWithZero.Invertible
+DRIVER Mathlib.Algebra.CharZero.Defs
+DRIVER Mathlib.Algebra.Group.Int.Defs
+DRIVER Mathlib.Data.Int.Cast.Basic
+DRIVER Mathlib.Algebra.Ring.Int.Defs
+DRIVER Mathlib.Algebra.Divisibility.Basic
+DRIVER Mathlib.Algebra.Divisibility.Hom
+DRIVER Mathlib.Algebra.Group.Equiv.Defs
+DRIVER Mathlib.Algebra.Group.Hom.Basic
+DRIVER Mathlib.Algebra.Group.Equiv.Basic
+DRIVER Mathlib.Algebra.Group.InjSurj
+DRIVER Mathlib.Algebra.Opposites
+DRIVER Mathlib.Algebra.Group.Opposite
+DRIVER Mathlib.Algebra.Group.Equiv.Opposite
+DRIVER Mathlib.Algebra.Group.Pi.Basic
+DRIVER Mathlib.Algebra.Group.TypeTags.Basic
+DRIVER Mathlib.Algebra.Group.Even
+DRIVER Mathlib.Algebra.Group.Nat.Defs
+DRIVER Mathlib.Algebra.Group.TypeTags.Hom
+DRIVER Mathlib.Algebra.Group.Nat.Hom
+DRIVER Mathlib.Algebra.GroupWithZero.Hom
+DRIVER Mathlib.Algebra.Ring.Basic
+DRIVER Mathlib.Algebra.Ring.Hom.Defs
+DRIVER Mathlib.Algebra.GroupWithZero.Nat
+DRIVER Mathlib.Algebra.Ring.Nat
+DRIVER Mathlib.Data.Nat.Cast.Basic
+DRIVER Mathlib.Algebra.GroupWithZero.Semiconj
+DRIVER Mathlib.Algebra.GroupWithZero.Commute
+DRIVER Mathlib.Algebra.Ring.Semiconj
+DRIVER Mathlib.Algebra.GroupWithZero.InjSurj
+DRIVER Mathlib.Algebra.Ring.InjSurj
+DRIVER Mathlib.Algebra.Group.Units.Hom
+DRIVER Mathlib.Algebra.Ring.Units
+DRIVER Mathlib.Data.Bracket
+DRIVER Mathlib.Algebra.Ring.Commute
+DRIVER Mathlib.Data.Nat.Cast.Commute
+DRIVER Batteries.Data.Nat.Gcd
+DRIVER Batteries.Data.Rat.Basic
+DRIVER Mathlib.Lean.Expr.Rat
+DRIVER Batteries.Classes.RatCast
+DRIVER Mathlib.Data.Rat.Init
+DRIVER Mathlib.Algebra.Field.Defs
+DRIVER Mathlib.Tactic.NormNum.Result
+DRIVER Mathlib.Util.Qq
+DRIVER Mathlib.Tactic.NormNum.Core
+DRIVER Mathlib.Tactic.HaveI
+DRIVER Mathlib.Tactic.NormNum.Basic
+DRIVER Mathlib.Algebra.GroupWithZero.Units.Lemmas
+DRIVER Mathlib.Algebra.Ring.Invertible
+DRIVER Mathlib.Algebra.Field.Basic
+DRIVER Mathlib.Algebra.Group.Units.Equiv
+DRIVER Mathlib.Algebra.Order.Monoid.Unbundled.Defs
+DRIVER Mathlib.Algebra.Order.Monoid.Unbundled.Basic
+DRIVER Mathlib.Algebra.Order.Sub.Defs
+DRIVER Mathlib.Algebra.Order.Group.Unbundled.Basic
+DRIVER Mathlib.Algebra.Order.Group.OrderIso
+DRIVER Mathlib.Algebra.Order.Group.Lattice
+DRIVER Mathlib.Algebra.Order.Group.Unbundled.Abs
+DRIVER Mathlib.Algebra.Order.Group.Unbundled.Int
+DRIVER Mathlib.Algebra.Order.GroupWithZero.Unbundled.Defs
+DRIVER Mathlib.Algebra.Order.ZeroLEOne
+DRIVER Mathlib.Tactic.Bound.Init
+DRIVER Mathlib.Tactic.Bound.Attribute
+DRIVER Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
+DRIVER Mathlib.Algebra.Order.Group.Synonym
+DRIVER Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual
+DRIVER Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+DRIVER Mathlib.Data.Nat.Cast.NeZero
+DRIVER Mathlib.Data.Nat.Cast.Order.Basic
+DRIVER Mathlib.Algebra.Order.Nonneg.Basic
+DRIVER Batteries.Data.Rat.Lemmas
+DRIVER Mathlib.Data.Rat.Defs
+DRIVER Mathlib.Algebra.Ring.Rat
+DRIVER Mathlib.Algebra.Order.Ring.Unbundled.Rat
+DRIVER Mathlib.Order.Bounds.Defs
+DRIVER Mathlib.Data.NNRat.Defs
+DRIVER Mathlib.Algebra.Field.Rat
+DRIVER Mathlib.Algebra.Group.Semiconj.Basic
+DRIVER Mathlib.Algebra.Group.Commute.Basic
+DRIVER Mathlib.Algebra.Ring.Hom.Basic
+DRIVER Batteries.Data.Nat.Basic
+DRIVER Mathlib.Data.Nat.Sqrt
+DRIVER Mathlib.Algebra.Group.Nat.Even
+DRIVER Mathlib.Algebra.Ring.Parity
+DRIVER Mathlib.Data.Int.Cast.Lemmas
+DRIVER Mathlib.Algebra.Divisibility.Units
+DRIVER Mathlib.Algebra.GroupWithZero.Divisibility
+DRIVER Mathlib.Data.Int.Sqrt
+DRIVER Mathlib.Algebra.Group.Int.Even
+DRIVER Mathlib.Algebra.Ring.Int.Parity
+DRIVER Mathlib.Data.PNat.Notation
+DRIVER Mathlib.Data.PNat.Defs
+DRIVER Mathlib.Data.Rat.Lemmas
+DRIVER Mathlib.Data.Nat.Find
+DRIVER Mathlib.Order.Nat
+DRIVER Mathlib.Data.Rat.Cast.Defs
+DRIVER Mathlib.Data.Rat.Cast.CharZero
+DRIVER Mathlib.Tactic.NormNum.Inv
+DRIVER Mathlib.Tactic.NormNum.Pow
+DRIVER Mathlib.Util.AtomM
+DRIVER Mathlib.Tactic.Ring.Basic
+DRIVER Mathlib.Tactic.TryThis
+DRIVER Mathlib.Tactic.Ring.RingNF
+DRIVER Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+DRIVER Mathlib.Algebra.Order.Monoid.NatCast
+DRIVER Mathlib.Algebra.Order.Monoid.Unbundled.MinMax
+DRIVER Mathlib.Algebra.Order.Ring.Unbundled.Basic
+DRIVER Mathlib.Algebra.Order.Monoid.Defs
+DRIVER Mathlib.Algebra.Order.Group.Defs
+DRIVER Mathlib.Algebra.Order.Ring.Defs
+DRIVER Mathlib.Tactic.FastInstance
+DRIVER Mathlib.Algebra.Order.Positive.Ring
+DRIVER Mathlib.Algebra.Order.Monoid.Canonical.Defs
+DRIVER Mathlib.Algebra.Order.Group.Nat
+DRIVER Mathlib.Algebra.GroupWithZero.Units.Equiv
+DRIVER Mathlib.Algebra.Group.WithOne.Defs
+DRIVER Mathlib.Algebra.GroupWithZero.Equiv
+DRIVER Mathlib.Data.Option.NAry
+DRIVER Mathlib.Algebra.GroupWithZero.WithZero
+DRIVER Mathlib.Order.TypeTags
+DRIVER Mathlib.Order.WithBot
+DRIVER Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
+DRIVER Mathlib.Algebra.Order.Monoid.WithTop
+DRIVER Mathlib.Algebra.Order.AddGroupWithTop
+DRIVER Mathlib.Algebra.Order.GroupWithZero.Unbundled.OrderIso
+DRIVER Mathlib.Algebra.Order.Monoid.Basic
+DRIVER Mathlib.Algebra.Order.Monoid.OrderDual
+DRIVER Mathlib.Algebra.Order.Monoid.Unbundled.TypeTags
+DRIVER Mathlib.Algebra.Order.Monoid.TypeTags
+DRIVER Mathlib.Algebra.Order.GroupWithZero.Canonical
+DRIVER Mathlib.Algebra.Order.Ring.Nat
+DRIVER Mathlib.Algebra.Order.Sub.Unbundled.Basic
+DRIVER Mathlib.Algebra.Order.Sub.Basic
+DRIVER Mathlib.Data.PNat.Equiv
+DRIVER Mathlib.Data.PNat.Basic
+DRIVER Mathlib.Tactic.Ring.PNat
+DRIVER Mathlib.Tactic.Ring
+DRIVER Mathlib.Algebra.Group.Commutator
+DRIVER Mathlib.Tactic.Group
+DRIVER Mathlib.Data.Int.DivMod
+DRIVER Mathlib.Data.Fin.Basic
+DRIVER Mathlib.Data.Fin.Rev
+DRIVER Mathlib.Data.Fin.Tuple.Basic
+DRIVER Mathlib.Data.List.OfFn
+DRIVER Mathlib.Data.List.FinRange
+DRIVER Mathlib.Data.Fintype.Basic
+DRIVER Mathlib.Data.Finset.Card
+DRIVER Mathlib.Data.Multiset.Fold
+DRIVER Mathlib.Data.Finset.Fold
+DRIVER Mathlib.Algebra.Order.Group.Multiset
+DRIVER Mathlib.Data.Multiset.Sum
+DRIVER Mathlib.Data.Finset.Sum
+DRIVER Mathlib.Data.Multiset.Lattice
+DRIVER Mathlib.Data.Bool.Set
+DRIVER Mathlib.Data.Nat.Set
+DRIVER Mathlib.Data.Set.NAry
+DRIVER Mathlib.Control.ULift
+DRIVER Mathlib.Data.ULift
+DRIVER Mathlib.Order.BoundedOrder.Monotone
+DRIVER Mathlib.Order.Interval.Set.Basic
+DRIVER Mathlib.Order.Bounds.Basic
+DRIVER Mathlib.Order.SetNotation
+DRIVER Mathlib.Order.CompleteLattice.Defs
+DRIVER Mathlib.Data.Set.Monotone
+DRIVER Mathlib.Order.WellFounded
+DRIVER Mathlib.Order.Hom.Set
+DRIVER Mathlib.Order.CompleteLattice.Basic
+DRIVER Mathlib.Order.CompleteLattice.Lemmas
+DRIVER Mathlib.Order.Bounds.Image
+DRIVER Mathlib.Order.GaloisConnection.Basic
+DRIVER Mathlib.Order.CompleteBooleanAlgebra
+DRIVER Mathlib.Data.Set.BooleanAlgebra
+DRIVER Mathlib.Order.Hom.Bounded
+DRIVER Mathlib.Order.Hom.Lattice
+DRIVER Mathlib.Order.Hom.BoundedLattice
+DRIVER Mathlib.Data.Finset.Lattice.Fold
+DRIVER Mathlib.Algebra.BigOperators.Group.List.Defs
+DRIVER Mathlib.Algebra.BigOperators.Group.List.Basic
+DRIVER Mathlib.Algebra.Group.Nat.Units
+DRIVER Mathlib.Algebra.Group.Int.Units
+DRIVER Mathlib.Data.List.Flatten
+DRIVER Mathlib.Data.List.Pairwise
+DRIVER Mathlib.Data.List.Lex
+DRIVER Mathlib.Data.List.Chain
+DRIVER Mathlib.Data.List.Range
+DRIVER Mathlib.Data.List.Rotate
+DRIVER Mathlib.Data.List.ProdSigma
+DRIVER Mathlib.Algebra.BigOperators.Group.List.Lemmas
+DRIVER Mathlib.Algebra.BigOperators.Group.Multiset.Defs
+DRIVER Mathlib.Algebra.Notation.Prod
+DRIVER Mathlib.Algebra.Group.Prod
+DRIVER Mathlib.Algebra.BigOperators.Group.Multiset.Basic
+DRIVER Mathlib.Data.Multiset.Bind
+DRIVER Mathlib.Data.Finset.Union
+DRIVER Mathlib.Data.Finset.Lattice.Union
+DRIVER Mathlib.Data.Nat.Factorial.Basic
+DRIVER Mathlib.Data.Nat.Choose.Basic
+DRIVER Mathlib.Data.List.Sublists
+DRIVER Mathlib.Data.List.Zip
+DRIVER Mathlib.Data.Multiset.Powerset
+DRIVER Mathlib.Data.Set.Lattice
+DRIVER Mathlib.Data.Set.Pairwise.Lattice
+DRIVER Mathlib.Data.Finset.Powerset
+DRIVER Mathlib.Data.Fintype.Card
+DRIVER Mathlib.Data.List.Duplicate
+DRIVER Mathlib.Data.List.TakeWhile
+DRIVER Mathlib.Order.Fin.Basic
+DRIVER Mathlib.Data.List.Sort
+DRIVER Mathlib.Data.List.NodupEquivFin
+DRIVER Mathlib.Data.Fintype.EquivFin
+DRIVER Mathlib.Data.Fintype.Powerset
+DRIVER Mathlib.Data.Set.Finite.Basic
+DRIVER Mathlib.Algebra.BigOperators.Group.Finset.Defs
+DRIVER Mathlib.Data.Finset.Prod
+DRIVER Mathlib.Algebra.BigOperators.Group.Finset.Basic
+DRIVER Mathlib.Algebra.Group.Support
+DRIVER Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+DRIVER Mathlib.Algebra.Group.Hom.Instances
+DRIVER Mathlib.Data.Set.Piecewise
+DRIVER Mathlib.Algebra.Group.Pi.Lemmas
+DRIVER Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
+DRIVER Mathlib.Data.Finset.Piecewise
+DRIVER Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+DRIVER Mathlib.Algebra.Group.Action.Defs
+DRIVER Mathlib.Algebra.Group.Action.Faithful
+DRIVER Mathlib.Algebra.Group.Action.Pi
+DRIVER Mathlib.Algebra.Group.Indicator
+DRIVER Mathlib.Algebra.GroupWithZero.Pi
+DRIVER Mathlib.Algebra.Ring.Equiv
+DRIVER Mathlib.Algebra.Ring.CompTypeclasses
+DRIVER Mathlib.Algebra.Ring.Pi
+DRIVER Mathlib.Algebra.BigOperators.Pi
+DRIVER Mathlib.Algebra.Group.FiniteSupport
+DRIVER Mathlib.Algebra.Group.Action.Units
+DRIVER Mathlib.Algebra.Group.Action.Opposite
+DRIVER Mathlib.Algebra.GroupWithZero.Opposite
+DRIVER Mathlib.Algebra.GroupWithZero.Action.Defs
+DRIVER Mathlib.Algebra.GroupWithZero.Action.Units
+DRIVER Mathlib.Algebra.Group.Hom.End
+DRIVER Mathlib.Algebra.Module.Defs
+DRIVER Mathlib.Algebra.Module.NatInt
+DRIVER Mathlib.Algebra.Module.End
+DRIVER Mathlib.Algebra.NoZeroSMulDivisors.Defs
+DRIVER Mathlib.Algebra.NoZeroSMulDivisors.Basic
+DRIVER Mathlib.Algebra.Order.BigOperators.Group.List
+DRIVER Mathlib.Algebra.Order.Group.Abs
+DRIVER Mathlib.Data.List.MinMax
+DRIVER Mathlib.Algebra.Order.BigOperators.Group.Multiset
+DRIVER Mathlib.Data.Multiset.OrderedMonoid
+DRIVER Mathlib.Data.Set.Sigma
+DRIVER Mathlib.Data.Finset.Option
+DRIVER Mathlib.Data.Set.Lattice.Image
+DRIVER Mathlib.Order.CompleteLattice.Finset
+DRIVER Mathlib.Data.Finset.Sigma
+DRIVER Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+DRIVER Mathlib.Algebra.Order.BigOperators.Group.Finset
+DRIVER Mathlib.Data.Fintype.Sigma
+DRIVER Mathlib.Data.Finite.Sigma
+DRIVER Mathlib.Data.Set.Finite.Powerset
+DRIVER Mathlib.Data.Set.Finite.Range
+DRIVER Mathlib.Data.Set.Finite.Lattice
+DRIVER Mathlib.Algebra.BigOperators.Finprod
+DRIVER Mathlib.Algebra.Group.Action.Basic
+DRIVER Mathlib.Algebra.BigOperators.GroupWithZero.Action
+DRIVER Mathlib.Data.Multiset.Pi
+DRIVER Mathlib.Logic.Function.DependsOn
+DRIVER Mathlib.Data.Finset.Pi
+DRIVER Mathlib.Data.Fintype.Pi
+DRIVER Mathlib.Algebra.BigOperators.Group.Finset.Pi
+DRIVER Mathlib.Algebra.Ring.Divisibility.Basic
+DRIVER Mathlib.Algebra.BigOperators.Ring.List
+DRIVER Mathlib.Data.Multiset.Antidiagonal
+DRIVER Mathlib.Data.Multiset.Sections
+DRIVER Mathlib.Algebra.BigOperators.Ring.Multiset
+DRIVER Mathlib.Data.Finset.Max
+DRIVER Mathlib.Algebra.BigOperators.Ring.Finset
+DRIVER Mathlib.Algebra.Ring.Opposite
+DRIVER Mathlib.Algebra.BigOperators.RingEquiv
+DRIVER Mathlib.Algebra.GroupWithZero.Action.Pi
+DRIVER Mathlib.Algebra.Regular.Basic
+DRIVER Mathlib.Logic.Function.CompTypeclasses
+DRIVER Mathlib.Algebra.Group.Hom.CompTypeclasses
+DRIVER Mathlib.Algebra.Group.Action.TypeTags
+DRIVER Mathlib.Algebra.Group.Action.Pretransitive
+DRIVER Mathlib.Algebra.Group.Action.Hom
+DRIVER Mathlib.Algebra.GroupWithZero.Action.End
+DRIVER Mathlib.Algebra.Ring.Action.Basic
+DRIVER Mathlib.GroupTheory.GroupAction.Hom
+DRIVER Mathlib.Algebra.Regular.SMul
+DRIVER Mathlib.Algebra.Module.Pi
+DRIVER Mathlib.Algebra.Group.Equiv.TypeTags
+DRIVER Mathlib.Algebra.Group.End
+DRIVER Mathlib.Algebra.Ring.Aut
+DRIVER Mathlib.Tactic.SetLike
+DRIVER Mathlib.Data.SetLike.Basic
+DRIVER Mathlib.Algebra.Star.Basic
+DRIVER Mathlib.Algebra.Star.BigOperators
+DRIVER Mathlib.Algebra.Group.Subsemigroup.Defs
+DRIVER Mathlib.Algebra.Group.Submonoid.Defs
+DRIVER Mathlib.Algebra.Group.Subgroup.Defs
+DRIVER Mathlib.Algebra.Star.Pi
+DRIVER Mathlib.Algebra.Field.Opposite
+DRIVER Mathlib.Algebra.Star.Rat
+DRIVER Mathlib.Algebra.Star.SelfAdjoint
+DRIVER Mathlib.Algebra.Module.Basic
+DRIVER Mathlib.Algebra.Module.RingHom
+DRIVER Mathlib.Algebra.Module.LinearMap.Defs
+DRIVER Mathlib.Algebra.Module.Equiv.Defs
+DRIVER Mathlib.Algebra.Module.LinearMap.Star
+DRIVER Mathlib.Algebra.Module.Rat
+DRIVER Mathlib.Algebra.Algebra.Defs
+DRIVER Mathlib.Algebra.Group.Action.End
+DRIVER Mathlib.Algebra.Group.Action.Prod
+DRIVER Mathlib.Algebra.GroupWithZero.Prod
+DRIVER Mathlib.Algebra.GroupWithZero.Action.Basic
+DRIVER Mathlib.GroupTheory.GroupAction.DomAct.Basic
+DRIVER Mathlib.Algebra.Module.Hom
+DRIVER Mathlib.Algebra.NoZeroSMulDivisors.Pi
+DRIVER Mathlib.Algebra.Module.LinearMap.Basic
+DRIVER Mathlib.Algebra.GroupWithZero.Action.Opposite
+DRIVER Mathlib.Algebra.Module.Opposite
+DRIVER Mathlib.Algebra.Module.Equiv.Opposite
+DRIVER Mathlib.Algebra.Module.LinearMap.End
+DRIVER Mathlib.Algebra.GroupWithZero.Action.Prod
+DRIVER Mathlib.Algebra.Module.Prod
+DRIVER Mathlib.Algebra.Module.Equiv.Basic
+DRIVER Mathlib.Algebra.Group.Subsemigroup.Basic
+DRIVER Mathlib.Algebra.Group.Submonoid.Basic
+DRIVER Mathlib.Algebra.Group.Submonoid.MulAction
+DRIVER Mathlib.Algebra.Group.Submonoid.Operations
+DRIVER Mathlib.Algebra.Group.Subgroup.Lattice
+DRIVER Mathlib.Algebra.Group.Subgroup.Map
+DRIVER Mathlib.Tactic.ApplyFun
+DRIVER Mathlib.Algebra.Group.Subgroup.Ker
+DRIVER Mathlib.Algebra.Group.Commute.Hom
+DRIVER Mathlib.Data.Finset.NoncommProd
+DRIVER Mathlib.Algebra.Group.Submonoid.BigOperators
+DRIVER Mathlib.Data.Setoid.Basic
+DRIVER Mathlib.Algebra.Group.Pointwise.Set.Basic
+DRIVER Mathlib.Algebra.Group.Pointwise.Set.Scalar
+DRIVER Mathlib.GroupTheory.GroupAction.Defs
+DRIVER Mathlib.GroupTheory.GroupAction.SubMulAction
+DRIVER Mathlib.Algebra.Module.Submodule.Defs
+DRIVER Mathlib.Algebra.Module.Submodule.Basic
+DRIVER Mathlib.Algebra.FreeMonoid.Basic
+DRIVER Mathlib.Algebra.Group.Idempotent
+DRIVER Mathlib.Algebra.Group.Submonoid.MulOpposite
+DRIVER Mathlib.Algebra.Group.Submonoid.Membership
+DRIVER Mathlib.Algebra.Group.PUnit
+DRIVER Mathlib.Algebra.Ring.PUnit
+DRIVER Mathlib.Algebra.Module.PUnit
+DRIVER Mathlib.Order.ConditionallyCompleteLattice.Defs
+DRIVER Mathlib.Order.ConditionallyCompleteLattice.Basic
+DRIVER Mathlib.Algebra.Module.Submodule.Lattice
+DRIVER Mathlib.Algebra.Module.Submodule.LinearMap
+DRIVER Mathlib.Algebra.Module.Submodule.Map
+DRIVER Mathlib.Algebra.Module.Submodule.Ker
+DRIVER Mathlib.Order.Hom.CompleteLattice
+DRIVER Mathlib.Algebra.Module.Submodule.RestrictScalars
+DRIVER Mathlib.Algebra.Group.ULift
+DRIVER Mathlib.Algebra.GroupWithZero.ULift
+DRIVER Mathlib.Algebra.Ring.ULift
+DRIVER Mathlib.Algebra.Module.ULift
+DRIVER Mathlib.Algebra.Ring.CharZero
+DRIVER Mathlib.Algebra.Group.Conj
+DRIVER Mathlib.Algebra.Group.Subgroup.Basic
+DRIVER Mathlib.RingTheory.NonUnitalSubsemiring.Defs
+DRIVER Mathlib.Algebra.Ring.Subsemiring.Defs
+DRIVER Mathlib.RingTheory.NonUnitalSubring.Defs
+DRIVER Mathlib.Algebra.Ring.Subring.Defs
+DRIVER Mathlib.Algebra.Group.Submonoid.DistribMulAction
+DRIVER Mathlib.Algebra.Ring.Action.Subobjects
+DRIVER Mathlib.Data.Nat.Cast.Prod
+DRIVER Mathlib.Data.Int.Cast.Prod
+DRIVER Mathlib.Algebra.Ring.Prod
+DRIVER Mathlib.Algebra.Group.Center
+DRIVER Mathlib.GroupTheory.Subsemigroup.Center
+DRIVER Mathlib.GroupTheory.Subsemigroup.Centralizer
+DRIVER Mathlib.GroupTheory.Submonoid.Center
+DRIVER Mathlib.GroupTheory.Submonoid.Centralizer
+DRIVER Mathlib.Algebra.Group.Subsemigroup.Membership
+DRIVER Mathlib.Algebra.Group.Subsemigroup.Operations
+DRIVER Mathlib.Algebra.GroupWithZero.Center
+DRIVER Mathlib.Algebra.Ring.Center
+DRIVER Mathlib.Algebra.Ring.Centralizer
+DRIVER Mathlib.Algebra.Ring.Submonoid.Basic
+DRIVER Mathlib.RingTheory.NonUnitalSubsemiring.Basic
+DRIVER Mathlib.Algebra.Ring.Subsemiring.Basic
+DRIVER Mathlib.Algebra.Ring.Subring.Basic
+DRIVER Mathlib.Data.Int.Cast.Field
+DRIVER Mathlib.Data.Int.Cast.Pi
+DRIVER Mathlib.Data.Int.CharZero
+DRIVER Mathlib.Algebra.Algebra.Basic
+DRIVER Mathlib.Algebra.Algebra.Hom
+DRIVER Mathlib.Algebra.Algebra.Prod
+DRIVER Mathlib.Algebra.Group.Graph
+DRIVER Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
+DRIVER Mathlib.Algebra.Module.Submodule.EqLocus
+DRIVER Mathlib.Algebra.Module.Submodule.Range
+DRIVER Mathlib.Algebra.Module.Submodule.Equiv
+DRIVER Mathlib.LinearAlgebra.Span.Defs
+DRIVER Mathlib.Order.Antisymmetrization
+DRIVER Mathlib.Order.Hom.WithTopBot
+DRIVER Mathlib.Data.Set.Order
+DRIVER Mathlib.Order.Interval.Set.Image
+DRIVER Mathlib.Order.Interval.Set.LinearOrder
+DRIVER Mathlib.Order.Interval.Set.UnorderedInterval
+DRIVER Mathlib.Order.Interval.Set.OrderEmbedding
+DRIVER Mathlib.Order.Preorder.Chain
+DRIVER Mathlib.Order.Antichain
+DRIVER Mathlib.Order.Interval.Set.OrdConnected
+DRIVER Mathlib.Order.Interval.Set.WithBotTop
+DRIVER Mathlib.Order.Cover
+DRIVER Mathlib.Order.LatticeIntervals
+DRIVER Mathlib.Order.ModularLattice
+DRIVER Mathlib.Order.Iterate
+DRIVER Mathlib.Order.SuccPred.Basic
+DRIVER Mathlib.Order.ConditionallyCompleteLattice.Indexed
+DRIVER Mathlib.Order.Atoms
+DRIVER Mathlib.Data.Set.Accumulate
+DRIVER Mathlib.Order.ConditionallyCompleteLattice.Finset
+DRIVER Mathlib.Algebra.Group.Embedding
+DRIVER Mathlib.Data.Finset.Preimage
+DRIVER Mathlib.Order.Interval.Finset.Defs
+DRIVER Mathlib.Order.Interval.Finset.Basic
+DRIVER Mathlib.Order.Interval.Multiset
+DRIVER Mathlib.Order.Interval.Finset.Nat
+DRIVER Mathlib.Data.Nat.Lattice
+DRIVER Mathlib.Data.Nat.Order.Lemmas
+DRIVER Mathlib.Data.Countable.Defs
+DRIVER Mathlib.Data.Nat.Bits
+DRIVER Mathlib.Data.Nat.Pairing
+DRIVER Mathlib.Logic.Equiv.Nat
+DRIVER Mathlib.Logic.Encodable.Basic
+DRIVER Mathlib.Logic.Denumerable
+DRIVER Mathlib.Order.OrderIsoNat
+DRIVER Mathlib.Lean.Expr.ExtraRecognizers
+DRIVER Mathlib.Data.Set.Notation
+DRIVER Mathlib.Logic.Embedding.Set
+DRIVER Mathlib.Order.RelIso.Set
+DRIVER Mathlib.Data.Finset.Lattice.Prod
+DRIVER Mathlib.Order.Closure
+DRIVER Mathlib.Order.SupClosed
+DRIVER Mathlib.Data.Set.Pairwise.List
+DRIVER Mathlib.Data.Finset.Pairwise
+DRIVER Mathlib.Order.CompleteLatticeIntervals
+DRIVER Mathlib.Order.SupIndep
+DRIVER Mathlib.Order.CompleteLattice.Chain
+DRIVER Mathlib.Order.Minimal
+DRIVER Mathlib.Order.Zorn
+DRIVER Mathlib.Data.Finset.Order
+DRIVER Mathlib.Order.Interval.Set.OrderIso
+DRIVER Mathlib.Data.Finite.Set
+DRIVER Mathlib.Data.List.TFAE
+DRIVER Mathlib.Tactic.TFAE
+DRIVER Mathlib.Order.CompactlyGenerated.Basic
+DRIVER Mathlib.Control.Monad.Basic
+DRIVER Mathlib.Dynamics.FixedPoints.Basic
+DRIVER Mathlib.Data.Part
+DRIVER Mathlib.Order.Part
+DRIVER Mathlib.Order.ScottContinuity
+DRIVER Mathlib.Order.OmegaCompletePartialOrder
+DRIVER Mathlib.LinearAlgebra.Span.Basic
+DRIVER Mathlib.LinearAlgebra.Prod
+DRIVER Mathlib.Algebra.Star.Module
+DRIVER Mathlib.Algebra.BigOperators.Option
+DRIVER Mathlib.Data.Fintype.Option
+DRIVER Mathlib.Data.Fintype.Prod
+DRIVER Mathlib.Data.Fintype.Sum
+DRIVER Mathlib.Data.Vector.Defs
+DRIVER Mathlib.Data.List.Scan
+DRIVER Mathlib.Control.Applicative
+DRIVER Mathlib.Control.Traversable.Basic
+DRIVER Mathlib.Data.Vector.Basic
+DRIVER Mathlib.Data.Sym.Basic
+DRIVER Mathlib.Data.Fintype.Vector
+DRIVER Mathlib.Data.Fintype.BigOperators
+DRIVER Mathlib.Algebra.Ring.Action.Group
+DRIVER Mathlib.Algebra.Algebra.Equiv
+DRIVER Mathlib.Algebra.Algebra.Opposite
+DRIVER Mathlib.Algebra.Algebra.Pi
+DRIVER Mathlib.Data.Finite.Prod
+DRIVER Mathlib.Data.Matrix.Defs
+DRIVER Mathlib.Data.Matrix.Diagonal
+DRIVER Mathlib.Data.Matrix.Mul
+DRIVER Mathlib.Data.Fin.VecNotation
+DRIVER Mathlib.Algebra.Group.Fin.Tuple
+DRIVER Mathlib.Logic.Equiv.Fin.Basic
+DRIVER Mathlib.LinearAlgebra.Pi
+DRIVER Mathlib.Data.Matrix.Basic
+DRIVER Mathlib.Data.Matrix.Basis
+DRIVER Mathlib.Data.Matrix.ConjTranspose
+DRIVER Mathlib.Tactic.Abel
+DRIVER Mathlib.Data.Matrix.Invertible
+DRIVER Mathlib.Data.Matrix.Composition
+DRIVER Mathlib.Data.Matrix.Block
+DRIVER Mathlib.Data.Matrix.RowCol
+DRIVER Mathlib.Tactic.FinCases
+DRIVER Mathlib.Data.Finset.Fin
+DRIVER Mathlib.Order.Interval.Set.Fin
+DRIVER Mathlib.Order.Interval.Finset.Fin
+DRIVER Mathlib.Data.Fintype.Fin
+DRIVER Mathlib.Algebra.BigOperators.Fin
+DRIVER Mathlib.Data.Matrix.Notation
+DRIVER Mathlib.GroupTheory.GroupAction.Ring
+DRIVER Mathlib.Algebra.Group.Irreducible.Defs
+DRIVER Mathlib.Algebra.Group.Irreducible.Lemmas
+DRIVER Mathlib.Algebra.Prime.Defs
+DRIVER Mathlib.Algebra.Prime.Lemmas
+DRIVER Mathlib.Algebra.GroupWithZero.Associated
+DRIVER Mathlib.Algebra.Ring.Associated
+DRIVER Mathlib.Algebra.Ring.Regular
+DRIVER Mathlib.Algebra.GCDMonoid.Basic
+DRIVER Mathlib.Algebra.GCDMonoid.Multiset
+DRIVER Mathlib.Algebra.Ring.Int.Units
+DRIVER Mathlib.Data.Nat.GCD.Basic
+DRIVER Mathlib.Data.Int.GCD
+DRIVER Mathlib.Algebra.GCDMonoid.Nat
+DRIVER Mathlib.Algebra.Group.TypeTags.Finite
+DRIVER Mathlib.Data.Multiset.Sort
+DRIVER Mathlib.Data.Finset.Sort
+DRIVER Mathlib.Combinatorics.Enumerative.Composition
+DRIVER Mathlib.Combinatorics.Enumerative.Partition
+DRIVER Mathlib.Algebra.Module.BigOperators
+DRIVER Mathlib.GroupTheory.Perm.Basic
+DRIVER Mathlib.Data.Finite.Sum
+DRIVER Mathlib.Data.Nat.Prime.Defs
+DRIVER Mathlib.Algebra.CharP.Defs
+DRIVER Mathlib.Algebra.Group.Pointwise.Set.Finite
+DRIVER Mathlib.Algebra.Group.Fin.Basic
+DRIVER Mathlib.Data.Nat.ModEq
+DRIVER Mathlib.Data.ZMod.Defs
+DRIVER Mathlib.Algebra.Order.Monoid.Units
+DRIVER Mathlib.Algebra.Order.Hom.Monoid
+DRIVER Mathlib.Algebra.Order.Hom.Ring
+DRIVER Mathlib.Algebra.Order.GroupWithZero.Synonym
+DRIVER Mathlib.Algebra.Order.Ring.Canonical
+DRIVER Mathlib.Algebra.Order.Ring.WithTop
+DRIVER Mathlib.Algebra.Order.Sub.WithTop
+DRIVER Mathlib.Data.ENat.Defs
+DRIVER Mathlib.Order.SuccPred.Archimedean
+DRIVER Mathlib.Order.SuccPred.Limit
+DRIVER Mathlib.Order.SuccPred.WithBot
+DRIVER Mathlib.Algebra.Order.SuccPred
+DRIVER Mathlib.Data.Nat.SuccPred
+DRIVER Mathlib.Data.ENat.Basic
+DRIVER Mathlib.Logic.Small.Defs
+DRIVER Mathlib.Logic.Small.Basic
+DRIVER Mathlib.Data.Countable.Small
+DRIVER Mathlib.Data.Countable.Basic
+DRIVER Mathlib.Logic.Equiv.List
+DRIVER Mathlib.Data.Set.Countable
+DRIVER Mathlib.Logic.Small.Set
+DRIVER Mathlib.Logic.UnivLE
+DRIVER Mathlib.Data.Sum.Order
+DRIVER Mathlib.Order.UpperLower.Basic
+DRIVER Mathlib.Order.InitialSeg
+DRIVER Mathlib.Order.SuccPred.CompleteLinearOrder
+DRIVER Mathlib.SetTheory.Cardinal.Defs
+DRIVER Mathlib.Order.Hom.Order
+DRIVER Mathlib.Order.FixedPoints
+DRIVER Mathlib.SetTheory.Cardinal.SchroederBernstein
+DRIVER Mathlib.SetTheory.Cardinal.Order
+DRIVER Mathlib.SetTheory.Cardinal.Basic
+DRIVER Mathlib.SetTheory.Cardinal.ENat
+DRIVER Mathlib.SetTheory.Cardinal.ToNat
+DRIVER Mathlib.SetTheory.Cardinal.Finite
+DRIVER Mathlib.Data.Finite.Card
+DRIVER Mathlib.Algebra.Group.Subgroup.Finite
+DRIVER Mathlib.Algebra.Order.Group.Action
+DRIVER Mathlib.Algebra.Order.Ring.Basic
+DRIVER Mathlib.Algebra.Order.Group.Int
+DRIVER Mathlib.Algebra.Order.Ring.Int
+DRIVER Mathlib.Data.Nat.Cast.Order.Ring
+DRIVER Mathlib.Algebra.Order.Ring.Abs
+DRIVER Mathlib.Data.Int.ModEq
+DRIVER Mathlib.Data.Nat.Prime.Basic
+DRIVER Mathlib.Data.List.Lemmas
+DRIVER Mathlib.Data.List.Permutation
+DRIVER Mathlib.Data.Fintype.List
+DRIVER Mathlib.Data.List.Cycle
+DRIVER Mathlib.Dynamics.PeriodicPts.Defs
+DRIVER Mathlib.Dynamics.PeriodicPts.Lemmas
+DRIVER Mathlib.Algebra.Group.Pointwise.Set.Lattice
+DRIVER Mathlib.Algebra.Group.Subgroup.MulOpposite
+DRIVER Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas
+DRIVER Mathlib.Data.Prod.Lex
+DRIVER Mathlib.Data.Sigma.Lex
+DRIVER Mathlib.Order.WellQuasiOrder
+DRIVER Mathlib.Order.WellFoundedSet
+DRIVER Mathlib.Algebra.Group.Submonoid.Pointwise
+DRIVER Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+DRIVER Mathlib.GroupTheory.Subgroup.Center
+DRIVER Mathlib.GroupTheory.Subgroup.Centralizer
+DRIVER Mathlib.GroupTheory.GroupAction.ConjAct
+DRIVER Mathlib.Algebra.Group.Subgroup.Pointwise
+DRIVER Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+DRIVER Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
+DRIVER Mathlib.Algebra.GroupWithZero.Submonoid.Pointwise
+DRIVER Mathlib.Algebra.GroupWithZero.Subgroup
+DRIVER Mathlib.Data.Set.Card
+DRIVER Mathlib.Algebra.Quotient
+DRIVER Mathlib.GroupTheory.Coset.Defs
+DRIVER Mathlib.GroupTheory.Coset.Basic
+DRIVER Mathlib.GroupTheory.Coset.Card
+DRIVER Mathlib.Algebra.Group.Subgroup.Actions
+DRIVER Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas
+DRIVER Mathlib.GroupTheory.Commutator.Basic
+DRIVER Mathlib.GroupTheory.GroupAction.Basic
+DRIVER Mathlib.GroupTheory.GroupAction.Quotient
+DRIVER Mathlib.GroupTheory.Congruence.Defs
+DRIVER Mathlib.GroupTheory.Congruence.Hom
+DRIVER Mathlib.GroupTheory.QuotientGroup.Defs
+DRIVER Mathlib.GroupTheory.QuotientGroup.Basic
+DRIVER Mathlib.GroupTheory.Index
+DRIVER Mathlib.Algebra.IsPrimePow
+DRIVER Mathlib.Data.List.Prime
+DRIVER Mathlib.Data.Nat.Factors
+DRIVER Mathlib.Data.Nat.Prime.Infinite
+DRIVER Mathlib.Data.Nat.PrimeFin
+DRIVER Mathlib.NumberTheory.Divisors
+DRIVER Mathlib.Order.Interval.Set.Infinite
+DRIVER Mathlib.GroupTheory.OrderOfElement
+DRIVER Mathlib.GroupTheory.Perm.Support
+DRIVER Mathlib.Data.Fintype.Inv
+DRIVER Mathlib.Logic.Equiv.Fintype
+DRIVER Mathlib.GroupTheory.Perm.Finite
+DRIVER Mathlib.GroupTheory.Perm.List
+DRIVER Mathlib.Data.Fintype.Perm
+DRIVER Mathlib.Data.Int.Order.Units
+DRIVER Mathlib.Tactic.NormNum.Eq
+DRIVER Mathlib.Algebra.Order.Field.Defs
+DRIVER Mathlib.Algebra.Order.Invertible
+DRIVER Mathlib.Algebra.Order.Ring.Cast
+DRIVER Mathlib.Tactic.NormNum.Ineq
+DRIVER Mathlib.GroupTheory.Perm.Sign
+DRIVER Mathlib.GroupTheory.Perm.Cycle.Basic
+DRIVER Mathlib.GroupTheory.Perm.Closure
+DRIVER Mathlib.Data.List.Iterate
+DRIVER Mathlib.Data.Nat.GCD.BigOperators
+DRIVER Mathlib.GroupTheory.NoncommPiCoprod
+DRIVER Mathlib.GroupTheory.Perm.Cycle.Factors
+DRIVER Mathlib.Algebra.Order.Field.Canonical
+DRIVER Mathlib.Algebra.Order.Nonneg.Lattice
+DRIVER Mathlib.Algebra.Order.Ring.InjSurj
+DRIVER Mathlib.Algebra.Order.Nonneg.Ring
+DRIVER Mathlib.Algebra.Order.Nonneg.Field
+DRIVER Mathlib.Algebra.Notation
+DRIVER Mathlib.Algebra.Order.Group.PosPart
+DRIVER Mathlib.Tactic.Positivity.Core
+DRIVER Mathlib.Tactic.Positivity.Basic
+DRIVER Mathlib.Data.Rat.Cast.Lemmas
+DRIVER Mathlib.Tactic.NormNum.OfScientific
+DRIVER Mathlib.Tactic.NormNum.DivMod
+DRIVER Mathlib.Algebra.Order.Ring.Rat
+DRIVER Mathlib.Algebra.Order.Field.Rat
+DRIVER Mathlib.Data.Rat.Cast.Order
+DRIVER Mathlib.Tactic.NormNum
+DRIVER Mathlib.Tactic.NormNum.GCD
+DRIVER Mathlib.GroupTheory.Perm.Cycle.Type
+DRIVER Mathlib.GroupTheory.Perm.Option
+DRIVER Mathlib.Logic.Equiv.Fin.Rotate
+DRIVER Mathlib.GroupTheory.Perm.Fin
+DRIVER Mathlib.Data.Finsupp.Defs
+DRIVER Mathlib.Data.Finsupp.Single
+DRIVER Mathlib.Data.Finsupp.Ext
+DRIVER Mathlib.Data.Finsupp.Indicator
+DRIVER Mathlib.Algebra.BigOperators.Finsupp.Basic
+DRIVER Mathlib.Algebra.BigOperators.Group.Finset.Preimage
+DRIVER Mathlib.Data.Rat.BigOperators
+DRIVER Mathlib.Data.Finsupp.Basic
+DRIVER Mathlib.Data.Finsupp.SMulWithZero
+DRIVER Mathlib.Data.Finsupp.SMul
+DRIVER Mathlib.LinearAlgebra.Finsupp.Defs
+DRIVER Mathlib.LinearAlgebra.Finsupp.LSum
+DRIVER Mathlib.LinearAlgebra.Finsupp.Supported
+DRIVER Mathlib.LinearAlgebra.Finsupp.LinearCombination
+DRIVER Mathlib.LinearAlgebra.LinearIndependent.Defs
+DRIVER Mathlib.LinearAlgebra.Basis.Defs
+DRIVER Mathlib.Data.Fintype.Sort
+DRIVER Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+DRIVER Mathlib.LinearAlgebra.Multilinear.Basic
+DRIVER Mathlib.LinearAlgebra.Multilinear.Curry
+DRIVER Mathlib.LinearAlgebra.Multilinear.Basis
+DRIVER Mathlib.LinearAlgebra.Alternating.Basic
+DRIVER Mathlib.LinearAlgebra.Matrix.SemiringInverse
+DRIVER Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+DRIVER Mathlib.LinearAlgebra.Matrix.Trace
+DRIVER Mathlib.LinearAlgebra.BilinearMap
+DRIVER Mathlib.Algebra.Module.Submodule.Bilinear
+DRIVER Mathlib.Tactic.SuppressCompilation
+DRIVER Mathlib.LinearAlgebra.TensorProduct.Basic
+DRIVER Mathlib.LinearAlgebra.TensorProduct.Associator
+DRIVER Mathlib.Algebra.Algebra.Tower
+DRIVER Mathlib.Algebra.Algebra.RestrictScalars
+DRIVER Mathlib.Algebra.Algebra.NonUnitalHom
+DRIVER Mathlib.Algebra.Algebra.Bilinear
+DRIVER Mathlib.Algebra.Group.Pointwise.Set.ListOfFn
+DRIVER Mathlib.Data.Finset.NAry
+DRIVER Mathlib.Algebra.Group.Pointwise.Finset.Basic
+DRIVER Mathlib.Algebra.Group.Pointwise.Set.BigOperators
+DRIVER Mathlib.Algebra.Module.Submodule.Pointwise
+DRIVER Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+DRIVER Mathlib.Algebra.Ring.NonZeroDivisors
+DRIVER Mathlib.Algebra.Ring.Submonoid.Pointwise
+DRIVER Mathlib.Algebra.Order.Kleene
+DRIVER Mathlib.Data.Set.Semiring
+DRIVER Mathlib.GroupTheory.GroupAction.SubMulAction.Pointwise
+DRIVER Mathlib.Algebra.Algebra.Operations
+DRIVER Mathlib.Data.Set.UnionLift
+DRIVER Mathlib.RingTheory.NonUnitalSubring.Basic
+DRIVER Mathlib.Algebra.Algebra.NonUnitalSubalgebra
+DRIVER Mathlib.GroupTheory.Congruence.Basic
+DRIVER Mathlib.RingTheory.Congruence.Defs
+DRIVER Mathlib.RingTheory.Congruence.Basic
+DRIVER Mathlib.GroupTheory.Congruence.Opposite
+DRIVER Mathlib.RingTheory.Congruence.Opposite
+DRIVER Mathlib.RingTheory.TwoSidedIdeal.Basic
+DRIVER Mathlib.RingTheory.TwoSidedIdeal.Lattice
+DRIVER Mathlib.RingTheory.SimpleRing.Defs
+DRIVER Mathlib.RingTheory.TwoSidedIdeal.Kernel
+DRIVER Mathlib.RingTheory.SimpleRing.Basic
+DRIVER Mathlib.Algebra.Algebra.Subalgebra.Basic
+DRIVER Mathlib.Algebra.Algebra.Subalgebra.Lattice
+DRIVER Mathlib.GroupTheory.OreLocalization.OreSet
+DRIVER Mathlib.GroupTheory.OreLocalization.Basic
+DRIVER Mathlib.GroupTheory.MonoidLocalization.Basic
+DRIVER Mathlib.LinearAlgebra.TensorProduct.Tower
+DRIVER Mathlib.RingTheory.TensorProduct.Basic
+DRIVER Mathlib.Data.Matrix.Kronecker
+DRIVER Mathlib.LinearAlgebra.Finsupp.SumProd
+DRIVER Mathlib.Data.Finsupp.Fintype
+DRIVER Mathlib.LinearAlgebra.LinearIndependent.Basic
+DRIVER Mathlib.LinearAlgebra.Basis.Basic
+DRIVER Mathlib.LinearAlgebra.FreeModule.Basic
+DRIVER Mathlib.Data.DFinsupp.Defs
+DRIVER Mathlib.Data.DFinsupp.Module
+DRIVER Mathlib.Data.List.Pi
+DRIVER Mathlib.Data.Fintype.Quotient
+DRIVER Mathlib.Data.DFinsupp.Sigma
+DRIVER Mathlib.Data.DFinsupp.Ext
+DRIVER Mathlib.Data.DFinsupp.BigOperators
+DRIVER Mathlib.Data.DFinsupp.Submonoid
+DRIVER Mathlib.Algebra.DirectSum.Basic
+DRIVER Mathlib.Data.Finsupp.ToDFinsupp
+DRIVER Mathlib.Data.Fin.Tuple.Reflection
+DRIVER Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+DRIVER Mathlib.Tactic.GCongr
+DRIVER Mathlib.Algebra.Order.Module.Defs
+DRIVER Mathlib.Algebra.Order.Module.OrderedSMul
+DRIVER Mathlib.Data.Ineq
+DRIVER Mathlib.Tactic.LinearCombination.Lemmas
+DRIVER Mathlib.Tactic.Ring.Compare
+DRIVER Mathlib.Tactic.LinearCombination
+DRIVER Mathlib.Tactic.Module
+DRIVER Mathlib.Tactic.NoncommRing
+DRIVER Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+DRIVER Mathlib.LinearAlgebra.DFinsupp
+DRIVER Mathlib.Algebra.DirectSum.Module
+DRIVER Mathlib.Algebra.DirectSum.Finsupp
+DRIVER Mathlib.LinearAlgebra.DirectSum.TensorProduct
+DRIVER Mathlib.LinearAlgebra.DirectSum.Finsupp
+DRIVER Mathlib.LinearAlgebra.Finsupp.VectorSpace
+DRIVER Mathlib.LinearAlgebra.TensorProduct.Basis
+DRIVER Mathlib.Algebra.Module.Projective
+DRIVER Mathlib.SetTheory.Ordinal.Basic
+DRIVER Mathlib.SetTheory.Cardinal.UnivLE
+DRIVER Mathlib.Order.SuccPred.InitialSeg
+DRIVER Mathlib.SetTheory.Ordinal.Arithmetic
+DRIVER Mathlib.SetTheory.Ordinal.Family
+DRIVER Mathlib.SetTheory.Ordinal.Enum
+DRIVER Mathlib.SetTheory.Cardinal.Aleph
+DRIVER Mathlib.SetTheory.Cardinal.Arithmetic
+DRIVER Mathlib.Logic.Small.List
+DRIVER Mathlib.SetTheory.Ordinal.Exponential
+DRIVER Mathlib.SetTheory.Ordinal.FixedPoint
+DRIVER Mathlib.SetTheory.Cardinal.Cofinality
+DRIVER Mathlib.LinearAlgebra.StdBasis
+DRIVER Mathlib.LinearAlgebra.Matrix.StdBasis
+DRIVER Mathlib.SetTheory.Cardinal.Regular
+DRIVER Mathlib.SetTheory.Cardinal.Pigeonhole
+DRIVER Mathlib.LinearAlgebra.Basis.Cardinality
+DRIVER Mathlib.LinearAlgebra.Quotient.Defs
+DRIVER Mathlib.Data.Set.Finite.Lemmas
+DRIVER Mathlib.GroupTheory.Finiteness
+DRIVER Mathlib.Algebra.GroupWithZero.Idempotent
+DRIVER Mathlib.Algebra.Ring.Idempotent
+DRIVER Mathlib.RingTheory.Ideal.Defs
+DRIVER Mathlib.RingTheory.Ideal.Lattice
+DRIVER Mathlib.RingTheory.Ideal.Span
+DRIVER Mathlib.Tactic.Algebraize
+DRIVER Mathlib.RingTheory.Finiteness.Defs
+DRIVER Mathlib.RingTheory.Finiteness.Basic
+DRIVER Mathlib.RingTheory.Finiteness.Cardinality
+DRIVER Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+DRIVER Mathlib.LinearAlgebra.Basis.Submodule
+DRIVER Mathlib.LinearAlgebra.Dimension.Basic
+DRIVER Mathlib.LinearAlgebra.Dimension.Finrank
+DRIVER Mathlib.GroupTheory.QuotientGroup.Finite
+DRIVER Mathlib.Algebra.Field.IsField
+DRIVER Mathlib.Algebra.Order.Interval.Set.Monoid
+DRIVER Mathlib.Algebra.Order.Interval.Finset.Basic
+DRIVER Mathlib.Tactic.Linarith.Lemmas
+DRIVER Mathlib.Util.SynthesizeUsing
+DRIVER Mathlib.Tactic.Linarith.Datatypes
+DRIVER Mathlib.Tactic.Linarith.Parsing
+DRIVER Mathlib.Tactic.Linarith.Verification
+DRIVER Mathlib.Tactic.Zify
+DRIVER Mathlib.Data.Tree.Basic
+DRIVER Mathlib.Tactic.CancelDenoms.Core
+DRIVER Mathlib.Tactic.Linarith.Preprocessing
+DRIVER Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Datatypes
+DRIVER Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.SimplexAlgorithm
+DRIVER Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Gauss
+DRIVER Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.PositiveVector
+DRIVER Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm
+DRIVER Mathlib.Tactic.Linarith.Frontend
+DRIVER Mathlib.Tactic.Linarith
+DRIVER Mathlib.Algebra.BigOperators.Intervals
+DRIVER Mathlib.Algebra.Order.Antidiag.Prod
+DRIVER Mathlib.Data.List.NatAntidiagonal
+DRIVER Mathlib.Data.Multiset.NatAntidiagonal
+DRIVER Mathlib.Data.Finset.NatAntidiagonal
+DRIVER Mathlib.Algebra.BigOperators.NatAntidiagonal
+DRIVER Mathlib.Data.Nat.Choose.Sum
+DRIVER Mathlib.RingTheory.Ideal.Prime
+DRIVER Mathlib.RingTheory.Ideal.Maximal
+DRIVER Mathlib.RingTheory.Ideal.Basic
+DRIVER Mathlib.RingTheory.Ideal.Quotient.Defs
+DRIVER Mathlib.RingTheory.Ideal.Quotient.Basic
+DRIVER Mathlib.Algebra.Module.Submodule.IterateMapComap
+DRIVER Mathlib.Order.PartialSups
+DRIVER Mathlib.Algebra.Order.PartialSups
+DRIVER Mathlib.LinearAlgebra.Quotient.Basic
+DRIVER Mathlib.Order.Filter.Defs
+DRIVER Mathlib.Order.Filter.Basic
+DRIVER Mathlib.Order.Filter.Map
+DRIVER Mathlib.Order.Filter.Bases.Basic
+DRIVER Mathlib.Order.Filter.AtTopBot.Defs
+DRIVER Mathlib.Order.Interval.Set.Disjoint
+DRIVER Mathlib.Order.Filter.AtTopBot.Disjoint
+DRIVER Mathlib.Order.Filter.Tendsto
+DRIVER Mathlib.Order.Filter.AtTopBot.Tendsto
+DRIVER Mathlib.Order.Filter.AtTopBot.Basic
+DRIVER Mathlib.RingTheory.Noetherian.Defs
+DRIVER Mathlib.RingTheory.Finiteness.Finsupp
+DRIVER Mathlib.Data.Fintype.Lattice
+DRIVER Mathlib.RingTheory.Coprime.Basic
+DRIVER Mathlib.RingTheory.Coprime.Lemmas
+DRIVER Mathlib.RingTheory.Ideal.Operations
+DRIVER Mathlib.RingTheory.Ideal.Maps
+DRIVER Mathlib.RingTheory.Ideal.Prod
+DRIVER Mathlib.RingTheory.Noetherian.Basic
+DRIVER Mathlib.Algebra.Equiv.TransferInstance
+DRIVER Mathlib.RingTheory.OrzechProperty
+DRIVER Mathlib.RingTheory.Noetherian.Orzech
+DRIVER Mathlib.Algebra.EuclideanDomain.Defs
+DRIVER Mathlib.Algebra.EuclideanDomain.Basic
+DRIVER Mathlib.Algebra.EuclideanDomain.Field
+DRIVER Mathlib.RingTheory.Ideal.Nonunits
+DRIVER Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+DRIVER Mathlib.RingTheory.UniqueFactorizationDomain.Defs
+DRIVER Mathlib.RingTheory.UniqueFactorizationDomain.Ideal
+DRIVER Mathlib.RingTheory.Noetherian.UniqueFactorizationDomain
+DRIVER Mathlib.RingTheory.PrincipalIdealDomain
+DRIVER Mathlib.LinearAlgebra.Finsupp.Pi
+DRIVER Mathlib.LinearAlgebra.InvariantBasisNumber
+DRIVER Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+DRIVER Mathlib.LinearAlgebra.Basis.Prod
+DRIVER Mathlib.RingTheory.AlgebraTower
+DRIVER Mathlib.Algebra.Order.Group.Finset
+DRIVER Mathlib.Algebra.Notation.Lemmas
+DRIVER Mathlib.Algebra.Order.Pi
+DRIVER Mathlib.Data.Finsupp.Order
+DRIVER Mathlib.Data.Finsupp.Multiset
+DRIVER Mathlib.SetTheory.Cardinal.Finsupp
+DRIVER Mathlib.LinearAlgebra.Dimension.Free
+DRIVER Mathlib.LinearAlgebra.Dimension.Constructions
+DRIVER Mathlib.LinearAlgebra.Dimension.Finite
+DRIVER Mathlib.LinearAlgebra.LinearPMap
+DRIVER Mathlib.LinearAlgebra.Projection
+DRIVER Mathlib.LinearAlgebra.Basis.VectorSpace
+DRIVER Mathlib.LinearAlgebra.FiniteDimensional.Defs
+DRIVER Mathlib.LinearAlgebra.FiniteDimensional.Basic
+DRIVER Mathlib.Algebra.MonoidAlgebra.Defs
+DRIVER Mathlib.Algebra.MonoidAlgebra.MapDomain
+DRIVER Mathlib.Algebra.MonoidAlgebra.Basic
+DRIVER Mathlib.Algebra.MonoidAlgebra.Support
+DRIVER Mathlib.Algebra.Regular.Pow
+DRIVER Mathlib.Data.Finsupp.Antidiagonal
+DRIVER Mathlib.Algebra.MvPolynomial.Basic
+DRIVER Mathlib.Algebra.MvPolynomial.Eval
+DRIVER Mathlib.Order.PiLex
+DRIVER Mathlib.Algebra.Order.Group.PiLex
+DRIVER Mathlib.Data.DFinsupp.Order
+DRIVER Mathlib.Data.DFinsupp.NeLocus
+DRIVER Mathlib.Data.DFinsupp.Lex
+DRIVER Mathlib.Data.Finsupp.Lex
+DRIVER Mathlib.Order.Filter.Extr
+DRIVER Mathlib.Algebra.MonoidAlgebra.Degree
+DRIVER Mathlib.Algebra.MvPolynomial.Rename
+DRIVER Mathlib.Algebra.MvPolynomial.Degrees
+DRIVER Mathlib.Algebra.MvPolynomial.Variables
+DRIVER Mathlib.Algebra.MvPolynomial.CommRing
+DRIVER Mathlib.LinearAlgebra.Matrix.MvPolynomial
+DRIVER Mathlib.Algebra.Ring.Action.Rat
+DRIVER Mathlib.Algebra.Polynomial.Basic
+DRIVER Mathlib.Algebra.Polynomial.Coeff
+DRIVER Mathlib.Data.Nat.Cast.WithTop
+DRIVER Mathlib.Algebra.Polynomial.Degree.Definitions
+DRIVER Mathlib.Algebra.Polynomial.Degree.Operations
+DRIVER Mathlib.Algebra.Polynomial.Degree.Support
+DRIVER Mathlib.Algebra.Polynomial.Degree.TrailingDegree
+DRIVER Mathlib.Algebra.Polynomial.Degree.Domain
+DRIVER Mathlib.Data.Nat.WithBot
+DRIVER Mathlib.Algebra.Polynomial.Degree.SmallDegree
+DRIVER Mathlib.Algebra.Polynomial.Degree.Units
+DRIVER Mathlib.Algebra.Polynomial.Eval.Defs
+DRIVER Mathlib.Algebra.Polynomial.Eval.Coeff
+DRIVER Mathlib.Algebra.Polynomial.Eval.Degree
+DRIVER Mathlib.Algebra.Polynomial.Degree.Lemmas
+DRIVER Mathlib.Algebra.Polynomial.Monomial
+DRIVER Mathlib.Algebra.Polynomial.Degree.Monomial
+DRIVER Mathlib.Algebra.Polynomial.EraseLead
+DRIVER Mathlib.Algebra.Polynomial.Reverse
+DRIVER Mathlib.Algebra.Polynomial.Monic
+DRIVER Mathlib.Algebra.Polynomial.BigOperators
+DRIVER Mathlib.Tactic.ComputeDegree
+DRIVER Mathlib.LinearAlgebra.Matrix.Polynomial
+DRIVER Mathlib.Algebra.Group.NatPowAssoc
+DRIVER Mathlib.Algebra.Order.Hom.Basic
+DRIVER Mathlib.Algebra.Order.AbsoluteValue.Basic
+DRIVER Mathlib.Algebra.Order.BigOperators.Ring.List
+DRIVER Mathlib.Algebra.Order.BigOperators.Ring.Multiset
+DRIVER Mathlib.Algebra.Order.BigOperators.Ring.Finset
+DRIVER Mathlib.Algebra.GeomSum
+DRIVER Mathlib.Data.Finsupp.Fin
+DRIVER Mathlib.Algebra.BigOperators.Finsupp.Fin
+DRIVER Mathlib.Algebra.Polynomial.Eval.Algebra
+DRIVER Mathlib.Algebra.Polynomial.AlgebraMap
+DRIVER Mathlib.Algebra.MvPolynomial.Equiv
+DRIVER Mathlib.RingTheory.Polynomial.Basic
+DRIVER Mathlib.LinearAlgebra.Matrix.Adjugate
+DRIVER Mathlib.Algebra.Algebra.Subalgebra.Tower
+DRIVER Mathlib.LinearAlgebra.Basis.Fin
+DRIVER Mathlib.LinearAlgebra.Basis.SMul
+DRIVER Mathlib.LinearAlgebra.Matrix.ToLin
+DRIVER Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+DRIVER Mathlib.Algebra.CharP.Basic
+DRIVER Mathlib.Data.Fintype.Units
+DRIVER Mathlib.Data.ZMod.Basic
+PROJECT_AX Original Simultaneous.HasBoth []
+PROJECT_DECL Original Simultaneous.HasBoth
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_1 [propext, Quot.sound]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_1
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_4 [propext]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_4
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_erase [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_erase
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_2 [propext]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_2
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_3 [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_3
+PROJECT_AX FiniteHall Finset.all_card_le_biUnion_card_iff_existsInjective' [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall Finset.all_card_le_biUnion_card_iff_existsInjective'
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_10 [propext]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_10
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_2 [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_2
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_9 [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_9
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_8 [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_8
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_3 [propext]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_3
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B._proof_1 [propext]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B._proof_1
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_5 [propext, Quot.sound]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_5
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_6 [propext, Quot.sound]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_6
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_11 [propext, Quot.sound]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_11
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B._proof_2 [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B._proof_2
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B._proof_3 []
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B._proof_3
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_12 [propext]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_12
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_1 [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_1
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_4 [propext]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_4
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_7 [propext]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_7
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_restrict [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_restrict
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_6 [propext]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_6
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_hard_inductive [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_hard_inductive
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_hard_inductive_step_A [propext, Quot.sound, Classical.choice]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_hard_inductive_step_A
+PROJECT_AX FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_5 [propext]
+PROJECT_THM FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_5
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_1
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_4
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_erase
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_2
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_3
+PROJECT_DECL FiniteHall Finset.all_card_le_biUnion_card_iff_existsInjective'
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_10
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_2
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_9
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_8
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_3
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B._proof_1
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_5
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_6
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_11
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B._proof_2
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_hard_inductive_step_B._proof_3
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_12
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_1
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_4
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_7
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_restrict
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_erase._proof_6
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_hard_inductive
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_hard_inductive_step_A
+PROJECT_DECL FiniteHall HallMarriageTheorem.hall_cond_of_compl._proof_5
+PROJECT_AX Switch Joint.Expansion.casesOn [propext, Quot.sound, Classical.choice]
+PROJECT_AX Switch Joint.Expansion.mk [propext, Quot.sound, Classical.choice]
+PROJECT_AX Switch Joint.touch [propext, Quot.sound]
+PROJECT_AX Switch Joint.cycle._proof_1 []
+PROJECT_THM Switch Joint.cycle._proof_1
+PROJECT_AX Switch Joint.cycle._proof_4 []
+PROJECT_THM Switch Joint.cycle._proof_4
+PROJECT_AX Switch Joint.cycle._proof_5 [propext]
+PROJECT_THM Switch Joint.cycle._proof_5
+PROJECT_AX Switch Joint.Expansion [propext, Quot.sound, Classical.choice]
+PROJECT_AX Switch Joint.Expansion.noConfusionType [propext, Quot.sound, Classical.choice]
+PROJECT_AX Switch Joint.cycle._proof_7 [propext]
+PROJECT_THM Switch Joint.cycle._proof_7
+PROJECT_AX Switch Joint.cycle._proof_2 []
+PROJECT_THM Switch Joint.cycle._proof_2
+PROJECT_AX Switch Joint.cycle._proof_3 [propext]
+PROJECT_THM Switch Joint.cycle._proof_3
+PROJECT_AX Switch Joint.Expansion.mk._flat_ctor [propext, Quot.sound, Classical.choice]
+PROJECT_AX Switch Joint.Expansion.noConfusion [propext, Quot.sound, Classical.choice]
+PROJECT_AX Switch Joint.Expansion.middle [propext, Quot.sound, Classical.choice]
+PROJECT_THM Switch Joint.Expansion.middle
+PROJECT_AX Switch Joint.Expansion.size [propext, Quot.sound, Classical.choice]
+PROJECT_THM Switch Joint.Expansion.size
+PROJECT_AX Switch Joint.Expansion.left [propext, Quot.sound, Classical.choice]
+PROJECT_THM Switch Joint.Expansion.left
+PROJECT_AX Switch Joint.cycle._proof_6 [propext]
+PROJECT_THM Switch Joint.cycle._proof_6
+PROJECT_AX Switch Joint.Expansion.rec [propext, Quot.sound, Classical.choice]
+PROJECT_AX Switch Joint.Expansion.recOn [propext, Quot.sound, Classical.choice]
+PROJECT_AX Switch Joint.Expansion.right [propext, Quot.sound, Classical.choice]
+PROJECT_THM Switch Joint.Expansion.right
+PROJECT_AX Switch Joint.transversal._proof_1 [propext, Quot.sound, Classical.choice]
+PROJECT_THM Switch Joint.transversal._proof_1
+PROJECT_AX Switch Joint.transversal [propext, Quot.sound, Classical.choice]
+PROJECT_THM Switch Joint.transversal
+PROJECT_AX Switch Joint.cycle [propext]
+PROJECT_THM Switch Joint.cycle
+PROJECT_DECL Switch Joint.Expansion.casesOn
+PROJECT_DECL Switch Joint.Expansion.mk
+PROJECT_DECL Switch Joint.touch
+PROJECT_DECL Switch Joint.cycle._proof_1
+PROJECT_DECL Switch Joint.cycle._proof_4
+PROJECT_DECL Switch Joint.cycle._proof_5
+PROJECT_DECL Switch Joint.Expansion
+PROJECT_DECL Switch Joint.Expansion.noConfusionType
+PROJECT_DECL Switch Joint.cycle._proof_7
+PROJECT_DECL Switch Joint.cycle._proof_2
+PROJECT_DECL Switch Joint.cycle._proof_3
+PROJECT_DECL Switch Joint.Expansion.mk._flat_ctor
+PROJECT_DECL Switch Joint.Expansion.noConfusion
+PROJECT_DECL Switch Joint.Expansion.middle
+PROJECT_DECL Switch Joint.Expansion.size
+PROJECT_DECL Switch Joint.Expansion.left
+PROJECT_DECL Switch Joint.cycle._proof_6
+PROJECT_DECL Switch Joint.Expansion.rec
+PROJECT_DECL Switch Joint.Expansion.recOn
+PROJECT_DECL Switch Joint.Expansion.right
+PROJECT_DECL Switch Joint.transversal._proof_1
+PROJECT_DECL Switch Joint.transversal
+PROJECT_DECL Switch Joint.cycle
+PROJECT_AX Main Joint.DataOK.products [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.DataOK.products
+PROJECT_AX Main Joint.reverseEdge [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.reverseEdge
+PROJECT_AX Main Joint.DataOK.sums [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.DataOK.sums
+PROJECT_AX Main Joint.DataOK.real [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.DataOK.real
+PROJECT_AX Main Joint.M []
+PROJECT_AX Main Joint.Odd.mk._flat_ctor [propext, Classical.choice, Quot.sound]
+PROJECT_AX Main Joint.edges [propext]
+PROJECT_AX Main Joint.scale_product [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.scale_product
+PROJECT_AX Main Joint.Odd.casesOn [propext, Classical.choice, Quot.sound]
+PROJECT_AX Main Joint.Odd.mk [propext, Classical.choice, Quot.sound]
+PROJECT_AX Main Joint.member [propext, Classical.choice, Quot.sound]
+PROJECT_THM Main Joint.member
+PROJECT_AX Main Joint.DataOK.casesOn [propext, Quot.sound, Classical.choice]
+PROJECT_AX Main Joint.DataOK.mk._flat_ctor [propext, Quot.sound, Classical.choice]
+PROJECT_AX Main Joint.mult_onto [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.mult_onto
+PROJECT_AX Main Joint.DataOK.functional [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.DataOK.functional
+PROJECT_AX Main Joint.DataOK.closed [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.DataOK.closed
+PROJECT_AX Main Joint.Odd.rec [propext, Classical.choice, Quot.sound]
+PROJECT_AX Main Joint.Odd.noConfusionType [propext, Classical.choice, Quot.sound]
+PROJECT_AX Main Joint.Odd.nz [propext, Classical.choice, Quot.sound]
+PROJECT_THM Main Joint.Odd.nz
+PROJECT_AX Main Joint.DataOK.inputs [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.DataOK.inputs
+PROJECT_AX Main Joint.complete [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.complete
+PROJECT_AX Main Joint.DataOK.noConfusionType [propext, Quot.sound, Classical.choice]
+PROJECT_AX Main Joint.Odd.onto [propext, Classical.choice, Quot.sound]
+PROJECT_THM Main Joint.Odd.onto
+PROJECT_AX Main Joint.solves [propext, Quot.sound, Classical.choice]
+PROJECT_AX Main Joint.DataOK.mk [propext, Quot.sound, Classical.choice]
+PROJECT_AX Main Joint.unique [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.unique
+PROJECT_AX Main Joint.total [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.total
+PROJECT_AX Main Joint.pt.eq_1 [propext]
+PROJECT_THM Main Joint.pt.eq_1
+PROJECT_AX Main Joint.Odd [propext, Classical.choice, Quot.sound]
+PROJECT_AX Main Joint.prodC [propext, Quot.sound, Classical.choice]
+PROJECT_AX Main Joint.DataOK.rec [propext, Quot.sound, Classical.choice]
+PROJECT_AX Main Joint.flipSide.eq_1 []
+PROJECT_THM Main Joint.flipSide.eq_1
+PROJECT_AX Main Joint.flipSide []
+PROJECT_AX Main Joint.DataOK [propext, Quot.sound, Classical.choice]
+PROJECT_AX Main Joint.scaled [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.scaled
+PROJECT_AX Main Joint.DataOK.equivariant [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.DataOK.equivariant
+PROJECT_AX Main Joint.DataOK.apart [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.DataOK.apart
+PROJECT_AX Main Joint.scale_adj [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.scale_adj
+PROJECT_AX Main Joint.DataOK.free [propext, Quot.sound, Classical.choice]
+PROJECT_THM Main Joint.DataOK.free
+PROJECT_AX Main Joint.Odd.recOn [propext, Classical.choice, Quot.sound]
+PROJECT_AX Main Joint.DataOK.noConfusion [propext, Quot.sound, Classical.choice]
+PROJECT_AX Main Joint.pt [propext]
+PROJECT_AX Main Joint.sumC [propext, Classical.choice, Quot.sound]
+PROJECT_AX Main Joint.Odd.noConfusion [propext, Classical.choice, Quot.sound]
+PROJECT_AX Main Joint.DataOK.recOn [propext, Quot.sound, Classical.choice]
+PROJECT_AX Main Joint.Odd.inj [propext, Classical.choice, Quot.sound]
+PROJECT_THM Main Joint.Odd.inj
+PROJECT_AX Main Joint.both [propext]
+PROJECT_AX Main Joint.Odd.one [propext, Classical.choice, Quot.sound]
+PROJECT_THM Main Joint.Odd.one
+PROJECT_AX Main Joint.Odd.times [propext, Classical.choice, Quot.sound]
+PROJECT_THM Main Joint.Odd.times
+PROJECT_DECL Main Joint.DataOK.products
+PROJECT_DECL Main Joint.reverseEdge
+PROJECT_DECL Main Joint.DataOK.sums
+PROJECT_DECL Main Joint.DataOK.real
+PROJECT_DECL Main Joint.M
+PROJECT_DECL Main Joint.Odd.mk._flat_ctor
+PROJECT_DECL Main Joint.edges
+PROJECT_DECL Main Joint.scale_product
+PROJECT_DECL Main Joint.Odd.casesOn
+PROJECT_DECL Main Joint.Odd.mk
+PROJECT_DECL Main Joint.member
+PROJECT_DECL Main Joint.DataOK.casesOn
+PROJECT_DECL Main Joint.DataOK.mk._flat_ctor
+PROJECT_DECL Main Joint.mult_onto
+PROJECT_DECL Main Joint.DataOK.functional
+PROJECT_DECL Main Joint.DataOK.closed
+PROJECT_DECL Main Joint.Odd.rec
+PROJECT_DECL Main Joint.Odd.noConfusionType
+PROJECT_DECL Main Joint.Odd.nz
+PROJECT_DECL Main Joint.DataOK.inputs
+PROJECT_DECL Main Joint.complete
+PROJECT_DECL Main Joint.DataOK.noConfusionType
+PROJECT_DECL Main Joint.Odd.onto
+PROJECT_DECL Main Joint.solves
+PROJECT_DECL Main Joint.DataOK.mk
+PROJECT_DECL Main Joint.unique
+PROJECT_DECL Main Joint.total
+PROJECT_DECL Main Joint.pt.eq_1
+PROJECT_DECL Main Joint.Odd
+PROJECT_DECL Main Joint.prodC
+PROJECT_DECL Main Joint.DataOK.rec
+PROJECT_DECL Main Joint.flipSide.eq_1
+PROJECT_DECL Main Joint.flipSide
+PROJECT_DECL Main Joint.DataOK
+PROJECT_DECL Main Joint.scaled
+PROJECT_DECL Main Joint.DataOK.equivariant
+PROJECT_DECL Main Joint.DataOK.apart
+PROJECT_DECL Main Joint.scale_adj
+PROJECT_DECL Main Joint.DataOK.free
+PROJECT_DECL Main Joint.Odd.recOn
+PROJECT_DECL Main Joint.DataOK.noConfusion
+PROJECT_DECL Main Joint.pt
+PROJECT_DECL Main Joint.sumC
+PROJECT_DECL Main Joint.Odd.noConfusion
+PROJECT_DECL Main Joint.DataOK.recOn
+PROJECT_DECL Main Joint.Odd.inj
+PROJECT_DECL Main Joint.both
+PROJECT_DECL Main Joint.Odd.one
+PROJECT_DECL Main Joint.Odd.times
+PROJECT_AX Bridge Reserve.innerRows [propext, Quot.sound]
+PROJECT_AX Bridge Reserve.Budget.endCap [propext, Quot.sound]
+PROJECT_THM Bridge Reserve.Budget.endCap
+PROJECT_AX Bridge Reserve.Budget.gap [propext, Quot.sound]
+PROJECT_THM Bridge Reserve.Budget.gap
+PROJECT_AX Bridge Reserve.thresholds._proof_4 [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.thresholds._proof_4
+PROJECT_AX Bridge Reserve.thresholds [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.thresholds
+PROJECT_AX Bridge Reserve.Tests.unique [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.Tests.unique
+PROJECT_AX Bridge Reserve.thresholds._proof_1 [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.thresholds._proof_1
+PROJECT_AX Bridge Reserve.Tests.casesOn [propext, Quot.sound, Classical.choice]
+PROJECT_AX Bridge Reserve.Budget.recOn [propext, Quot.sound]
+PROJECT_AX Bridge Reserve.Tests.mk [propext, Quot.sound, Classical.choice]
+PROJECT_AX Bridge Reserve.Budget [propext, Quot.sound]
+PROJECT_AX Bridge Reserve.Tests [propext, Quot.sound, Classical.choice]
+PROJECT_AX Bridge Reserve.Tests.noConfusionType [propext, Quot.sound, Classical.choice]
+PROJECT_AX Bridge Reserve.Budget.size [propext, Quot.sound]
+PROJECT_THM Bridge Reserve.Budget.size
+PROJECT_AX Bridge Reserve.Tests.sample [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.Tests.sample
+PROJECT_AX Bridge Reserve.localBound [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.localBound
+PROJECT_AX Bridge Reserve.Budget.lossCap [propext, Quot.sound]
+PROJECT_THM Bridge Reserve.Budget.lossCap
+PROJECT_AX Bridge Reserve.survive [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.survive
+PROJECT_AX Bridge Reserve.Budget.rec [propext, Quot.sound]
+PROJECT_AX Bridge Reserve.Tests.mk._flat_ctor [propext, Quot.sound, Classical.choice]
+PROJECT_AX Bridge Reserve.Budget.sub [propext, Quot.sound]
+PROJECT_THM Bridge Reserve.Budget.sub
+PROJECT_AX Bridge Reserve.Tests.noConfusion [propext, Quot.sound, Classical.choice]
+PROJECT_AX Bridge Reserve.Budget.mk [propext, Quot.sound]
+PROJECT_AX Bridge Reserve.allocate [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.allocate
+PROJECT_AX Bridge Reserve.damaged [propext, Quot.sound]
+PROJECT_AX Bridge Reserve.thresholds._proof_2 [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.thresholds._proof_2
+PROJECT_AX Bridge Reserve.thresholds._proof_3 [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.thresholds._proof_3
+PROJECT_AX Bridge Reserve.Tests.anchor [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.Tests.anchor
+PROJECT_AX Bridge Reserve.Tests.spread [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.Tests.spread
+PROJECT_AX Bridge Reserve.Budget.noConfusionType [propext, Quot.sound]
+PROJECT_AX Bridge Reserve.Budget.active [propext, Quot.sound]
+PROJECT_THM Bridge Reserve.Budget.active
+PROJECT_AX Bridge Reserve.localBound._proof_1 [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.localBound._proof_1
+PROJECT_AX Bridge Reserve.Tests.rec [propext, Quot.sound, Classical.choice]
+PROJECT_AX Bridge Reserve.Tests.recOn [propext, Quot.sound, Classical.choice]
+PROJECT_AX Bridge Reserve.Budget.casesOn [propext, Quot.sound]
+PROJECT_AX Bridge Reserve.Tests.cover [propext, Quot.sound, Classical.choice]
+PROJECT_THM Bridge Reserve.Tests.cover
+PROJECT_AX Bridge Reserve.Budget.noConfusion [propext, Quot.sound]
+PROJECT_AX Bridge Reserve.copies [propext, Quot.sound]
+PROJECT_AX Bridge Reserve.Budget.pay [propext, Quot.sound]
+PROJECT_THM Bridge Reserve.Budget.pay
+PROJECT_AX Bridge Reserve.Budget.mk._flat_ctor [propext, Quot.sound]
+PROJECT_DECL Bridge Reserve.innerRows
+PROJECT_DECL Bridge Reserve.Budget.endCap
+PROJECT_DECL Bridge Reserve.Budget.gap
+PROJECT_DECL Bridge Reserve.thresholds._proof_4
+PROJECT_DECL Bridge Reserve.thresholds
+PROJECT_DECL Bridge Reserve.Tests.unique
+PROJECT_DECL Bridge Reserve.thresholds._proof_1
+PROJECT_DECL Bridge Reserve.Tests.casesOn
+PROJECT_DECL Bridge Reserve.Budget.recOn
+PROJECT_DECL Bridge Reserve.Tests.mk
+PROJECT_DECL Bridge Reserve.Budget
+PROJECT_DECL Bridge Reserve.Tests
+PROJECT_DECL Bridge Reserve.Tests.noConfusionType
+PROJECT_DECL Bridge Reserve.Budget.size
+PROJECT_DECL Bridge Reserve.Tests.sample
+PROJECT_DECL Bridge Reserve.localBound
+PROJECT_DECL Bridge Reserve.Budget.lossCap
+PROJECT_DECL Bridge Reserve.survive
+PROJECT_DECL Bridge Reserve.Budget.rec
+PROJECT_DECL Bridge Reserve.Tests.mk._flat_ctor
+PROJECT_DECL Bridge Reserve.Budget.sub
+PROJECT_DECL Bridge Reserve.Tests.noConfusion
+PROJECT_DECL Bridge Reserve.Budget.mk
+PROJECT_DECL Bridge Reserve.allocate
+PROJECT_DECL Bridge Reserve.damaged
+PROJECT_DECL Bridge Reserve.thresholds._proof_2
+PROJECT_DECL Bridge Reserve.thresholds._proof_3
+PROJECT_DECL Bridge Reserve.Tests.anchor
+PROJECT_DECL Bridge Reserve.Tests.spread
+PROJECT_DECL Bridge Reserve.Budget.noConfusionType
+PROJECT_DECL Bridge Reserve.Budget.active
+PROJECT_DECL Bridge Reserve.localBound._proof_1
+PROJECT_DECL Bridge Reserve.Tests.rec
+PROJECT_DECL Bridge Reserve.Tests.recOn
+PROJECT_DECL Bridge Reserve.Budget.casesOn
+PROJECT_DECL Bridge Reserve.Tests.cover
+PROJECT_DECL Bridge Reserve.Budget.noConfusion
+PROJECT_DECL Bridge Reserve.copies
+PROJECT_DECL Bridge Reserve.Budget.pay
+PROJECT_DECL Bridge Reserve.Budget.mk._flat_ctor
+PROJECT_AX Fibres Reserve.Outer.noConfusionType [propext, Quot.sound, Classical.choice]
+PROJECT_AX Fibres Reserve.Outer.mk [propext, Quot.sound, Classical.choice]
+PROJECT_AX Fibres Reserve.Outer.casesOn [propext, Quot.sound, Classical.choice]
+PROJECT_AX Fibres Joint.prodC.eq_1 [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Joint.prodC.eq_1
+PROJECT_AX Fibres Reserve.prodFibre [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.prodFibre
+PROJECT_AX Fibres Reserve.Outer.oneSum [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.Outer.oneSum
+PROJECT_AX Fibres Reserve.Outer.inputs [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.Outer.inputs
+PROJECT_AX Fibres Reserve.Outer.sums [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.Outer.sums
+PROJECT_AX Fibres Reserve.Outer.free [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.Outer.free
+PROJECT_AX Fibres Joint.sumC.eq_1 [propext, Classical.choice, Quot.sound]
+PROJECT_THM Fibres Joint.sumC.eq_1
+PROJECT_AX Fibres Reserve.Outer.recOn [propext, Quot.sound, Classical.choice]
+PROJECT_AX Fibres Reserve.Outer.rec [propext, Quot.sound, Classical.choice]
+PROJECT_AX Fibres Reserve.dataFrom [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.dataFrom
+PROJECT_AX Fibres Reserve.Outer.functional [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.Outer.functional
+PROJECT_AX Fibres Reserve.Outer.closed [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.Outer.closed
+PROJECT_AX Fibres Reserve.fibre [propext, Quot.sound, Classical.choice]
+PROJECT_AX Fibres Reserve.Outer [propext, Quot.sound, Classical.choice]
+PROJECT_AX Fibres Reserve.Outer.apart [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.Outer.apart
+PROJECT_AX Fibres Reserve.sumFibre [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.sumFibre
+PROJECT_AX Fibres Reserve.Outer.equivariant [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.Outer.equivariant
+PROJECT_AX Fibres Reserve.Outer.mk._flat_ctor [propext, Quot.sound, Classical.choice]
+PROJECT_AX Fibres Reserve.Outer.noConfusion [propext, Quot.sound, Classical.choice]
+PROJECT_AX Fibres Reserve.chain [propext, Classical.choice, Quot.sound]
+PROJECT_THM Fibres Reserve.chain
+PROJECT_AX Fibres Reserve.Outer.products [propext, Quot.sound, Classical.choice]
+PROJECT_THM Fibres Reserve.Outer.products
+PROJECT_DECL Fibres Reserve.Outer.noConfusionType
+PROJECT_DECL Fibres Reserve.Outer.mk
+PROJECT_DECL Fibres Reserve.Outer.casesOn
+PROJECT_DECL Fibres Joint.prodC.eq_1
+PROJECT_DECL Fibres Reserve.prodFibre
+PROJECT_DECL Fibres Reserve.Outer.oneSum
+PROJECT_DECL Fibres Reserve.Outer.inputs
+PROJECT_DECL Fibres Reserve.Outer.sums
+PROJECT_DECL Fibres Reserve.Outer.free
+PROJECT_DECL Fibres Joint.sumC.eq_1
+PROJECT_DECL Fibres Reserve.Outer.recOn
+PROJECT_DECL Fibres Reserve.Outer.rec
+PROJECT_DECL Fibres Reserve.dataFrom
+PROJECT_DECL Fibres Reserve.Outer.functional
+PROJECT_DECL Fibres Reserve.Outer.closed
+PROJECT_DECL Fibres Reserve.fibre
+PROJECT_DECL Fibres Reserve.Outer
+PROJECT_DECL Fibres Reserve.Outer.apart
+PROJECT_DECL Fibres Reserve.sumFibre
+PROJECT_DECL Fibres Reserve.Outer.equivariant
+PROJECT_DECL Fibres Reserve.Outer.mk._flat_ctor
+PROJECT_DECL Fibres Reserve.Outer.noConfusion
+PROJECT_DECL Fibres Reserve.chain
+PROJECT_DECL Fibres Reserve.Outer.products
+PROJECT_AX OddPart OddPart.fixedProduct [propext, Quot.sound, Classical.choice]
+PROJECT_THM OddPart OddPart.fixedProduct
+PROJECT_AX OddPart OddPart.symmetricEdges [propext]
+PROJECT_THM OddPart OddPart.symmetricEdges
+PROJECT_AX OddPart OddPart.fixedSum [propext, Quot.sound, Classical.choice]
+PROJECT_THM OddPart OddPart.fixedSum
+PROJECT_AX OddPart OddPart.companion [propext, Quot.sound, Classical.choice]
+PROJECT_THM OddPart OddPart.companion
+PROJECT_AX OddPart OddPart.rootsOdd._proof_1 [propext, Quot.sound]
+PROJECT_THM OddPart OddPart.rootsOdd._proof_1
+PROJECT_AX OddPart OddPart.extend [propext, Quot.sound, Classical.choice]
+PROJECT_THM OddPart OddPart.extend
+PROJECT_AX OddPart OddPart.original [propext, Quot.sound, Classical.choice]
+PROJECT_THM OddPart OddPart.original
+PROJECT_AX OddPart OddPart.roots [propext]
+PROJECT_AX OddPart OddPart.paired [propext, Quot.sound, Classical.choice]
+PROJECT_AX OddPart OddPart.rootsOdd [propext, Classical.choice, Quot.sound]
+PROJECT_THM OddPart OddPart.rootsOdd
+PROJECT_DECL OddPart OddPart.fixedProduct
+PROJECT_DECL OddPart OddPart.symmetricEdges
+PROJECT_DECL OddPart OddPart.fixedSum
+PROJECT_DECL OddPart OddPart.companion
+PROJECT_DECL OddPart OddPart.rootsOdd._proof_1
+PROJECT_DECL OddPart OddPart.extend
+PROJECT_DECL OddPart OddPart.original
+PROJECT_DECL OddPart OddPart.roots
+PROJECT_DECL OddPart OddPart.paired
+PROJECT_DECL OddPart OddPart.rootsOdd
+PROJECT_AX Adjust Adjust.cell []
+PROJECT_AX Adjust Adjust.pick [propext, Quot.sound, Classical.choice]
+PROJECT_THM Adjust Adjust.pick
+PROJECT_AX Adjust Adjust.correction.eq_1 [propext, Quot.sound, Classical.choice]
+PROJECT_THM Adjust Adjust.correction.eq_1
+PROJECT_AX Adjust Adjust.margin._proof_1 [propext, Quot.sound, Classical.choice]
+PROJECT_THM Adjust Adjust.margin._proof_1
+PROJECT_AX Adjust Adjust.margin [propext, Quot.sound, Classical.choice]
+PROJECT_AX Adjust Adjust.margin_cell [propext, Quot.sound, Classical.choice]
+PROJECT_THM Adjust Adjust.margin_cell
+PROJECT_AX Adjust Adjust.build [propext, Quot.sound, Classical.choice]
+PROJECT_AX Adjust Adjust.cell.eq_1 []
+PROJECT_THM Adjust Adjust.cell.eq_1
+PROJECT_AX Adjust Adjust.build_value._proof_2 [propext, Quot.sound]
+PROJECT_THM Adjust Adjust.build_value._proof_2
+PROJECT_AX Adjust Adjust.realize [propext, Quot.sound, Classical.choice]
+PROJECT_THM Adjust Adjust.realize
+PROJECT_AX Adjust Adjust.path_value [propext, Quot.sound, Classical.choice]
+PROJECT_THM Adjust Adjust.path_value
+PROJECT_AX Adjust Adjust.path [propext, Quot.sound, Classical.choice]
+PROJECT_AX Adjust Adjust.build_value [propext, Quot.sound, Classical.choice]
+PROJECT_THM Adjust Adjust.build_value
+PROJECT_AX Adjust Adjust.correction [propext, Quot.sound, Classical.choice]
+PROJECT_AX Adjust Adjust.rect.eq_1 [propext, Quot.sound]
+PROJECT_THM Adjust Adjust.rect.eq_1
+PROJECT_AX Adjust Adjust.Table []
+PROJECT_AX Adjust Adjust.rect [propext, Quot.sound]
+PROJECT_AX Adjust Adjust.path.eq_1 [propext, Quot.sound, Classical.choice]
+PROJECT_THM Adjust Adjust.path.eq_1
+PROJECT_AX Adjust Adjust.realize_classes [propext, Quot.sound, Classical.choice]
+PROJECT_THM Adjust Adjust.realize_classes
+PROJECT_AX Adjust Adjust.correction_value [propext, Quot.sound, Classical.choice]
+PROJECT_THM Adjust Adjust.correction_value
+PROJECT_DECL Adjust Adjust.cell
+PROJECT_DECL Adjust Adjust.pick
+PROJECT_DECL Adjust Adjust.correction.eq_1
+PROJECT_DECL Adjust Adjust.margin._proof_1
+PROJECT_DECL Adjust Adjust.margin
+PROJECT_DECL Adjust Adjust.margin_cell
+PROJECT_DECL Adjust Adjust.build
+PROJECT_DECL Adjust Adjust.cell.eq_1
+PROJECT_DECL Adjust Adjust.build_value._proof_2
+PROJECT_DECL Adjust Adjust.realize
+PROJECT_DECL Adjust Adjust.path_value
+PROJECT_DECL Adjust Adjust.path
+PROJECT_DECL Adjust Adjust.build_value
+PROJECT_DECL Adjust Adjust.correction
+PROJECT_DECL Adjust Adjust.rect.eq_1
+PROJECT_DECL Adjust Adjust.Table
+PROJECT_DECL Adjust Adjust.rect
+PROJECT_DECL Adjust Adjust.path.eq_1
+PROJECT_DECL Adjust Adjust.realize_classes
+PROJECT_DECL Adjust Adjust.correction_value
+PROJECT_AX Return Return.noNeg [propext, Classical.choice, Quot.sound]
+PROJECT_THM Return Return.noNeg
+PROJECT_AX Return Return.V []
+PROJECT_AX Return Return.rankDirections [propext, Classical.choice, Quot.sound]
+PROJECT_THM Return Return.rankDirections
+PROJECT_AX Return Return.wedge.eq_1 [propext, Classical.choice, Quot.sound]
+PROJECT_THM Return Return.wedge.eq_1
+PROJECT_AX Return Return.rankSum [propext, Quot.sound, Classical.choice]
+PROJECT_THM Return Return.rankSum
+PROJECT_AX Return Return.wedge._proof_1 [propext]
+PROJECT_THM Return Return.wedge._proof_1
+PROJECT_AX Return Return.wedge [propext, Classical.choice, Quot.sound]
+PROJECT_AX Return Return.adjLine [propext, Quot.sound, Classical.choice]
+PROJECT_THM Return Return.adjLine
+PROJECT_AX Return Return.lineMat [propext, Quot.sound, Classical.choice]
+PROJECT_AX Return Return.rankProduct [propext, Quot.sound, Classical.choice]
+PROJECT_THM Return Return.rankProduct
+PROJECT_AX Return Return.question [propext, Classical.choice, Quot.sound]
+PROJECT_THM Return Return.question
+PROJECT_AX Return Return.lineMat.eq_1 [propext, Quot.sound, Classical.choice]
+PROJECT_THM Return Return.lineMat.eq_1
+PROJECT_DECL Return Return.noNeg
+PROJECT_DECL Return Return.V
+PROJECT_DECL Return Return.rankDirections
+PROJECT_DECL Return Return.wedge.eq_1
+PROJECT_DECL Return Return.rankSum
+PROJECT_DECL Return Return.wedge._proof_1
+PROJECT_DECL Return Return.wedge
+PROJECT_DECL Return Return.adjLine
+PROJECT_DECL Return Return.lineMat
+PROJECT_DECL Return Return.rankProduct
+PROJECT_DECL Return Return.question
+PROJECT_DECL Return Return.lineMat.eq_1
+NODE	Reserve.thresholds._proof_4
+EDGE	Reserve.thresholds._proof_4	Joint.touch
+EDGE	Reserve.thresholds._proof_4	Reserve.copies
+NODE	Joint.Expansion.middle
+EDGE	Joint.Expansion.middle	Joint.Expansion
+NODE	Reserve.Budget.gap
+EDGE	Reserve.Budget.gap	Reserve.Budget
+NODE	Reserve.innerRows
+NODE	Reserve.Budget.noConfusionType
+EDGE	Reserve.Budget.noConfusionType	Reserve.Budget
+EDGE	Reserve.Budget.noConfusionType	Reserve.damaged
+EDGE	Reserve.Budget.noConfusionType	Reserve.Budget.casesOn
+EDGE	Reserve.Budget.noConfusionType	Reserve.copies
+NODE	Joint.Expansion.mk._flat_ctor
+EDGE	Joint.Expansion.mk._flat_ctor	Joint.touch
+EDGE	Joint.Expansion.mk._flat_ctor	Joint.Expansion
+EDGE	Joint.Expansion.mk._flat_ctor	Joint.Expansion.mk
+NODE	Reserve.Budget.active
+EDGE	Reserve.Budget.active	Reserve.Budget
+NODE	Adjust.correction_value
+EDGE	Adjust.correction_value	Adjust.path
+EDGE	Adjust.correction_value	Adjust.cell
+EDGE	Adjust.correction_value	Adjust.Table
+EDGE	Adjust.correction_value	Adjust.path_value
+EDGE	Adjust.correction_value	Adjust.correction
+NODE	Joint.transversal._proof_1
+NODE	OddPart.companion
+EDGE	OddPart.companion	Joint.prodC
+EDGE	OddPart.companion	Joint.M
+EDGE	OddPart.companion	Joint.sumC
+NODE	Return.rankDirections
+EDGE	Return.rankDirections	Joint.scale_adj
+EDGE	Return.rankDirections	Return.V
+EDGE	Return.rankDirections	Return.adjLine
+EDGE	Return.rankDirections	Return.wedge
+EDGE	Return.rankDirections	Return.lineMat
+EDGE	Return.rankDirections	Return.wedge._proof_1
+EDGE	Return.rankDirections	Joint.M
+EDGE	Return.rankDirections	Joint.sumC
+NODE	Joint.DataOK.equivariant
+EDGE	Joint.DataOK.equivariant	Joint.DataOK
+EDGE	Joint.DataOK.equivariant	Joint.M
+NODE	OddPart.fixedProduct
+EDGE	OddPart.fixedProduct	OddPart.paired
+EDGE	OddPart.fixedProduct	Joint.M
+NODE	Adjust.path
+EDGE	Adjust.path	Adjust.rect
+EDGE	Adjust.path	Adjust.Table
+NODE	Joint.complete
+EDGE	Joint.complete	Joint.scale_adj
+EDGE	Joint.complete	Joint.scale_product
+EDGE	Joint.complete	Joint.DataOK.sums
+EDGE	Joint.complete	Joint.both
+EDGE	Joint.complete	Joint.Odd
+EDGE	Joint.complete	Joint.flipSide
+EDGE	Joint.complete	Joint.solves
+EDGE	Joint.complete	Joint.prodC
+EDGE	Joint.complete	Joint.Odd.onto
+EDGE	Joint.complete	Joint.total
+EDGE	Joint.complete	Joint.edges
+EDGE	Joint.complete	Joint.reverseEdge
+EDGE	Joint.complete	Joint.DataOK
+EDGE	Joint.complete	Joint.DataOK.products
+EDGE	Joint.complete	Joint.scaled
+EDGE	Joint.complete	Joint.pt
+EDGE	Joint.complete	Joint.M
+EDGE	Joint.complete	Joint.unique
+EDGE	Joint.complete	Joint.sumC
+NODE	Reserve.Outer.products
+EDGE	Reserve.Outer.products	Joint.prodC
+EDGE	Reserve.Outer.products	Reserve.Outer
+EDGE	Reserve.Outer.products	Reserve.fibre
+EDGE	Reserve.Outer.products	Joint.M
+NODE	HallMarriageTheorem.hall_cond_of_erase._proof_4
+NODE	Adjust.margin
+EDGE	Adjust.margin	Adjust.margin._proof_1
+EDGE	Adjust.margin	Adjust.Table
+NODE	Joint.Expansion.casesOn
+EDGE	Joint.Expansion.casesOn	Joint.touch
+EDGE	Joint.Expansion.casesOn	Joint.Expansion
+EDGE	Joint.Expansion.casesOn	Joint.Expansion.rec
+EDGE	Joint.Expansion.casesOn	Joint.Expansion.mk
+NODE	Joint.cycle._proof_7
+NODE	OddPart.original
+EDGE	OddPart.original	Joint.both
+EDGE	OddPart.original	OddPart.paired
+EDGE	OddPart.original	Reserve.Budget
+EDGE	OddPart.original	Joint.solves
+EDGE	OddPart.original	Simultaneous.HasBoth
+EDGE	OddPart.original	OddPart.roots
+EDGE	OddPart.original	Reserve.Tests
+EDGE	OddPart.original	Reserve.Outer
+EDGE	OddPart.original	Joint.edges
+EDGE	OddPart.original	Reserve.fibre
+EDGE	OddPart.original	Joint.M
+EDGE	OddPart.original	OddPart.extend
+EDGE	OddPart.original	Joint.sumC
+NODE	HallMarriageTheorem.hall_hard_inductive
+EDGE	HallMarriageTheorem.hall_hard_inductive	HallMarriageTheorem.hall_hard_inductive_step_B
+EDGE	HallMarriageTheorem.hall_hard_inductive	HallMarriageTheorem.hall_hard_inductive_step_A
+NODE	Reserve.Tests.mk._flat_ctor
+EDGE	Reserve.Tests.mk._flat_ctor	Reserve.innerRows
+EDGE	Reserve.Tests.mk._flat_ctor	Reserve.Tests.mk
+EDGE	Reserve.Tests.mk._flat_ctor	Joint.touch
+EDGE	Reserve.Tests.mk._flat_ctor	Reserve.Tests
+NODE	Reserve.Budget.sub
+EDGE	Reserve.Budget.sub	Reserve.Budget
+NODE	Joint.scale_adj
+EDGE	Joint.scale_adj	Joint.M
+NODE	Reserve.Budget.recOn
+EDGE	Reserve.Budget.recOn	Reserve.Budget
+EDGE	Reserve.Budget.recOn	Reserve.damaged
+EDGE	Reserve.Budget.recOn	Reserve.copies
+EDGE	Reserve.Budget.recOn	Reserve.Budget.rec
+EDGE	Reserve.Budget.recOn	Reserve.Budget.mk
+NODE	HallMarriageTheorem.hall_cond_of_erase._proof_1
+NODE	Adjust.realize_classes
+EDGE	Adjust.realize_classes	Adjust.margin
+EDGE	Adjust.realize_classes	Adjust.realize
+EDGE	Adjust.realize_classes	Adjust.Table
+NODE	Reserve.Tests.mk
+EDGE	Reserve.Tests.mk	Reserve.innerRows
+EDGE	Reserve.Tests.mk	Reserve.Tests.mk
+EDGE	Reserve.Tests.mk	Joint.touch
+EDGE	Reserve.Tests.mk	Reserve.Tests
+NODE	HallMarriageTheorem.hall_cond_of_erase._proof_3
+NODE	OddPart.symmetricEdges
+EDGE	OddPart.symmetricEdges	Joint.flipSide
+EDGE	OddPart.symmetricEdges	Joint.edges
+EDGE	OddPart.symmetricEdges	Joint.pt
+EDGE	OddPart.symmetricEdges	Joint.M
+NODE	Joint.scale_product
+EDGE	Joint.scale_product	Joint.M
+NODE	Joint.cycle
+EDGE	Joint.cycle	Joint.cycle._proof_7
+EDGE	Joint.cycle	Joint.cycle._proof_1
+EDGE	Joint.cycle	Joint.cycle._proof_4
+NODE	Joint.DataOK.sums
+EDGE	Joint.DataOK.sums	Joint.DataOK
+EDGE	Joint.DataOK.sums	Joint.M
+EDGE	Joint.DataOK.sums	Joint.sumC
+NODE	Adjust.rect
+EDGE	Adjust.rect	Adjust.cell
+EDGE	Adjust.rect	Adjust.Table
+NODE	Joint.both
+EDGE	Joint.both	Joint.pt
+EDGE	Joint.both	Joint.M
+NODE	Reserve.thresholds._proof_3
+EDGE	Reserve.thresholds._proof_3	Joint.touch
+EDGE	Reserve.thresholds._proof_3	Reserve.copies
+NODE	Return.noNeg
+EDGE	Return.noNeg	Joint.M
+NODE	Return.wedge.eq_1
+EDGE	Return.wedge.eq_1	Return.V
+EDGE	Return.wedge.eq_1	Return.wedge
+EDGE	Return.wedge.eq_1	Return.wedge._proof_1
+NODE	Joint.transversal
+EDGE	Joint.transversal	Joint.Expansion.middle
+EDGE	Joint.transversal	Joint.transversal._proof_1
+EDGE	Joint.transversal	Finset.all_card_le_biUnion_card_iff_existsInjective'
+EDGE	Joint.transversal	Joint.touch
+EDGE	Joint.transversal	Joint.Expansion
+EDGE	Joint.transversal	Joint.Expansion.size
+EDGE	Joint.transversal	Joint.Expansion.left
+EDGE	Joint.transversal	Joint.Expansion.right
+NODE	Joint.member
+EDGE	Joint.member	Joint.Odd.one
+EDGE	Joint.member	Joint.Odd
+NODE	Joint.DataOK.mk._flat_ctor
+EDGE	Joint.DataOK.mk._flat_ctor	Joint.both
+EDGE	Joint.DataOK.mk._flat_ctor	Joint.prodC
+EDGE	Joint.DataOK.mk._flat_ctor	Joint.DataOK
+EDGE	Joint.DataOK.mk._flat_ctor	Joint.DataOK.mk
+EDGE	Joint.DataOK.mk._flat_ctor	Joint.M
+EDGE	Joint.DataOK.mk._flat_ctor	Joint.sumC
+NODE	Joint.Odd.noConfusionType
+EDGE	Joint.Odd.noConfusionType	Joint.Odd
+EDGE	Joint.Odd.noConfusionType	Joint.Odd.casesOn
+NODE	Reserve.Outer.mk._flat_ctor
+EDGE	Reserve.Outer.mk._flat_ctor	Joint.prodC
+EDGE	Reserve.Outer.mk._flat_ctor	Reserve.Outer
+EDGE	Reserve.Outer.mk._flat_ctor	Reserve.fibre
+EDGE	Reserve.Outer.mk._flat_ctor	Reserve.Outer.mk
+EDGE	Reserve.Outer.mk._flat_ctor	Joint.M
+EDGE	Reserve.Outer.mk._flat_ctor	Joint.sumC
+NODE	Reserve.Budget.noConfusion
+EDGE	Reserve.Budget.noConfusion	Reserve.Budget.noConfusionType
+EDGE	Reserve.Budget.noConfusion	Reserve.Budget
+EDGE	Reserve.Budget.noConfusion	Reserve.damaged
+EDGE	Reserve.Budget.noConfusion	Reserve.Budget.casesOn
+EDGE	Reserve.Budget.noConfusion	Reserve.copies
+NODE	Reserve.Budget.mk._flat_ctor
+EDGE	Reserve.Budget.mk._flat_ctor	Reserve.Budget
+EDGE	Reserve.Budget.mk._flat_ctor	Reserve.damaged
+EDGE	Reserve.Budget.mk._flat_ctor	Reserve.copies
+EDGE	Reserve.Budget.mk._flat_ctor	Reserve.Budget.mk
+NODE	Joint.Odd.one
+EDGE	Joint.Odd.one	Joint.Odd
+NODE	Joint.Expansion.noConfusion
+EDGE	Joint.Expansion.noConfusion	Joint.Expansion.casesOn
+EDGE	Joint.Expansion.noConfusion	Joint.touch
+EDGE	Joint.Expansion.noConfusion	Joint.Expansion
+EDGE	Joint.Expansion.noConfusion	Joint.Expansion.noConfusionType
+NODE	Joint.Odd
+EDGE	Joint.Odd	Joint.Odd.mk
+NODE	OddPart.paired
+EDGE	OddPart.paired	Joint.M
+NODE	Joint.Odd.recOn
+EDGE	Joint.Odd.recOn	Joint.Odd
+EDGE	Joint.Odd.recOn	Joint.Odd.rec
+EDGE	Joint.Odd.recOn	Joint.Odd.mk
+NODE	Finset.all_card_le_biUnion_card_iff_existsInjective'
+EDGE	Finset.all_card_le_biUnion_card_iff_existsInjective'	HallMarriageTheorem.hall_hard_inductive
+NODE	Joint.touch
+NODE	Return.question
+EDGE	Return.question	Simultaneous.HasBoth
+EDGE	Return.question	Joint.M
+NODE	Adjust.cell
+EDGE	Adjust.cell	Adjust.Table
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_7
+NODE	Adjust.margin._proof_1
+EDGE	Adjust.margin._proof_1	Adjust.Table
+NODE	Adjust.build_value._proof_2
+NODE	Joint.flipSide
+NODE	Reserve.Budget
+EDGE	Reserve.Budget	Reserve.Budget.mk
+NODE	Return.V
+NODE	Joint.cycle._proof_3
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_8
+NODE	Joint.Expansion
+EDGE	Joint.Expansion	Joint.Expansion.mk
+NODE	Return.adjLine
+EDGE	Return.adjLine	Return.V
+EDGE	Return.adjLine	Return.lineMat
+EDGE	Return.adjLine	Return.wedge._proof_1
+EDGE	Return.adjLine	Joint.M
+NODE	Return.lineMat.eq_1
+EDGE	Return.lineMat.eq_1	Return.V
+EDGE	Return.lineMat.eq_1	Return.lineMat
+EDGE	Return.lineMat.eq_1	Return.wedge._proof_1
+EDGE	Return.lineMat.eq_1	Joint.M
+NODE	HallMarriageTheorem.hall_cond_of_restrict
+NODE	Joint.DataOK.rec
+EDGE	Joint.DataOK.rec	Joint.both
+EDGE	Joint.DataOK.rec	Joint.prodC
+EDGE	Joint.DataOK.rec	Joint.DataOK
+EDGE	Joint.DataOK.rec	Joint.DataOK.mk
+EDGE	Joint.DataOK.rec	Joint.M
+EDGE	Joint.DataOK.rec	Joint.sumC
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_12
+NODE	Joint.solves
+EDGE	Joint.solves	Joint.M
+NODE	Reserve.chain
+EDGE	Reserve.chain	Joint.scale_adj
+EDGE	Reserve.chain	Joint.Odd
+EDGE	Reserve.chain	Joint.Odd.times
+EDGE	Reserve.chain	Reserve.fibre
+EDGE	Reserve.chain	Joint.M
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_9
+NODE	Joint.DataOK.recOn
+EDGE	Joint.DataOK.recOn	Joint.both
+EDGE	Joint.DataOK.recOn	Joint.DataOK.rec
+EDGE	Joint.DataOK.recOn	Joint.prodC
+EDGE	Joint.DataOK.recOn	Joint.DataOK
+EDGE	Joint.DataOK.recOn	Joint.DataOK.mk
+EDGE	Joint.DataOK.recOn	Joint.M
+EDGE	Joint.DataOK.recOn	Joint.sumC
+NODE	Joint.Odd.times
+EDGE	Joint.Odd.times	Joint.Odd
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_3
+NODE	Adjust.realize
+EDGE	Adjust.realize	Adjust.margin
+EDGE	Adjust.realize	Adjust.cell
+EDGE	Adjust.realize	Adjust.pick
+EDGE	Adjust.realize	Adjust.build_value
+EDGE	Adjust.realize	Adjust.Table
+EDGE	Adjust.realize	Adjust.build
+EDGE	Adjust.realize	Adjust.margin_cell
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_10
+NODE	Return.wedge
+EDGE	Return.wedge	Return.V
+EDGE	Return.wedge	Return.wedge._proof_1
+NODE	Reserve.localBound
+EDGE	Reserve.localBound	Reserve.innerRows
+EDGE	Reserve.localBound	Reserve.Budget.active
+EDGE	Reserve.localBound	Reserve.Budget.sub
+EDGE	Reserve.localBound	Reserve.Budget
+EDGE	Reserve.localBound	Reserve.Tests.unique
+EDGE	Reserve.localBound	Reserve.localBound._proof_1
+EDGE	Reserve.localBound	Reserve.Tests
+EDGE	Reserve.localBound	Reserve.copies
+EDGE	Reserve.localBound	Reserve.Tests.spread
+EDGE	Reserve.localBound	Reserve.Tests.cover
+EDGE	Reserve.localBound	Reserve.Tests.anchor
+NODE	Joint.Expansion.noConfusionType
+EDGE	Joint.Expansion.noConfusionType	Joint.Expansion.casesOn
+EDGE	Joint.Expansion.noConfusionType	Joint.touch
+EDGE	Joint.Expansion.noConfusionType	Joint.Expansion
+NODE	Reserve.Tests.unique
+EDGE	Reserve.Tests.unique	Reserve.Tests
+NODE	Simultaneous.HasBoth
+NODE	Return.rankSum
+EDGE	Return.rankSum	Joint.scale_adj
+EDGE	Return.rankSum	Return.V
+EDGE	Return.rankSum	Return.adjLine
+EDGE	Return.rankSum	Return.wedge
+EDGE	Return.rankSum	Return.lineMat
+EDGE	Return.rankSum	Joint.sumC.eq_1
+EDGE	Return.rankSum	Return.wedge._proof_1
+EDGE	Return.rankSum	Joint.M
+EDGE	Return.rankSum	Joint.sumC
+NODE	Joint.DataOK.noConfusion
+EDGE	Joint.DataOK.noConfusion	Joint.both
+EDGE	Joint.DataOK.noConfusion	Joint.DataOK.noConfusionType
+EDGE	Joint.DataOK.noConfusion	Joint.prodC
+EDGE	Joint.DataOK.noConfusion	Joint.DataOK
+EDGE	Joint.DataOK.noConfusion	Joint.DataOK.casesOn
+EDGE	Joint.DataOK.noConfusion	Joint.M
+EDGE	Joint.DataOK.noConfusion	Joint.sumC
+NODE	Reserve.Outer.rec
+EDGE	Reserve.Outer.rec	Joint.prodC
+EDGE	Reserve.Outer.rec	Reserve.Outer
+EDGE	Reserve.Outer.rec	Reserve.fibre
+EDGE	Reserve.Outer.rec	Reserve.Outer.mk
+EDGE	Reserve.Outer.rec	Joint.M
+EDGE	Reserve.Outer.rec	Joint.sumC
+NODE	Reserve.Outer.noConfusionType
+EDGE	Reserve.Outer.noConfusionType	Joint.prodC
+EDGE	Reserve.Outer.noConfusionType	Reserve.Outer
+EDGE	Reserve.Outer.noConfusionType	Reserve.Outer.casesOn
+EDGE	Reserve.Outer.noConfusionType	Reserve.fibre
+EDGE	Reserve.Outer.noConfusionType	Joint.M
+EDGE	Reserve.Outer.noConfusionType	Joint.sumC
+NODE	HallMarriageTheorem.hall_hard_inductive_step_B._proof_2
+NODE	Joint.cycle._proof_1
+NODE	Joint.Odd.rec
+EDGE	Joint.Odd.rec	Joint.Odd
+EDGE	Joint.Odd.rec	Joint.Odd.mk
+NODE	Adjust.pick
+NODE	Adjust.rect.eq_1
+EDGE	Adjust.rect.eq_1	Adjust.rect
+EDGE	Adjust.rect.eq_1	Adjust.cell
+EDGE	Adjust.rect.eq_1	Adjust.Table
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_1
+NODE	Joint.Expansion.size
+EDGE	Joint.Expansion.size	Joint.Expansion
+NODE	Reserve.damaged
+NODE	Reserve.Budget.casesOn
+EDGE	Reserve.Budget.casesOn	Reserve.Budget
+EDGE	Reserve.Budget.casesOn	Reserve.damaged
+EDGE	Reserve.Budget.casesOn	Reserve.copies
+EDGE	Reserve.Budget.casesOn	Reserve.Budget.rec
+EDGE	Reserve.Budget.casesOn	Reserve.Budget.mk
+NODE	Reserve.Outer.recOn
+EDGE	Reserve.Outer.recOn	Reserve.Outer.rec
+EDGE	Reserve.Outer.recOn	Joint.prodC
+EDGE	Reserve.Outer.recOn	Reserve.Outer
+EDGE	Reserve.Outer.recOn	Reserve.fibre
+EDGE	Reserve.Outer.recOn	Reserve.Outer.mk
+EDGE	Reserve.Outer.recOn	Joint.M
+EDGE	Reserve.Outer.recOn	Joint.sumC
+NODE	Reserve.dataFrom
+EDGE	Reserve.dataFrom	Reserve.Outer.products
+EDGE	Reserve.dataFrom	Joint.both
+EDGE	Reserve.dataFrom	Joint.Odd
+EDGE	Reserve.dataFrom	Reserve.chain
+EDGE	Reserve.dataFrom	Reserve.Outer.inputs
+EDGE	Reserve.dataFrom	Reserve.Outer.sums
+EDGE	Reserve.dataFrom	Reserve.Outer.closed
+EDGE	Reserve.dataFrom	Joint.prodC
+EDGE	Reserve.dataFrom	Reserve.Outer.equivariant
+EDGE	Reserve.dataFrom	Reserve.Outer
+EDGE	Reserve.dataFrom	Joint.DataOK
+EDGE	Reserve.dataFrom	Reserve.fibre
+EDGE	Reserve.dataFrom	Joint.DataOK.mk
+EDGE	Reserve.dataFrom	Reserve.Outer.free
+EDGE	Reserve.dataFrom	Reserve.copies
+EDGE	Reserve.dataFrom	Reserve.Outer.functional
+EDGE	Reserve.dataFrom	Reserve.Outer.oneSum
+EDGE	Reserve.dataFrom	Reserve.prodFibre
+EDGE	Reserve.dataFrom	Joint.M
+EDGE	Reserve.dataFrom	Joint.sumC
+EDGE	Reserve.dataFrom	Reserve.Outer.apart
+EDGE	Reserve.dataFrom	Reserve.sumFibre
+NODE	Adjust.path.eq_1
+EDGE	Adjust.path.eq_1	Adjust.path
+EDGE	Adjust.path.eq_1	Adjust.rect
+EDGE	Adjust.path.eq_1	Adjust.Table
+NODE	Return.lineMat
+EDGE	Return.lineMat	Return.V
+EDGE	Return.lineMat	Return.wedge._proof_1
+EDGE	Return.lineMat	Joint.M
+NODE	Reserve.Outer.inputs
+EDGE	Reserve.Outer.inputs	Reserve.Outer
+EDGE	Reserve.Outer.inputs	Joint.M
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_2
+NODE	HallMarriageTheorem.hall_hard_inductive_step_B._proof_3
+NODE	Adjust.correction.eq_1
+EDGE	Adjust.correction.eq_1	Adjust.path
+EDGE	Adjust.correction.eq_1	Adjust.Table
+EDGE	Adjust.correction.eq_1	Adjust.correction
+NODE	Reserve.localBound._proof_1
+EDGE	Reserve.localBound._proof_1	Reserve.innerRows
+EDGE	Reserve.localBound._proof_1	Reserve.copies
+NODE	Joint.DataOK.noConfusionType
+EDGE	Joint.DataOK.noConfusionType	Joint.both
+EDGE	Joint.DataOK.noConfusionType	Joint.prodC
+EDGE	Joint.DataOK.noConfusionType	Joint.DataOK
+EDGE	Joint.DataOK.noConfusionType	Joint.DataOK.casesOn
+EDGE	Joint.DataOK.noConfusionType	Joint.M
+EDGE	Joint.DataOK.noConfusionType	Joint.sumC
+NODE	Joint.DataOK.apart
+EDGE	Joint.DataOK.apart	Joint.DataOK
+EDGE	Joint.DataOK.apart	Joint.M
+NODE	Joint.DataOK.real
+EDGE	Joint.DataOK.real	Joint.both
+EDGE	Joint.DataOK.real	Joint.DataOK
+EDGE	Joint.DataOK.real	Joint.M
+EDGE	Joint.DataOK.real	Joint.sumC
+NODE	OddPart.roots
+NODE	HallMarriageTheorem.hall_cond_of_erase._proof_5
+NODE	Reserve.thresholds
+EDGE	Reserve.thresholds	Reserve.thresholds._proof_4
+EDGE	Reserve.thresholds	Reserve.Budget.gap
+EDGE	Reserve.thresholds	Reserve.thresholds._proof_3
+EDGE	Reserve.thresholds	Joint.touch
+EDGE	Reserve.thresholds	Reserve.Budget
+EDGE	Reserve.thresholds	Joint.Expansion
+EDGE	Reserve.thresholds	Reserve.localBound
+EDGE	Reserve.thresholds	Reserve.survive
+EDGE	Reserve.thresholds	Reserve.Tests
+EDGE	Reserve.thresholds	Reserve.Budget.size
+EDGE	Reserve.thresholds	Reserve.copies
+EDGE	Reserve.thresholds	Reserve.Budget.endCap
+EDGE	Reserve.thresholds	Joint.Expansion.mk
+EDGE	Reserve.thresholds	Reserve.thresholds._proof_2
+EDGE	Reserve.thresholds	Reserve.Budget.pay
+EDGE	Reserve.thresholds	Reserve.thresholds._proof_1
+NODE	Reserve.Outer.sums
+EDGE	Reserve.Outer.sums	Reserve.Outer
+EDGE	Reserve.Outer.sums	Reserve.fibre
+EDGE	Reserve.Outer.sums	Joint.M
+EDGE	Reserve.Outer.sums	Joint.sumC
+NODE	Reserve.Tests.casesOn
+EDGE	Reserve.Tests.casesOn	Reserve.innerRows
+EDGE	Reserve.Tests.casesOn	Reserve.Tests.mk
+EDGE	Reserve.Tests.casesOn	Joint.touch
+EDGE	Reserve.Tests.casesOn	Reserve.Tests
+EDGE	Reserve.Tests.casesOn	Reserve.Tests.rec
+NODE	Reserve.Outer.closed
+EDGE	Reserve.Outer.closed	Reserve.Outer
+EDGE	Reserve.Outer.closed	Joint.M
+NODE	Joint.prodC
+EDGE	Joint.prodC	Joint.M
+NODE	Joint.Odd.onto
+EDGE	Joint.Odd.onto	Joint.Odd
+NODE	Joint.Expansion.left
+EDGE	Joint.Expansion.left	Joint.Expansion
+NODE	Reserve.survive
+EDGE	Reserve.survive	Joint.touch
+EDGE	Reserve.survive	Reserve.Budget
+EDGE	Reserve.survive	Reserve.damaged
+EDGE	Reserve.survive	Reserve.Tests
+EDGE	Reserve.survive	Reserve.Budget.lossCap
+EDGE	Reserve.survive	Reserve.Tests.sample
+EDGE	Reserve.survive	Reserve.copies
+NODE	Reserve.Tests
+EDGE	Reserve.Tests	Reserve.Tests.mk
+NODE	Joint.Odd.noConfusion
+EDGE	Joint.Odd.noConfusion	Joint.Odd.noConfusionType
+EDGE	Joint.Odd.noConfusion	Joint.Odd
+EDGE	Joint.Odd.noConfusion	Joint.Odd.casesOn
+NODE	OddPart.fixedSum
+EDGE	OddPart.fixedSum	OddPart.paired
+EDGE	OddPart.fixedSum	Joint.M
+NODE	Reserve.Outer.equivariant
+EDGE	Reserve.Outer.equivariant	Reserve.Outer
+EDGE	Reserve.Outer.equivariant	Joint.M
+NODE	Joint.cycle._proof_4
+NODE	Joint.Expansion.rec
+EDGE	Joint.Expansion.rec	Joint.touch
+EDGE	Joint.Expansion.rec	Joint.Expansion
+EDGE	Joint.Expansion.rec	Joint.Expansion.mk
+NODE	Joint.cycle._proof_6
+NODE	Reserve.allocate
+EDGE	Reserve.allocate	Joint.transversal
+EDGE	Reserve.allocate	Reserve.Budget
+EDGE	Reserve.allocate	Reserve.thresholds
+EDGE	Reserve.allocate	Reserve.Tests
+EDGE	Reserve.allocate	Reserve.copies
+NODE	Joint.total
+EDGE	Joint.total	Joint.member
+EDGE	Joint.total	Joint.Odd
+EDGE	Joint.total	Joint.flipSide
+EDGE	Joint.total	Joint.edges
+EDGE	Joint.total	Joint.DataOK.inputs
+EDGE	Joint.total	Joint.DataOK
+EDGE	Joint.total	Joint.mult_onto
+EDGE	Joint.total	Joint.pt
+EDGE	Joint.total	Joint.M
+EDGE	Joint.total	Joint.pt.eq_1
+NODE	HallMarriageTheorem.hall_hard_inductive_step_B
+EDGE	HallMarriageTheorem.hall_hard_inductive_step_B	HallMarriageTheorem.hall_cond_of_restrict
+EDGE	HallMarriageTheorem.hall_hard_inductive_step_B	HallMarriageTheorem.hall_hard_inductive_step_B._proof_2
+EDGE	HallMarriageTheorem.hall_hard_inductive_step_B	HallMarriageTheorem.hall_cond_of_compl
+EDGE	HallMarriageTheorem.hall_hard_inductive_step_B	HallMarriageTheorem.hall_hard_inductive_step_B._proof_1
+NODE	Joint.Odd.casesOn
+EDGE	Joint.Odd.casesOn	Joint.Odd
+EDGE	Joint.Odd.casesOn	Joint.Odd.rec
+EDGE	Joint.Odd.casesOn	Joint.Odd.mk
+NODE	Reserve.Budget.lossCap
+EDGE	Reserve.Budget.lossCap	Reserve.Budget
+EDGE	Reserve.Budget.lossCap	Reserve.damaged
+NODE	Reserve.Outer
+EDGE	Reserve.Outer	Reserve.Outer.mk
+EDGE	Reserve.Outer	Joint.M
+NODE	Reserve.Budget.size
+EDGE	Reserve.Budget.size	Reserve.Budget
+NODE	Joint.DataOK.closed
+EDGE	Joint.DataOK.closed	Joint.DataOK
+EDGE	Joint.DataOK.closed	Joint.M
+NODE	Adjust.build_value
+EDGE	Adjust.build_value	Adjust.correction_value
+EDGE	Adjust.build_value	Adjust.cell
+EDGE	Adjust.build_value	Adjust.build_value._proof_2
+EDGE	Adjust.build_value	Adjust.Table
+EDGE	Adjust.build_value	Adjust.build
+EDGE	Adjust.build_value	Adjust.correction
+NODE	OddPart.rootsOdd._proof_1
+NODE	Joint.edges
+EDGE	Joint.edges	Joint.flipSide
+EDGE	Joint.edges	Joint.pt
+EDGE	Joint.edges	Joint.M
+NODE	Reserve.Outer.casesOn
+EDGE	Reserve.Outer.casesOn	Reserve.Outer.rec
+EDGE	Reserve.Outer.casesOn	Joint.prodC
+EDGE	Reserve.Outer.casesOn	Reserve.Outer
+EDGE	Reserve.Outer.casesOn	Reserve.fibre
+EDGE	Reserve.Outer.casesOn	Reserve.Outer.mk
+EDGE	Reserve.Outer.casesOn	Joint.M
+EDGE	Reserve.Outer.casesOn	Joint.sumC
+NODE	Joint.DataOK.inputs
+EDGE	Joint.DataOK.inputs	Joint.DataOK
+EDGE	Joint.DataOK.inputs	Joint.M
+NODE	Joint.reverseEdge
+EDGE	Joint.reverseEdge	Joint.flipSide
+EDGE	Joint.reverseEdge	Joint.DataOK.closed
+EDGE	Joint.reverseEdge	Joint.edges
+EDGE	Joint.reverseEdge	Joint.DataOK
+EDGE	Joint.reverseEdge	Joint.pt
+EDGE	Joint.reverseEdge	Joint.M
+NODE	Joint.prodC.eq_1
+EDGE	Joint.prodC.eq_1	Joint.prodC
+EDGE	Joint.prodC.eq_1	Joint.M
+NODE	Joint.DataOK
+EDGE	Joint.DataOK	Joint.DataOK.mk
+EDGE	Joint.DataOK	Joint.M
+NODE	Reserve.fibre
+EDGE	Reserve.fibre	Joint.M
+NODE	Joint.DataOK.mk
+EDGE	Joint.DataOK.mk	Joint.both
+EDGE	Joint.DataOK.mk	Joint.prodC
+EDGE	Joint.DataOK.mk	Joint.DataOK
+EDGE	Joint.DataOK.mk	Joint.DataOK.mk
+EDGE	Joint.DataOK.mk	Joint.M
+EDGE	Joint.DataOK.mk	Joint.sumC
+NODE	HallMarriageTheorem.hall_cond_of_erase._proof_2
+NODE	Reserve.Tests.noConfusion
+EDGE	Reserve.Tests.noConfusion	Reserve.innerRows
+EDGE	Reserve.Tests.noConfusion	Joint.touch
+EDGE	Reserve.Tests.noConfusion	Reserve.Tests.casesOn
+EDGE	Reserve.Tests.noConfusion	Reserve.Tests
+EDGE	Reserve.Tests.noConfusion	Reserve.Tests.noConfusionType
+NODE	Reserve.Outer.free
+EDGE	Reserve.Outer.free	Reserve.Outer
+EDGE	Reserve.Outer.free	Joint.M
+NODE	Joint.Expansion.recOn
+EDGE	Joint.Expansion.recOn	Joint.touch
+EDGE	Joint.Expansion.recOn	Joint.Expansion
+EDGE	Joint.Expansion.recOn	Joint.Expansion.rec
+EDGE	Joint.Expansion.recOn	Joint.Expansion.mk
+NODE	Reserve.Tests.sample
+EDGE	Reserve.Tests.sample	Joint.touch
+EDGE	Reserve.Tests.sample	Reserve.Tests
+NODE	Reserve.Outer.mk
+EDGE	Reserve.Outer.mk	Joint.prodC
+EDGE	Reserve.Outer.mk	Reserve.Outer
+EDGE	Reserve.Outer.mk	Reserve.fibre
+EDGE	Reserve.Outer.mk	Reserve.Outer.mk
+EDGE	Reserve.Outer.mk	Joint.M
+EDGE	Reserve.Outer.mk	Joint.sumC
+NODE	Joint.Odd.inj
+EDGE	Joint.Odd.inj	Joint.Odd
+NODE	Joint.cycle._proof_5
+NODE	Reserve.copies
+NODE	Joint.Expansion.right
+EDGE	Joint.Expansion.right	Joint.touch
+EDGE	Joint.Expansion.right	Joint.Expansion
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_4
+NODE	Reserve.Budget.rec
+EDGE	Reserve.Budget.rec	Reserve.Budget
+EDGE	Reserve.Budget.rec	Reserve.damaged
+EDGE	Reserve.Budget.rec	Reserve.copies
+EDGE	Reserve.Budget.rec	Reserve.Budget.mk
+NODE	Joint.DataOK.functional
+EDGE	Joint.DataOK.functional	Joint.DataOK
+EDGE	Joint.DataOK.functional	Joint.M
+NODE	Reserve.Outer.functional
+EDGE	Reserve.Outer.functional	Reserve.Outer
+EDGE	Reserve.Outer.functional	Joint.M
+NODE	Adjust.Table
+NODE	Joint.mult_onto
+EDGE	Joint.mult_onto	Joint.Odd
+EDGE	Joint.mult_onto	Joint.Odd.times
+EDGE	Joint.mult_onto	Joint.Odd.nz
+NODE	Joint.DataOK.products
+EDGE	Joint.DataOK.products	Joint.both
+EDGE	Joint.DataOK.products	Joint.prodC
+EDGE	Joint.DataOK.products	Joint.DataOK
+EDGE	Joint.DataOK.products	Joint.M
+NODE	Joint.cycle._proof_2
+NODE	HallMarriageTheorem.hall_hard_inductive_step_A
+EDGE	HallMarriageTheorem.hall_hard_inductive_step_A	HallMarriageTheorem.hall_cond_of_erase
+NODE	Joint.sumC.eq_1
+EDGE	Joint.sumC.eq_1	Joint.M
+EDGE	Joint.sumC.eq_1	Joint.sumC
+NODE	Return.wedge._proof_1
+NODE	Joint.Odd.nz
+EDGE	Joint.Odd.nz	Joint.Odd
+NODE	Reserve.Outer.oneSum
+EDGE	Reserve.Outer.oneSum	Reserve.Outer
+EDGE	Reserve.Outer.oneSum	Reserve.fibre
+EDGE	Reserve.Outer.oneSum	Joint.M
+NODE	Reserve.Tests.rec
+EDGE	Reserve.Tests.rec	Reserve.innerRows
+EDGE	Reserve.Tests.rec	Reserve.Tests.mk
+EDGE	Reserve.Tests.rec	Joint.touch
+EDGE	Reserve.Tests.rec	Reserve.Tests
+NODE	Joint.DataOK.casesOn
+EDGE	Joint.DataOK.casesOn	Joint.both
+EDGE	Joint.DataOK.casesOn	Joint.DataOK.rec
+EDGE	Joint.DataOK.casesOn	Joint.prodC
+EDGE	Joint.DataOK.casesOn	Joint.DataOK
+EDGE	Joint.DataOK.casesOn	Joint.DataOK.mk
+EDGE	Joint.DataOK.casesOn	Joint.M
+EDGE	Joint.DataOK.casesOn	Joint.sumC
+NODE	Joint.Odd.mk._flat_ctor
+EDGE	Joint.Odd.mk._flat_ctor	Joint.Odd
+EDGE	Joint.Odd.mk._flat_ctor	Joint.Odd.mk
+NODE	OddPart.rootsOdd
+EDGE	OddPart.rootsOdd	Joint.Odd
+EDGE	OddPart.rootsOdd	OddPart.roots
+EDGE	OddPart.rootsOdd	OddPart.rootsOdd._proof_1
+EDGE	OddPart.rootsOdd	Joint.Odd.mk
+NODE	Reserve.Tests.spread
+EDGE	Reserve.Tests.spread	Reserve.innerRows
+EDGE	Reserve.Tests.spread	Reserve.Tests
+NODE	Reserve.Tests.recOn
+EDGE	Reserve.Tests.recOn	Reserve.innerRows
+EDGE	Reserve.Tests.recOn	Reserve.Tests.mk
+EDGE	Reserve.Tests.recOn	Joint.touch
+EDGE	Reserve.Tests.recOn	Reserve.Tests
+EDGE	Reserve.Tests.recOn	Reserve.Tests.rec
+NODE	HallMarriageTheorem.hall_cond_of_compl
+EDGE	HallMarriageTheorem.hall_cond_of_compl	HallMarriageTheorem.hall_cond_of_compl._proof_7
+EDGE	HallMarriageTheorem.hall_cond_of_compl	HallMarriageTheorem.hall_cond_of_compl._proof_8
+EDGE	HallMarriageTheorem.hall_cond_of_compl	HallMarriageTheorem.hall_cond_of_compl._proof_12
+EDGE	HallMarriageTheorem.hall_cond_of_compl	HallMarriageTheorem.hall_cond_of_compl._proof_9
+EDGE	HallMarriageTheorem.hall_cond_of_compl	HallMarriageTheorem.hall_cond_of_compl._proof_3
+EDGE	HallMarriageTheorem.hall_cond_of_compl	HallMarriageTheorem.hall_cond_of_compl._proof_10
+EDGE	HallMarriageTheorem.hall_cond_of_compl	HallMarriageTheorem.hall_cond_of_compl._proof_1
+EDGE	HallMarriageTheorem.hall_cond_of_compl	HallMarriageTheorem.hall_cond_of_compl._proof_2
+EDGE	HallMarriageTheorem.hall_cond_of_compl	HallMarriageTheorem.hall_cond_of_compl._proof_5
+EDGE	HallMarriageTheorem.hall_cond_of_compl	HallMarriageTheorem.hall_cond_of_compl._proof_6
+EDGE	HallMarriageTheorem.hall_cond_of_compl	HallMarriageTheorem.hall_cond_of_compl._proof_11
+NODE	HallMarriageTheorem.hall_cond_of_erase
+EDGE	HallMarriageTheorem.hall_cond_of_erase	HallMarriageTheorem.hall_cond_of_erase._proof_4
+EDGE	HallMarriageTheorem.hall_cond_of_erase	HallMarriageTheorem.hall_cond_of_erase._proof_1
+EDGE	HallMarriageTheorem.hall_cond_of_erase	HallMarriageTheorem.hall_cond_of_erase._proof_5
+EDGE	HallMarriageTheorem.hall_cond_of_erase	HallMarriageTheorem.hall_cond_of_erase._proof_2
+EDGE	HallMarriageTheorem.hall_cond_of_erase	HallMarriageTheorem.hall_cond_of_erase._proof_6
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_5
+NODE	Joint.DataOK.free
+EDGE	Joint.DataOK.free	Joint.DataOK
+EDGE	Joint.DataOK.free	Joint.M
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_6
+NODE	Return.rankProduct
+EDGE	Return.rankProduct	Joint.scale_adj
+EDGE	Return.rankProduct	Return.V
+EDGE	Return.rankProduct	Return.adjLine
+EDGE	Return.rankProduct	Return.wedge
+EDGE	Return.rankProduct	Return.lineMat
+EDGE	Return.rankProduct	Joint.prodC
+EDGE	Return.rankProduct	Joint.prodC.eq_1
+EDGE	Return.rankProduct	Return.wedge._proof_1
+EDGE	Return.rankProduct	Joint.M
+NODE	Adjust.cell.eq_1
+EDGE	Adjust.cell.eq_1	Adjust.cell
+NODE	Joint.scaled
+EDGE	Joint.scaled	Joint.DataOK.equivariant
+EDGE	Joint.scaled	Joint.Odd
+EDGE	Joint.scaled	Joint.flipSide
+EDGE	Joint.scaled	Joint.Odd.times
+EDGE	Joint.scaled	Joint.edges
+EDGE	Joint.scaled	Joint.DataOK
+EDGE	Joint.scaled	Joint.pt
+EDGE	Joint.scaled	Joint.M
+NODE	Reserve.Tests.cover
+EDGE	Reserve.Tests.cover	Reserve.Tests
+NODE	Reserve.Budget.endCap
+EDGE	Reserve.Budget.endCap	Reserve.Budget
+NODE	Joint.pt
+EDGE	Joint.pt	Joint.M
+NODE	Reserve.prodFibre
+EDGE	Reserve.prodFibre	Joint.scale_adj
+EDGE	Reserve.prodFibre	Joint.both
+EDGE	Reserve.prodFibre	Joint.Odd
+EDGE	Reserve.prodFibre	Joint.prodC
+EDGE	Reserve.prodFibre	Reserve.fibre
+EDGE	Reserve.prodFibre	Joint.mult_onto
+EDGE	Reserve.prodFibre	Joint.pt
+EDGE	Reserve.prodFibre	Joint.M
+NODE	Joint.M
+NODE	Adjust.build
+EDGE	Adjust.build	Adjust.cell
+EDGE	Adjust.build	Adjust.Table
+EDGE	Adjust.build	Adjust.correction
+NODE	Joint.Odd.mk
+EDGE	Joint.Odd.mk	Joint.Odd
+EDGE	Joint.Odd.mk	Joint.Odd.mk
+NODE	HallMarriageTheorem.hall_cond_of_compl._proof_11
+NODE	HallMarriageTheorem.hall_cond_of_erase._proof_6
+NODE	OddPart.extend
+EDGE	OddPart.extend	Joint.complete
+EDGE	OddPart.extend	OddPart.symmetricEdges
+EDGE	OddPart.extend	Joint.both
+EDGE	OddPart.extend	Joint.transversal
+EDGE	OddPart.extend	Joint.Odd
+EDGE	OddPart.extend	OddPart.paired
+EDGE	OddPart.extend	Reserve.Budget
+EDGE	OddPart.extend	Joint.solves
+EDGE	OddPart.extend	Reserve.dataFrom
+EDGE	OddPart.extend	Joint.DataOK.real
+EDGE	OddPart.extend	OddPart.roots
+EDGE	OddPart.extend	Reserve.thresholds
+EDGE	OddPart.extend	Reserve.Tests
+EDGE	OddPart.extend	Joint.total
+EDGE	OddPart.extend	Reserve.Outer
+EDGE	OddPart.extend	Joint.edges
+EDGE	OddPart.extend	Joint.DataOK
+EDGE	OddPart.extend	Reserve.fibre
+EDGE	OddPart.extend	Reserve.copies
+EDGE	OddPart.extend	OddPart.rootsOdd
+EDGE	OddPart.extend	Joint.M
+EDGE	OddPart.extend	Joint.sumC
+NODE	Adjust.path_value
+EDGE	Adjust.path_value	Adjust.path
+EDGE	Adjust.path_value	Adjust.rect
+EDGE	Adjust.path_value	Adjust.cell
+EDGE	Adjust.path_value	Adjust.Table
+NODE	Joint.flipSide.eq_1
+EDGE	Joint.flipSide.eq_1	Joint.flipSide
+NODE	Reserve.Outer.noConfusion
+EDGE	Reserve.Outer.noConfusion	Reserve.Outer.noConfusionType
+EDGE	Reserve.Outer.noConfusion	Joint.prodC
+EDGE	Reserve.Outer.noConfusion	Reserve.Outer
+EDGE	Reserve.Outer.noConfusion	Reserve.Outer.casesOn
+EDGE	Reserve.Outer.noConfusion	Reserve.fibre
+EDGE	Reserve.Outer.noConfusion	Joint.M
+EDGE	Reserve.Outer.noConfusion	Joint.sumC
+NODE	Reserve.Tests.anchor
+EDGE	Reserve.Tests.anchor	Reserve.Tests
+NODE	Joint.unique
+EDGE	Joint.unique	Joint.member
+EDGE	Joint.unique	Joint.Odd
+EDGE	Joint.unique	Joint.flipSide
+EDGE	Joint.unique	Joint.Odd.times
+EDGE	Joint.unique	Joint.DataOK.apart
+EDGE	Joint.unique	Joint.edges
+EDGE	Joint.unique	Joint.DataOK
+EDGE	Joint.unique	Joint.DataOK.functional
+EDGE	Joint.unique	Joint.Odd.nz
+EDGE	Joint.unique	Joint.DataOK.free
+EDGE	Joint.unique	Joint.pt
+EDGE	Joint.unique	Joint.M
+EDGE	Joint.unique	Joint.pt.eq_1
+NODE	Joint.sumC
+EDGE	Joint.sumC	Joint.M
+NODE	Joint.Expansion.mk
+EDGE	Joint.Expansion.mk	Joint.touch
+EDGE	Joint.Expansion.mk	Joint.Expansion
+EDGE	Joint.Expansion.mk	Joint.Expansion.mk
+NODE	Reserve.Outer.apart
+EDGE	Reserve.Outer.apart	Reserve.Outer
+EDGE	Reserve.Outer.apart	Joint.M
+NODE	Reserve.thresholds._proof_2
+EDGE	Reserve.thresholds._proof_2	Joint.touch
+EDGE	Reserve.thresholds._proof_2	Reserve.copies
+NODE	Reserve.Tests.noConfusionType
+EDGE	Reserve.Tests.noConfusionType	Reserve.innerRows
+EDGE	Reserve.Tests.noConfusionType	Joint.touch
+EDGE	Reserve.Tests.noConfusionType	Reserve.Tests.casesOn
+EDGE	Reserve.Tests.noConfusionType	Reserve.Tests
+NODE	Joint.pt.eq_1
+EDGE	Joint.pt.eq_1	Joint.pt
+EDGE	Joint.pt.eq_1	Joint.M
+NODE	Reserve.sumFibre
+EDGE	Reserve.sumFibre	Joint.scale_adj
+EDGE	Reserve.sumFibre	Joint.both
+EDGE	Reserve.sumFibre	Reserve.fibre
+EDGE	Reserve.sumFibre	Joint.pt
+EDGE	Reserve.sumFibre	Joint.M
+EDGE	Reserve.sumFibre	Joint.sumC
+NODE	Adjust.correction
+EDGE	Adjust.correction	Adjust.path
+EDGE	Adjust.correction	Adjust.Table
+NODE	HallMarriageTheorem.hall_hard_inductive_step_B._proof_1
+NODE	Reserve.Budget.pay
+EDGE	Reserve.Budget.pay	Reserve.Budget
+EDGE	Reserve.Budget.pay	Reserve.copies
+NODE	Reserve.Budget.mk
+EDGE	Reserve.Budget.mk	Reserve.Budget
+EDGE	Reserve.Budget.mk	Reserve.damaged
+EDGE	Reserve.Budget.mk	Reserve.copies
+EDGE	Reserve.Budget.mk	Reserve.Budget.mk
+NODE	Adjust.margin_cell
+EDGE	Adjust.margin_cell	Adjust.margin
+EDGE	Adjust.margin_cell	Adjust.cell
+EDGE	Adjust.margin_cell	Adjust.Table
+NODE	Reserve.thresholds._proof_1
+EDGE	Reserve.thresholds._proof_1	Joint.touch
+EDGE	Reserve.thresholds._proof_1	Reserve.copies

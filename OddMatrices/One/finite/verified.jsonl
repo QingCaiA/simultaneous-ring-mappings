@@ -1,0 +1,2 @@
+{"q": 13, "H": [1, 3, 9], "inputs": 28561, "fixed_nonzero_orbits": 4, "ordinary_pairs": 4758, "distinct_F_product_sum": [28561, 28561, 28561], "homogeneous": true, "s_squared_identity": true, "rank1_to_unit_sum": 84, "meets_bound": true}
+{"q": 29, "H": [1, 7, 16, 20, 23, 24, 25], "inputs": 707281, "fixed_nonzero_orbits": 4, "ordinary_pairs": 50518, "distinct_F_product_sum": [707281, 707281, 707281], "homogeneous": true, "s_squared_identity": true, "rank1_to_unit_sum": 420, "meets_bound": true}

@@ -1,3 +1,15 @@
+# [Simultaneous complete mappings of full two-by-two matrix rings in odd characteristic](OddMatrices/README.md)
+
+奇特征二阶全矩阵环的同一函数三列置换。两种同余类的域阶限制不同，另附有限整表和复算工具。
+
+A single map F on the full two-by-two matrix ring makes F(X), X F(X) and X+F(X) permutations for all sufficiently large prime powers q congruent to 3 modulo 4, and for sufficiently large q congruent to 1 modulo 4 when the largest power of two dividing q−1 is at most q^(1/20000). There is no explicit starting threshold. Written proofs, finite certificates and selected Lean proofs have separate scopes.
+
+Research software and technical report. AI systems assisted with research, drafting and review. No claim of priority or human peer review is made.
+
+[Report, source and verification](OddMatrices/README.md) · [Previous revision](https://github.com/QingCaiA/simultaneous-ring-mappings/tree/7efeaf075a71e0371f240f3ff554f5e514cad879)
+
+---
+
 # Simultaneous permutations on finite rings
 
 [中文](README.zh-CN.md)

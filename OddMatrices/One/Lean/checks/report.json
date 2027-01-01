@@ -1,0 +1,77 @@
+{
+  "inputs": {
+    "version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "lean.exe": "f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c",
+    "manifest": "5cce02b67552fa00f75fe1879b79b600adde0d5867784c4d32cb5eca2e1f3230",
+    "packages": {
+      "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "plausible": "77e08eddc486491d7b9e470926b3dbe50319451a",
+      "LeanSearchClient": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+      "importGraph": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+      "proofwidgets": "c4919189477c3221e6a204008998b0d724f49904",
+      "aesop": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+      "Qq": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+      "batteries": "f5d04a9c4973d401c8c92500711518f7c656f034",
+      "Cli": "02dbd02bc00ec4916e99b04b2245b30200e200d0"
+    }
+  },
+  "modules": {
+    "Original": [
+      "e4804256349a72cc74cc1ffc2d46954d2dfd79e55588a2a4ddfaf2b1f7b72a96",
+      "60d4af29ebd794fb1861127f21d85b45258b402f38f5db5c8209e04ca166bebd"
+    ],
+    "FiniteHall": [
+      "05a670efe9992029ab0324d77f66521d70462f1389ac84ca4a9391189d285810",
+      "55957712cb527d9788aa92c0e683e8a5e75cd291e88c3e5f591b6ff0b2557b6e"
+    ],
+    "Switch": [
+      "1594ad7f40e412db63e9f6177b729ad57d1ddd60fdd66f8bdeca801353ddcab4",
+      "0af2682258746f4d10de27ad3fc5751d9b3848bd87eec629638f8eafa65dc524"
+    ],
+    "Main": [
+      "92873249a54332c52300b357f4b018df9bce2213b0441d123417506447eaad3a",
+      "8cf089d2dbda2baa7bc793796b2707d365406183a8b25d39ffe5d637fb7ae046"
+    ],
+    "Bridge": [
+      "426429ac6f4daac64e666fd2860da00785c0b032b8b165a97c588417de1f5bef",
+      "791588b4678c0f1a33773b5276c253f5dda9539a112dc648268ff826f79b3b07"
+    ],
+    "Fibres": [
+      "deb0f988c32f7ddbb1a06bc79c4d91f12dc4f57c24cd679adad8fd224d8108ff",
+      "6b870ae101674ef68d9952bc7732298b9f964bcfeb6fb664201018efa739cf97"
+    ],
+    "OddPart": [
+      "97938eaa32b92c83cdad353d3644920e3d38405bf430c9d5962f4e75e3cd0e6a",
+      "c77ec40e971db80cb74ef39dba22a39a88402b663b5351ee83842691ae8b0fc5"
+    ],
+    "Adjust": [
+      "064f3f78cb1e0f89ad8f7015ae8c2c4ee966cff2cc50767c390297adb60bad83",
+      "a8e95de6cb6e5a59cc5a09d0239609609f22e9db83a4a799b58b94452bcd2fbf"
+    ],
+    "Return": [
+      "ef097bfba4c0d8aa5b873c1ea407db6542bfb0e649a64d644493dc8cce6572cd",
+      "0fd3baae7bbfbb2cc30132be8261bfe1c8362b040571d308460778d12e59d3d8"
+    ]
+  },
+  "statistics": {
+    "modules": 9,
+    "physical": 207,
+    "unique": 207,
+    "theorems": 133,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "commands": {
+    "compile": "lean -j1 -DwarningAsError=true -o <build>/<module>.olean <module>.lean",
+    "audit": "lean -j1 -DwarningAsError=true checks/Audit.lean",
+    "replay": "lean -j1 -DwarningAsError=true --run checks/Replay.lean"
+  },
+  "statuses": {
+    "processes": 30,
+    "all_exit_codes": 0,
+    "stderr": "empty"
+  }
+}
