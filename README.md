@@ -1,3 +1,15 @@
+# [Simultaneous complete mappings of two-by-two matrix rings with a constant lower bound on the odd part](OddPart/README.md)
+
+二阶全矩阵环上的三列置换。充分大的 1 模 4 素数幂只需其减一后的奇数部分达到某个绝对常数。
+
+For all sufficiently large prime powers q congruent to 1 modulo 4, an absolute constant lower bound on the odd part of q-1 suffices for a single map F on the full two-by-two matrix ring over the field of order q such that F(X), XF(X) and X+F(X) are permutations. Neither threshold is explicit. The case of odd part one remains outside the completion theorem. The probabilistic argument is written.
+
+Research report and verification materials. AI systems assisted with research, writing and review. No claim of human peer review, end-to-end formalization or priority is made.
+
+[Proofs, sources and verification](OddPart/README.md) · [Previous version](https://github.com/QingCaiA/simultaneous-ring-mappings/tree/71d7e471c0cb4ad7f5860cf6598d7779a0b5fdf3) · [Previous archive](https://doi.org/10.5281/zenodo.25859017)
+
+---
+
 # [Simultaneous complete mappings of full two-by-two matrix rings in odd characteristic](OddMatrices/README.md)
 
 奇特征二阶全矩阵环的同一函数三列置换。两种同余类的域阶限制不同，另附有限整表和复算工具。
